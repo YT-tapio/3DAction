@@ -5,6 +5,8 @@
 #include"condition_timer.h"
 #include"variable_timer.h"
 #include"lerp.h"
+#include<vector>
+#include"time_manager.h"
 
 Time::Time()
 	: base_delta_time_(FPS::GetInstance().GetDeltaTime())
@@ -14,6 +16,7 @@ Time::Time()
 	, change_scale_(FALSE)
 {
 	variable_timer_ = std::make_shared<VariableTimer>(0.f);
+	TimeManager::GetInstance().AddResource(this);
 }
 
 Time::~Time()

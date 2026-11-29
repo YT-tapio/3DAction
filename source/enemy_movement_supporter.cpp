@@ -29,17 +29,13 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 	auto my_pos = movement_enemy->GetPosition();
 	auto support_dir = VNorm(VSub(target_pos, my_pos));
 
-	auto isTargetEnemy = [movement_enemy,target_pos,my_pos](EnemyBase* enemy)
+	auto isTargetEnemy = [this,movement_enemy,target_pos,my_pos](EnemyBase* enemy)
 		{
 			auto is_same = (enemy == movement_enemy);
 			auto is_active = enemy->GetIsActive();
 			auto is_alive = enemy->GetStatusContainer()->GetIsAlive();
-			// ターゲットから自身と、ターゲットからほかの敵の距離を比べ近い場合は追加
-			auto enemy_pos = enemy->GetPosition();
-			auto me_to_target_dist = VSize(VSub(target_pos, my_pos));
-			auto target_to_enemy_dist = VSize(VSub(target_pos, enemy_pos));
-			auto is_near = me_to_target_dist > target_to_enemy_dist;
-			return !is_same || is_active || is_alive || is_near;
+			auto is_near = CheckDist(enemy, my_pos, target_pos);
+			return !is_same && is_active && is_alive && is_near;
 		};
 
 	auto activate_enemies = linq::from(enemies_)
@@ -51,9 +47,9 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 		auto other_pos = enemy->GetPosition();
 		auto dist = VSub(other_pos, my_pos);
 		auto rad = VectorAssistant::GetTwoVectorRad(support_dir, dist);
-		const auto kInRad = 10.f;
+		
 		// 範囲内に敵がいるなら回り込む
-		if (rad < kInRad)
+		if (rad < (kInRad * 0.5f))
 		{
 			// 右もしくは左に回り込む
 			auto cross = VectorAssistant::VGetCross(my_pos, other_pos);
@@ -67,38 +63,44 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 				rot_rad = -rot_rad;
 			}
 			support_dir = VectorAssistant::VGetRotRadY(support_dir, rot_rad);
+			return support_dir;
 		}
 	}
-
-	/*
-	for (auto enemy : enemies_)
-	{
-		if (!enemy->GetIsActive()) { continue; }
-		if (enemy->GetStatusContainer()->GetIsAlive()) { continue; }
-		if (enemy == movement_enemy) { continue; }
-		auto other_pos = enemy->GetPosition();
-		auto dist = VSub(other_pos, my_pos);
-		auto rad = VectorAssistant::GetTwoVectorRad(support_dir,dist);
-		const auto kInRad = 10.f;
-		// 範囲内に敵がいるなら回り込む
-		if (rad < kInRad)
-		{
-			// 右もしくは左に回り込む
-			auto cross = VectorAssistant::VGetCross(my_pos, other_pos);
-
-			// 回り込む角度(何もしないなら右)
-			auto rot_rad = 40.f;
-			// 変える
-			if (cross.y > 0.f)
-			{
-				// 左
-				rot_rad = -rot_rad;
-			}
-			support_dir = VectorAssistant::VGetRotRadY(support_dir, rot_rad);
-		}
-	}
-	*/
 
 	return support_dir;
 }
 
+const bool EnemyMovementSupporter::CheckDist(EnemyBase* movement_enemy,const VECTOR& my_pos,const VECTOR& target_pos) const
+{
+	// ターゲットから自身と、ターゲットからほかの敵の距離を比べ近い場合は追加
+	auto enemy_pos = movement_enemy->GetPosition();
+	auto me_to_target_dist = VSize(VSub(target_pos, my_pos));
+	auto enemy_to_target_dist = VSize(VSub(target_pos, enemy_pos));
+	// 自分よりも近い
+	if (me_to_target_dist > enemy_to_target_dist)
+	{
+		// 自分との距離も見る
+		auto me_to_enemy_dist = VSize(VSub(enemy_pos, my_pos));
+		// 近すぎたら除外
+		if (me_to_enemy_dist < me_to_target_dist) { return TRUE; }
+	}
+	return FALSE;
+}
+
+const void EnemyMovementSupporter::Debug() const
+{
+	for (auto enemy : enemies_)
+	{
+		if (!enemy->GetIsActive()) { continue; }
+		auto pos = enemy->GetPosition();
+		//pos.y += 0.2f;
+		auto dir = enemy->GetFrontDir();
+		dir.y = 0.f;
+		const auto kDist = 125.f;
+		auto segment = VScale(dir, kDist);
+		auto right = VAdd(pos,VectorAssistant::VGetRotRadY(segment, (kInRad * 0.5f)));
+		auto left = VAdd(pos,VectorAssistant::VGetRotRadY(segment, -(kInRad * 0.5f)));
+		DrawLine3D(pos, right, GetColor(255, 255, 255));
+		DrawLine3D(pos, left, GetColor(255, 255, 255));
+	}
+}

@@ -544,7 +544,7 @@
     <Filter Include="ソース ファイル\behavior\player_ai\avoid_condition">
       <UniqueIdentifier>{110417ec-7868-463a-a1b7-1c89d5782ea6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\enemy_movement">
+    <Filter Include="ソース ファイル\enemy_movement_supporter">
       <UniqueIdentifier>{e396518f-62c8-4077-a7f3-0e679256d6a7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -1276,10 +1276,13 @@
       <Filter>ソース ファイル\target_selector</Filter>
     </ClCompile>
     <ClCompile Include="source\enemy_movement_supporter.cpp">
-      <Filter>ソース ファイル\enemy_movement</Filter>
+      <Filter>ソース ファイル\enemy_movement_supporter</Filter>
     </ClCompile>
     <ClCompile Include="source\grab_player.cpp">
       <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="source\time_manager.cpp">
+      <Filter>ソース ファイル\time</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2151,13 +2154,16 @@
       <Filter>ソース ファイル\target_selector</Filter>
     </ClInclude>
     <ClInclude Include="source\enemy_movement_supporter.h">
-      <Filter>ソース ファイル\enemy_movement</Filter>
+      <Filter>ソース ファイル\enemy_movement_supporter</Filter>
     </ClInclude>
     <ClInclude Include="source\grab_player.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="source\cpplinq.hpp">
       <Filter>ソース ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\time_manager.h">
+      <Filter>ソース ファイル\time</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

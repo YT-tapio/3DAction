@@ -23,7 +23,9 @@
 #include"sound_manager.h"
 #include<functional>
 #include"brain.h"
-
+#include<vector>
+#include"time_manager.h"
+#include"input_base.h"
 Punch::Punch(std::weak_ptr<ObjectBase> owner, VECTOR* pos,
 	std::string my_anim_name, float min_coll_ratio, float max_coll_ratio, std::shared_ptr<RigidBody> body,float damage_rate)
 	: AttackBase(owner, min_coll_ratio, max_coll_ratio,damage_rate)
@@ -49,10 +51,7 @@ void Punch::Init()
 
 BehaviorStatus Punch::Update()
 {
-	frame_++;
-	// どうしよう
-	// 正直今この中ではただ手に当たり判定を持たせているだけなんだよな
-	// ownerにpunchを発生させたいよな
+	
 	auto owner = std::dynamic_pointer_cast<CharacterBase>(owner_.lock());
 	
 	if (owner == nullptr) { return BehaviorStatus::kFailure; }
@@ -110,7 +109,12 @@ void Punch::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 			
 			takable_player->OnDamageFromPlayer(damage * damage_rate_, AttackType::kPhysical, is_critical);
 			// ヒットストップ
-			owner_.lock()->GetTime()->SetTimeScale(0.f, 0.3f, TimeTransitionMethod::kMoment);
+			auto player = std::reinterpret_pointer_cast<Player>(owner_.lock());
+			if (player->GetInput()->CheckIsPlayer())
+			{
+				TimeManager::GetInstance().SetAllScale(0.f, 0.3f, TimeTransitionMethod::kMoment);
+			}
+			
 			// カメラのシェイク
 			Brain::GetInstance().ShakeCamera(0.3f * damage_rate_, 0.2f);
 			// エフェクトの描画

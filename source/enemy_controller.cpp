@@ -98,6 +98,7 @@ const void EnemyController::Debug() const
 		enemy_group->Debug();
 	}
 
+	movement_suppoter_->Debug();
 }
 
 const VECTOR EnemyController::GetBossCenterPos() const
