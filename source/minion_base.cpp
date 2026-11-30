@@ -166,10 +166,12 @@ void MinionBase::UnGround()
 
 void MinionBase::Summon(const VECTOR& pos)
 {
+	printfDx("¢Š«\n");
 	is_active_ = TRUE;
 	attack_target_info_.is_alive = TRUE;
 	pos_ = pos;
 	rigid_body_->Active();
+	time_->SetIsActive(TRUE);
 }
 
 void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
@@ -195,9 +197,9 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 
 	std::vector<std::shared_ptr<NodeBase>> action_nodes;
 	action_nodes.emplace_back(decide_target);
-	//action_nodes.emplace_back(grab_roar_node);
-	//action_nodes.emplace_back(grab_node);
-	action_nodes.emplace_back(punch_node);
+	action_nodes.emplace_back(grab_roar_node);
+	action_nodes.emplace_back(grab_node);
+	//action_nodes.emplace_back(punch_node);
 	action_nodes.emplace_back(look_at_player_node);
 	auto sequence_node = std::make_shared<SequenceNode>(action_nodes);
 	std::pair<std::shared_ptr<NodeBase>, std::shared_ptr<NodeBase>> nodes;
@@ -312,7 +314,7 @@ std::shared_ptr<NodeBase> MinionBase::MakeGrabPlayerNode(std::shared_ptr<EnemyBa
 	std::shared_ptr<NodeBase> node = nullptr;
 
 	auto roar_node = MakeRoarNode(mine, "grab_roar");
-	auto grab_behavior = std::make_shared<GrabPlayer>(animator_, rigid_body_, &pos_, &target_player_pos_, 2.f, 1.f);
+	auto grab_behavior = std::make_shared<GrabPlayer>(animator_, rigid_body_, attack_range_group_,&pos_, &target_player_pos_, 2.f, 1.f);
 	auto grab_node = std::make_shared<ActionNode>(grab_behavior);
 	auto wait_node = MakeLookAtPlayerNode(mine);
 	std::vector<std::shared_ptr<NodeBase>> nodes;

@@ -26,6 +26,8 @@ PlayerSkillUI::PlayerSkillUI(const VECTOR& pos, const std::string& font_name, co
 	, dark_percent_(0.f)
 {
 	time_ = std::make_shared<Time>();
+	time_->Init();
+	time_->SetIsActive(TRUE);
 	button_ = std::make_shared<ButtonUI>(name, VAdd(pos_, offset_button_pos_),0.07f, nullptr);
 
 	// ŠÛ‚ª•`‰æ‚³‚ê‚½‰æ‘œ‚ğì‚é

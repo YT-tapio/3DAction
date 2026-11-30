@@ -11,11 +11,15 @@
 #include"FPS.h"
 #include"condition_timer.h"
 #include"physics.h"
+#include<functional>
+#include"attack_range_group_interface.h"
 
-GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr<RigidBody> owner_rigid_body, VECTOR* owner_pos, VECTOR* target_pos, const float& time, const float& speed)
+GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr<RigidBody> owner_rigid_body, 
+	std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos, VECTOR* target_pos, const float& time, const float& speed)
 	: IBehavior()
 	, owner_animator_(owner_animator)
 	, owner_rigid_body_(owner_rigid_body)
+	, attack_range_group_(attack_range_group)
 	, timer_(std::make_unique<ConditionTimer>(time))
 	, owner_pos_(owner_pos)
 	, target_pos_(target_pos)
@@ -64,6 +68,19 @@ void GrabPlayer::Entry()
 	is_end_ = FALSE;
 	UpdateCollPos();
 	rigid_body_->Active();
+	if (auto attack_range_group = attack_range_group_.lock())
+	{
+		const auto kScale = VGet(5.f, 1.f, 10.f);
+		const auto kTime = 1.f;
+
+		auto end_function = [this]() -> bool
+			{
+				return is_end_;
+			};
+		attack_range_group->CantAvoidRectangleDrawRequest(owner_pos, kScale, dir_, kTime, end_function);
+	}
+	
+
 	//printfDx("grab_player_entry\n");
 }
 

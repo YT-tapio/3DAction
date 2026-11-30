@@ -1,4 +1,5 @@
 #pragma once
+#include<vector>
 #include"time_transition_method.h"
 class Time;
 

@@ -22,7 +22,7 @@ Shake::~Shake()
 
 void Shake::Init()
 {
-
+	timer_->Init();
 }
 
 void Shake::Update()

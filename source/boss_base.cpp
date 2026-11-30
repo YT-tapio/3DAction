@@ -92,6 +92,7 @@ BossBase::BossBase(const VECTOR& pos, bool* game_start,std::shared_ptr<IShadowCr
 	hit_red_body_ = std::make_shared<HitRedBody>(handle_);
 	float shadow_size = 7.f;
 	shadow_creater->CreateShadow(&flat_hips_pos_, &is_active_,shadow_size);
+	time_->SetIsActive(TRUE);
 }
 
 BossBase::~BossBase()

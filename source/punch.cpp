@@ -26,6 +26,7 @@
 #include<vector>
 #include"time_manager.h"
 #include"input_base.h"
+
 Punch::Punch(std::weak_ptr<ObjectBase> owner, VECTOR* pos,
 	std::string my_anim_name, float min_coll_ratio, float max_coll_ratio, std::shared_ptr<RigidBody> body,float damage_rate)
 	: AttackBase(owner, min_coll_ratio, max_coll_ratio,damage_rate)
@@ -112,11 +113,15 @@ void Punch::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 			auto player = std::reinterpret_pointer_cast<Player>(owner_.lock());
 			if (player->GetInput()->CheckIsPlayer())
 			{
-				TimeManager::GetInstance().SetAllScale(0.f, 0.3f, TimeTransitionMethod::kMoment);
+				const float kScale = 0.1f;
+				const float kTime = 0.2f;
+				TimeManager::GetInstance().SetAllScale(kScale, kTime, TimeTransitionMethod::kMoment);
 			}
 			
 			// カメラのシェイク
-			Brain::GetInstance().ShakeCamera(0.3f * damage_rate_, 0.2f);
+			const float kShakePower = 0.3f;
+			const float kShakeTime = 0.2f;
+			Brain::GetInstance().ShakeCamera(kShakePower * damage_rate_,kShakeTime);
 			// エフェクトの描画
 			EffectManager::GetInstance().Play(EffectID::kPunchHit);
 			EffectManager::GetInstance().SetPos(EffectID::kPunchHit, *pos_);

@@ -12,6 +12,8 @@
 #include"collider_base.h"
 #include"sphere.h"
 
+#include"time.h"
+
 Bullet::Bullet()
 	: Object3D("")
 	, vel_(VectorAssistant::VGetZero())
@@ -24,6 +26,7 @@ Bullet::Bullet()
 	rigid_body_ = std::make_shared<RigidBody>(collider, &pos_, FALSE, FALSE, 1.f, 0.2f);
 	handle_ = ModelRepository::GetInstance().GetHandle("ball");
 	ObjectSetter::GetInstance().AddResource(handle_, &pos_, &rot_, &scale_);
+	time_->SetIsActive(TRUE);
 	is_active_ = FALSE;
 }
 
@@ -42,6 +45,7 @@ void Bullet::Init()
 	rigid_body_->Init(weak_from_this());
 	Physics::GetInstance().AddBody(rigid_body_);
 	is_active_ = FALSE;
+	time_->Init();
 }
 
 void Bullet::Update()

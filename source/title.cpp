@@ -31,6 +31,8 @@
 #include"logo_controller.h"
 #include"start_guide.h"
 
+#include"time_manager.h"
+
 Title::Title()
 	: SceneBase()
 {
@@ -52,6 +54,7 @@ Title::Title()
 	MV1SetPosition(sky_dome_handle_, VGet(0, 0, 0));
 
 	offset_timer_ = std::make_shared<VariableTimer>(2.f);
+	offset_timer_->Init();
 	offset_timer_->Stop();
 	SoundManager::GetInstance().Play2DSound("title_bgm");
 	Fade::GetInstance().StartFadeOut(1.f);
@@ -81,6 +84,7 @@ Title::~Title()
 	Physics::GetInstance().End();
 	SoundManager::GetInstance().Stop("title_bgm");
 	Brain::GetInstance().DeleteVirtualCamera();
+	TimeManager::GetInstance().DeleteResource();
 	DeleteGraph(title_logo_handle_);
 	MV1DeleteModel(stage_handle_);
 	MV1DeleteModel(sky_dome_handle_);
@@ -91,6 +95,7 @@ void Title::Init()
 	Physics::GetInstance().Init();
 	player_controller_->Init();
 	enemy_controller_->Init();
+	logo_controller_->Init();
 }
 
 void Title::Update()

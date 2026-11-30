@@ -59,6 +59,7 @@
 #include"popup_ui_group_interface.h"
 #include"attack_Info_holder.h"
 #include"attack_target_repository.h"
+#include"time_manager.h"
 
 EnemyBase::EnemyBase(const VECTOR& pos,bool* game_start,std::shared_ptr<IEnemyUIGroup> enemy_ui_group,
 	std::shared_ptr<IPopupUIGroup> damage_ui_group, std::shared_ptr<IPlayerGroup> player_group,
@@ -82,6 +83,7 @@ EnemyBase::EnemyBase(const VECTOR& pos,bool* game_start,std::shared_ptr<IEnemyUI
 		{
 			target_player_name_ = target_player_name;
 		};
+	TimeManager::GetInstance().AddResource(time_.get());
 }
 
 EnemyBase::~EnemyBase()

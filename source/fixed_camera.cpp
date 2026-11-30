@@ -22,6 +22,7 @@ FixedCamera::~FixedCamera()
 
 void FixedCamera::Init()
 {
+	timer_->Init();
 	timer_->ReStart();
 }
 

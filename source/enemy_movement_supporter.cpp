@@ -41,30 +41,53 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 	auto activate_enemies = linq::from(enemies_)
 		.where(isTargetEnemy)
 		.to_vector();
-
+	if (activate_enemies.empty()) { return support_dir; }
+	auto most_near_dist = VectorAssistant::VGetZero();
+	auto is_first = TRUE;
+	// ‹——£‚ªˆê”Ô‹ß‚¢“G‚ğŒ©‚é
 	for (auto enemy : activate_enemies)
 	{
 		auto other_pos = enemy->GetPosition();
 		auto dist = VSub(other_pos, my_pos);
-		auto rad = VectorAssistant::GetTwoVectorRad(support_dir, dist);
 		
-		// ”ÍˆÍ“à‚É“G‚ª‚¢‚é‚È‚ç‰ñ‚è‚Ş
-		if (rad < (kInRad * 0.5f))
-		{
-			// ‰E‚à‚µ‚­‚Í¶‚É‰ñ‚è‚Ş
-			auto cross = VectorAssistant::VGetCross(my_pos, other_pos);
+		auto is_near = FALSE;
 
-			// ‰ñ‚è‚ŞŠp“x(‰½‚à‚µ‚È‚¢‚È‚ç‰E)
-			auto rot_rad = 40.f;
-			// •Ï‚¦‚é
-			if (cross.y > 0.f)
-			{
-				// ¶
-				rot_rad = -rot_rad;
-			}
-			support_dir = VectorAssistant::VGetRotRadY(support_dir, rot_rad);
-			return support_dir;
+		if (is_first)
+		{
+			is_near = TRUE;
+			is_first = FALSE;
 		}
+		else
+		{
+			if (VSize(dist) < VSize(most_near_dist))
+			{
+				is_near = TRUE;
+			}
+		}
+		if (is_near)
+		{
+			most_near_dist = dist;
+		}
+	}
+
+	auto rad = VectorAssistant::GetTwoVectorRad(support_dir, most_near_dist);
+
+	// ”ÍˆÍ“à‚É“G‚ª‚¢‚é‚È‚ç‰ñ‚è‚Ş
+	if (rad < (kInRad * 0.5f))
+	{
+		// ‰E‚à‚µ‚­‚Í¶‚É‰ñ‚è‚Ş
+		auto cross = VectorAssistant::VGetCross(support_dir, VNorm(most_near_dist));
+
+		// ‰ñ‚è‚ŞŠp“x(‰½‚à‚µ‚È‚¢‚È‚ç‰E)
+		auto rot_rad = 40.f;
+		// •Ï‚¦‚é
+		if (cross.y > 0.f)
+		{
+			// ¶
+			rot_rad = -rot_rad;
+		}
+		support_dir = VectorAssistant::VGetRotRadY(support_dir, rot_rad);
+		return support_dir;
 	}
 
 	return support_dir;
