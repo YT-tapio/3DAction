@@ -35,6 +35,7 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 			auto is_active = enemy->GetIsActive();
 			auto is_alive = enemy->GetStatusContainer()->GetIsAlive();
 			auto is_near = CheckDist(enemy, my_pos, target_pos);
+			// 自分ではなく、アクティブでHPのある敵かつ近いか
 			return !is_same && is_active && is_alive && is_near;
 		};
 
@@ -42,54 +43,47 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 		.where(isTargetEnemy)
 		.to_vector();
 	if (activate_enemies.empty()) { return support_dir; }
-	auto most_near_dist = VectorAssistant::VGetZero();
-	auto is_first = TRUE;
-	// 距離が一番近い敵を見る
+		
+	bool is_found = FALSE;		// 見つけた
+	auto left_enemy_num = 0;	// 左にどれほどいるか
+
+	// 敵がどこにいるかを取得する
 	for (auto enemy : activate_enemies)
 	{
+		// 
 		auto other_pos = enemy->GetPosition();
 		auto dist = VSub(other_pos, my_pos);
-		
-		auto is_near = FALSE;
-
-		if (is_first)
-		{
-			is_near = TRUE;
-			is_first = FALSE;
-		}
-		else
-		{
-			if (VSize(dist) < VSize(most_near_dist))
-			{
-				is_near = TRUE;
-			}
-		}
-		if (is_near)
-		{
-			most_near_dist = dist;
-		}
-	}
-
-	auto rad = VectorAssistant::GetTwoVectorRad(support_dir, most_near_dist);
-
-	// 範囲内に敵がいるなら回り込む
-	if (rad < (kInRad * 0.5f))
-	{
-		// 右もしくは左に回り込む
-		auto cross = VectorAssistant::VGetCross(support_dir, VNorm(most_near_dist));
-
-		// 回り込む角度(何もしないなら右)
-		auto rot_rad = 40.f;
-		// 変える
+		auto cross = VectorAssistant::VGetCross(support_dir, VNorm(dist));
+		// 0より上なら左
 		if (cross.y > 0.f)
 		{
-			// 左
-			rot_rad = -rot_rad;
+			left_enemy_num++;
 		}
-		support_dir = VectorAssistant::VGetRotRadY(support_dir, rot_rad);
-		return support_dir;
+
+		if (is_found) { continue; }
+		auto rad = VectorAssistant::GetTwoVectorRad(support_dir, dist);
+		// 範囲内に敵がいるなら回り込む
+		if (rad < (kInRad * 0.5f))
+		{
+			is_found = TRUE;
+		}
 	}
 
+	// 敵を見つけた
+	if (is_found)
+	{
+		// 回り込む角度(何もしないなら右)
+		auto rot_rad = 40.f;
+		// 左右どちらに多いか(一緒の場合は右に)
+		if (left_enemy_num > (activate_enemies.size() * 0.5f))
+		{
+			rot_rad = -rot_rad;
+		}
+
+		support_dir = VectorAssistant::VGetRotRadY(support_dir, rot_rad);
+	}
+
+	
 	return support_dir;
 }
 
@@ -99,12 +93,12 @@ const bool EnemyMovementSupporter::CheckDist(EnemyBase* movement_enemy,const VEC
 	auto enemy_pos = movement_enemy->GetPosition();
 	auto me_to_target_dist = VSize(VSub(target_pos, my_pos));
 	auto enemy_to_target_dist = VSize(VSub(target_pos, enemy_pos));
-	// 自分よりも近い
+	// 自分よりもターゲットに近く、自分との距離もターゲットより近いなら
 	if (me_to_target_dist > enemy_to_target_dist)
 	{
 		// 自分との距離も見る
 		auto me_to_enemy_dist = VSize(VSub(enemy_pos, my_pos));
-		// 近すぎたら除外
+		// 
 		if (me_to_enemy_dist < me_to_target_dist) { return TRUE; }
 	}
 	return FALSE;

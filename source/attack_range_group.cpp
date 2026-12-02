@@ -198,7 +198,7 @@ void AttackRangeGroup::SetPos(std::vector<std::pair<bool, std::shared_ptr<Attack
 	}
 }
 
-void AttackRangeGroup::CircleUIUpdate(std::vector<std::pair<bool, std::shared_ptr<AttackRangeCircle>>> uis, std::unordered_map<int, std::function<bool()>> end_functions)
+void AttackRangeGroup::CircleUIUpdate(std::vector<std::pair<bool, std::shared_ptr<AttackRangeCircle>>>& uis, std::unordered_map<int, std::function<bool()>> end_functions)
 {
 	int i = 0;
 	// active‚Íupdate
@@ -219,7 +219,7 @@ void AttackRangeGroup::CircleUIUpdate(std::vector<std::pair<bool, std::shared_pt
 	}
 }
 
-void AttackRangeGroup::RectangleUIUpdate(std::vector<std::pair<bool, std::shared_ptr<AttackRangeRectangle>>> uis, std::unordered_map<int, std::function<bool()>> end_functions)
+void AttackRangeGroup::RectangleUIUpdate(std::vector<std::pair<bool, std::shared_ptr<AttackRangeRectangle>>>& uis, std::unordered_map<int, std::function<bool()>> end_functions)
 {
 	int i = 0;
 	// active‚Íupdate

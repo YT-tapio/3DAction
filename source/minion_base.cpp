@@ -197,9 +197,9 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 
 	std::vector<std::shared_ptr<NodeBase>> action_nodes;
 	action_nodes.emplace_back(decide_target);
-	action_nodes.emplace_back(grab_roar_node);
-	action_nodes.emplace_back(grab_node);
-	//action_nodes.emplace_back(punch_node);
+	//action_nodes.emplace_back(grab_roar_node);
+	//action_nodes.emplace_back(grab_node);
+	action_nodes.emplace_back(punch_node);
 	action_nodes.emplace_back(look_at_player_node);
 	auto sequence_node = std::make_shared<SequenceNode>(action_nodes);
 	std::pair<std::shared_ptr<NodeBase>, std::shared_ptr<NodeBase>> nodes;

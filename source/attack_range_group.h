@@ -94,9 +94,9 @@ private:
 
 	void SetDir(std::vector<std::pair<bool, std::shared_ptr<AttackRangeRectangle>>> uis, const int& id, const VECTOR& pos);
 
-	void CircleUIUpdate(std::vector<std::pair<bool, std::shared_ptr<AttackRangeCircle>>> uis, std::unordered_map<int, std::function<bool()>> end_functions);
+	void CircleUIUpdate(std::vector<std::pair<bool, std::shared_ptr<AttackRangeCircle>>>& uis, std::unordered_map<int, std::function<bool()>> end_functions);
 	
-	void RectangleUIUpdate(std::vector<std::pair<bool, std::shared_ptr<AttackRangeRectangle>>> uis, std::unordered_map<int, std::function<bool()>> end_functions);
+	void RectangleUIUpdate(std::vector<std::pair<bool, std::shared_ptr<AttackRangeRectangle>>>& uis, std::unordered_map<int, std::function<bool()>> end_functions);
 
 	const void CircleUIDraw(std::vector<std::pair<bool, std::shared_ptr<AttackRangeCircle>>> uis) const;
 
