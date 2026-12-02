@@ -69,7 +69,7 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 		}
 	}
 
-	// “G‚ğŒ©‚Â‚¯‚½
+	// “G‚ğŒ©‚Â‚¯‚½‚ç
 	if (is_found)
 	{
 		// ‰ñ‚è‚ŞŠp“x(‰½‚à‚µ‚È‚¢‚È‚ç‰E)

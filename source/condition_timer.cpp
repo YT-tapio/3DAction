@@ -62,17 +62,20 @@ void ConditionTimer::Update()
 
 void ConditionTimer::Stop()
 {
+	time_->SetIsActive(FALSE);
 	is_stop_ = TRUE;
 }
 
 void ConditionTimer::Start()
 {
+	time_->SetIsActive(TRUE);
 	is_stop_ = FALSE;
 	is_end_  = FALSE;
 }
 
 void ConditionTimer::ReStart()
 {
+	time_->SetIsActive(TRUE);
 	is_stop_ = FALSE;
 	is_end_  = FALSE;
 	is_end_current_frame_ = FALSE;
@@ -81,6 +84,7 @@ void ConditionTimer::ReStart()
 
 void ConditionTimer::ReSet()
 {
+	time_->SetIsActive(FALSE);
 	is_stop_ = TRUE;
 	is_end_ = FALSE;
 	current_time_ = 0.f;

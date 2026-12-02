@@ -32,12 +32,30 @@ public:
 
 private:
 
+	BehaviorStatus RoarUpdate();
+
+	void GrabEntry();
+
+	BehaviorStatus GrabUpdate();
+
+	void GrabbingEntry();
+
+	BehaviorStatus GrabbingUpdate();
+
 	/// <summary>
 	/// “–‚½‚è”»’è‚ÌêŠ‚ğXV
 	/// </summary>
 	void UpdateCollPos();
 
 private:
+
+	enum State
+	{
+		kRoar,
+		kGrab,
+		kGrabbing
+	};
+
 
 	std::weak_ptr<AnimatorBase> owner_animator_;
 	std::weak_ptr<RigidBody> owner_rigid_body_;
@@ -53,6 +71,8 @@ private:
 	VECTOR coll_pos_;		// “–‚½‚è”»’è‚Ìpos
 	VECTOR dir_;
 	VECTOR vel_;
+
+	State state_;
 
 	float speed_;
 
