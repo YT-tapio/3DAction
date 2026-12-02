@@ -140,7 +140,7 @@ SceneManager::SceneManager()
 {
 	EffectManager::GetInstance().Awake();
 	SoundManager::GetInstance().Load();
-	FPS::GetInstance();
+	FPS::GetInstance().Init();
 	ConfigDatas::GetInstance().Awake();
 	InputManager::GetInstance();
 	Brain::GetInstance();

@@ -45,6 +45,7 @@ void TitleEnemyController::Awake()
 	rigid_body_->SetTag("enemy");
 	Physics::GetInstance().AddBody(rigid_body_);
 	time_->Init();
+	time_->SetIsActive(TRUE);
 }
 
 void TitleEnemyController::Init()

@@ -12,17 +12,16 @@
 #include"condition_timer.h"
 #include"variable_timer.h"
 
-AttackRangeRectangle::AttackRangeRectangle()
+AttackRangeRectangle::AttackRangeRectangle(const std::string& name)
 	: AttackRange()
 {
-	LoadFile();
+	LoadFile(name);
 	scale_ = VectorAssistant::VGetSame(1.f);
 	// objectsetter‚Ö“o˜^
 	ObjectSetter::GetInstance().AddResource(handle_, &pos_, &rot_, &scale_);
 	ObjectSetter::GetInstance().AddResource(leading_up_attack_handle_, &leading_up_pos_, &leading_up_rot_,
 		&leading_up_scale_);
 	leading_up_base_size_ = 1.f;
-
 }
 
 AttackRangeRectangle::~AttackRangeRectangle()
@@ -72,9 +71,9 @@ void AttackRangeRectangle::SetDir(const VECTOR& dir)
 	RotToDir(dir);
 }
 
-void AttackRangeRectangle::LoadFile()
+void AttackRangeRectangle::LoadFile(const std::string& name)
 {
-	std::ifstream file("data/csv/attack_range/attack_range_rectangle.csv");
+	std::ifstream file(name);
 	std::string line;
 
 	if (!file)

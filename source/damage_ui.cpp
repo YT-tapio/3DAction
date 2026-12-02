@@ -39,6 +39,7 @@ DamageUI::DamageUI(const std::string& file_path)
 {
 	LoadFile(file_path);
 	damage_screen_ = std::make_shared<SubScreen>(400, 400);
+	time_->SetIsActive(TRUE);
 }
 
 DamageUI::~DamageUI()
@@ -52,6 +53,7 @@ void DamageUI::Init()
 	pos_ = VectorAssistant::VGetZero();
 	spawn_pos_ = VectorAssistant::VGetZero();
 	current_up_speed_ = 0.f;
+	time_->Init();
 	damage_ = 0.f;
 	is_jump_ = TRUE;
 	is_active_ = FALSE;

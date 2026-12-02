@@ -60,6 +60,7 @@
 #include"bullet.h"
 #include"model_repository.h"
 #include"attack_target_repository.h"
+#include"time_manager.h"
 
 Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::string name, std::shared_ptr<IPlayerUIController> player_ui_group,std::shared_ptr<IShadowCreater> shadow_creater,std::shared_ptr<IPopupUIGroup> damage_ui_group,std::shared_ptr<AttackTargetRepository> attack_target_repository)
 	: CharacterBase("player")
@@ -113,6 +114,8 @@ Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::st
 	shadow_creater->CreateShadow(&hip_pos_, &is_active_,radius +0.5f);
 	popup_ui_group_ = damage_ui_group;
 	attack_target_repository->AddTarget(Faction::player,this);
+	time_->SetIsActive(TRUE);
+	TimeManager::GetInstance().AddResource(time_.get());
 }
 
 Player::~Player()
@@ -686,6 +689,12 @@ void Player::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 		return;
 	}
 
+	if (target_tag == "grab")
+	{
+		animator_->PlayRequest("held");
+		is_stop_ = TRUE;
+	}
+
 	if (target_tag == "stamp" || target_tag == "combo_attack1")
 	{
 		if (is_invincible_) { return; }
@@ -799,16 +808,16 @@ void Player::OnDamageFromEnemy(float damage,AttackType type, const bool is_criti
 			EffectManager::GetInstance().End(effect_id, EffectEndState::kTotal);
 			
 			// ‚±‚ÌŽžƒWƒƒƒXƒg‰ñ”ð
-			const float kTime = 1.15f;
+			const float kTime = 0.8f;
 			const float kSlow = 0.2f;
+			TimeManager::GetInstance().SetAllScale(kSlow, kTime, TimeTransitionMethod::kMoment);
 			time_->SetTimeScale(kSlow, kTime);
 			rigid_body_->SetStop(kTime);
 			if (input_->CheckIsPlayer())
 			{
 				const float kTargetFov = 60.f;
-				const float kZoomInTime = 0.3f;
-				const float kZoomTime = 1.1f;
-				Brain::GetInstance().ZoomCamera(kTargetFov, kZoomInTime, kZoomTime);
+				const float kZoomInTime = 0.2f;
+				Brain::GetInstance().ZoomCamera(kTargetFov, kZoomInTime, kTime);
 			}
 
 			SoundManager::GetInstance().SetPos("just_avoid", pos_);

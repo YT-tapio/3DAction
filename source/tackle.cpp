@@ -22,6 +22,8 @@
 #include"status.h"
 #include"status_container.h"
 #include"sound_manager.h"
+#include<vector>
+#include"time_manager.h"
 
 Tackle::Tackle(std::weak_ptr<ObjectBase> owner, std::shared_ptr<RigidBody> rigid_body,
 	std::string anim_name,const float time, const float speed, float damage_rate, std::weak_ptr<AttackInfoHolder> owner_attack_info_holder)
@@ -50,6 +52,7 @@ void Tackle::Init()
 	Physics::GetInstance().AddBody(rigid_body_);
 	rigid_body_->SetTag("tackle");
 	activate_timer_->Init();
+	activate_timer_->RegistrationTimeManager();
 }
 
 void Tackle::Entry()

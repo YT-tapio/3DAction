@@ -49,6 +49,7 @@ void TitlePlayerController::Awake()
 	Physics::GetInstance().AddBody(rigid_body_);
 	time_->Init();
 	offset_timer_->Init();
+	time_->SetIsActive(TRUE);
 	Setting();
 }
 

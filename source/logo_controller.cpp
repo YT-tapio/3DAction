@@ -8,6 +8,7 @@
 #include"screen_size.h"
 #include"condition_timer.h"
 #include"lerp.h"
+
 LogoController::LogoController()
 {
 	handle_ = LoadGraph("data/ui/title/title_logo.png");
@@ -38,7 +39,8 @@ void LogoController::Awake()
 
 void LogoController::Init()
 {
-	
+	size_up_timer_->Init();
+	size_up_timer_->ReStart();
 }
 
 void LogoController::Update()

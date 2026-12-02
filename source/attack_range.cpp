@@ -8,6 +8,8 @@
 #include"csv_file_assistant.h"
 #include"condition_timer.h"
 #include"variable_timer.h"
+#include"time.h"
+#include"time_manager.h"
 
 AttackRange::AttackRange()
 	: Object3D("")
@@ -18,7 +20,8 @@ AttackRange::AttackRange()
 	, leading_up_scale_(VectorAssistant::VGetZero())
 	, timer_(std::make_shared<VariableTimer>(0.f))
 {
-	
+	time_->SetIsActive(TRUE);
+	TimeManager::GetInstance().AddResource(time_.get());
 }
 
 AttackRange::~AttackRange()

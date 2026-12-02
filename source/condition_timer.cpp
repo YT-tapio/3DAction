@@ -2,16 +2,18 @@
 #include"DxLib.h"
 #include"condition_timer.h"
 #include"FPS.h"
-
+#include"time.h"
+#include"time_manager.h"
 
 ConditionTimer::ConditionTimer(float max_time)
 	: is_stop_(FALSE)
 	, is_end_(FALSE)
 	, is_end_current_frame_(FALSE)
 	, max_time_(max_time)
-	, time_(0.f)
+	, current_time_(0.f)
 {
-
+	//time_ = nullptr;
+	time_ = std::make_shared<Time>();
 }
 
 ConditionTimer::~ConditionTimer()
@@ -21,20 +23,38 @@ ConditionTimer::~ConditionTimer()
 
 void ConditionTimer::Init()
 {
-	time_ = 0.f;
+	current_time_ = 0.f;
 	is_stop_ = TRUE;
 	is_end_ = FALSE;
+	
+	if (time_ != nullptr)
+	{
+		time_->Init();
+		time_->SetIsActive(TRUE);
+	}
 }
 
 void ConditionTimer::Update()
 {
+	if (time_ != nullptr)
+	{
+		time_->Update();
+	}
 	is_end_current_frame_ = FALSE;
 	if (is_stop_)	{ return; }
 	if (is_end_)	{ return; }
-	time_ += FPS::GetInstance().GetDeltaTime();
-	if (time_ > max_time_)
+	if (time_ != nullptr)
+	{
+		current_time_ += time_->GetDeltaTime();
+	}
+	else
+	{
+		current_time_ += FPS::GetInstance().GetDeltaTime();
+	}
+	
+	if (current_time_ > max_time_)
 	{ 
-		time_ = max_time_; 
+		current_time_ = max_time_; 
 		is_end_ = TRUE;
 		is_end_current_frame_ = TRUE;
 	}
@@ -56,20 +76,25 @@ void ConditionTimer::ReStart()
 	is_stop_ = FALSE;
 	is_end_  = FALSE;
 	is_end_current_frame_ = FALSE;
-	time_	 = 0.f;
+	current_time_	 = 0.f;
 }
 
 void ConditionTimer::ReSet()
 {
 	is_stop_ = TRUE;
 	is_end_ = FALSE;
-	time_ = 0.f;
+	current_time_ = 0.f;
 }
 
 void ConditionTimer::Max()
 {
-	time_ = max_time_;
+	current_time_ = max_time_;
 	is_end_ = TRUE;
+}
+
+void ConditionTimer::RegistrationTimeManager()
+{
+	TimeManager::GetInstance().AddResource(time_.get());
 }
 
 const float ConditionTimer::GetMaxTime() const
@@ -79,7 +104,7 @@ const float ConditionTimer::GetMaxTime() const
 
 const float ConditionTimer::GetRatio() const
 {
-	return time_ / max_time_;
+	return current_time_ / max_time_;
 }
 
 const bool ConditionTimer::GetIsStop() const

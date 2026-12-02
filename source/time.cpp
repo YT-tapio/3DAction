@@ -5,15 +5,20 @@
 #include"condition_timer.h"
 #include"variable_timer.h"
 #include"lerp.h"
+#include<vector>
+#include"time_manager.h"
 
 Time::Time()
 	: base_delta_time_(FPS::GetInstance().GetDeltaTime())
 	, delta_time_(base_delta_time_)
 	, target_time_scale_(1.f)
 	, time_scale_(1.f)
+	, current_timer_(0.f)
+	, change_max_time_(0.f)
 	, change_scale_(FALSE)
+	, is_active_(FALSE)
 {
-	variable_timer_ = std::make_shared<VariableTimer>(0.f);
+
 }
 
 Time::~Time()
@@ -23,7 +28,8 @@ Time::~Time()
 
 void Time::Init()
 {
-	base_delta_time_ = FPS::GetInstance().GetDeltaTime();
+	auto delta_time = FPS::GetInstance().GetDeltaTime();
+	base_delta_time_ = delta_time;
 	target_time_scale_ = 1.f;
 	time_scale_ = 1.f;
 	delta_time_ = base_delta_time_ * time_scale_;
@@ -31,7 +37,7 @@ void Time::Init()
 
 void Time::Update()
 {
-
+	if (!is_active_) { return; }
 	if (change_scale_)
 	{
 		// 変化方法
@@ -49,9 +55,9 @@ void Time::Update()
 		if (time_scale_ == target_time_scale_)
 		{
 			// タイマーを動かす
-			variable_timer_->Update();
+ 			current_timer_ += FPS::GetInstance().GetDeltaTime();
 			// variable_timer_->
-			if(variable_timer_->GetIsEnd())
+			if(change_max_time_ <= current_timer_)
 			{
 				target_time_scale_ = 1.f;
 				if (transition_method_ == TimeTransitionMethod::kMoment) { time_scale_ = target_time_scale_; }
@@ -75,13 +81,18 @@ void Time::Update()
 
 void Time::SetTimeScale(const float& target_time_scale, const float& time,TimeTransitionMethod method)
 {
+	if (!is_active_) { return; }
 	target_time_scale_ = target_time_scale;
 	transition_method_ = method;
 	if (transition_method_ == TimeTransitionMethod::kMoment) { time_scale_ = target_time_scale_; }
-	variable_timer_->Stop();
-	variable_timer_->ChangeMaxTime(time);
-	variable_timer_->ReStart();
+	current_timer_ = 0.f;
+	change_max_time_ = time;
 	change_scale_ = TRUE;
+}
+
+void Time::SetIsActive(const bool& is_active)
+{
+	is_active_ = is_active;
 }
 
 const float Time::GetDeltaTime() const

@@ -5,7 +5,7 @@ class AttackRangeRectangle : public AttackRange
 {
 public:
 
-	AttackRangeRectangle();
+	AttackRangeRectangle(const std::string& name);
 
 	~AttackRangeRectangle() override;
 
@@ -19,7 +19,7 @@ public:
 
 private:
 
-	void LoadFile();
+	void LoadFile(const std::string& name);
 
 	/// <summary>
 	/// dir‚©‚ç‰ñ“]—Ê‚ğŠ„‚èo‚·

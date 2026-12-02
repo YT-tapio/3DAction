@@ -22,7 +22,7 @@ PopupUI::PopupUI()
 	, is_jump_(FALSE)
 	, is_active_(FALSE)
 {
-
+	time_->SetIsActive(TRUE);
 }
 
 PopupUI::~PopupUI()

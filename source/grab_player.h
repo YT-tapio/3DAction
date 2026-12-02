@@ -5,12 +5,14 @@
 class AnimatorBase;
 class RigidBody;
 class ConditionTimer;
+class IAttackRangeGroup;
 
 class GrabPlayer : public IBehavior , public IPhysicsEventReceiver
 {
 public:
 
-	GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator,std::weak_ptr<RigidBody> owner_rigid_body,VECTOR* owner_pos,VECTOR* target_pos,const float& speed, const float& time);
+	GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator,std::weak_ptr<RigidBody> owner_rigid_body,
+		std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos,VECTOR* target_pos,const float& speed, const float& time);
 
 	~GrabPlayer() override;
 
@@ -41,6 +43,8 @@ private:
 	std::weak_ptr<RigidBody> owner_rigid_body_;
 
 	std::shared_ptr<RigidBody> rigid_body_;
+
+	std::weak_ptr<IAttackRangeGroup> attack_range_group_;
 
 	std::unique_ptr<ConditionTimer> timer_;
 

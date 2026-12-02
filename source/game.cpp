@@ -50,6 +50,7 @@
 #include"enemy_controller.h"
 #include"input_control_ui.h"
 #include"attack_target_repository.h"
+#include"time_manager.h"
 
 Game::Game()
 	: SceneBase()
@@ -109,6 +110,7 @@ Game::~Game()
 	Physics::GetInstance().End();
 	SoundManager::GetInstance().AllStop();
 	Brain::GetInstance().DeleteVirtualCamera();
+	TimeManager::GetInstance().DeleteResource();
 }
 
 void Game::Init()

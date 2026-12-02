@@ -11,7 +11,7 @@
 #include"character_base.h"
 #include"animator_base.h"
 #include"attack_range_group_interface.h"
-#include<iostream>
+
 DispAttackRange::DispAttackRange(std::weak_ptr<ObjectBase> owner, VECTOR* pos, const VECTOR& attack_range_scale, 
 	std::function<bool()> end_function, const float& time, std::shared_ptr<IAttackRangeGroup> attack_range_group)
 	: BehaviorBase(owner)
@@ -26,7 +26,7 @@ DispAttackRange::DispAttackRange(std::weak_ptr<ObjectBase> owner, VECTOR* pos, c
 
 DispAttackRange::~DispAttackRange()
 {
-	std::cout << "dispAttackRange" << std::endl;
+
 }
 
 void DispAttackRange::Init()

@@ -65,7 +65,7 @@ private:
 	/// ˆø”‚Åó‚¯æ‚Á‚½•¨‚ğupdate‚·‚é
 	/// </summary>
 	/// <param name="popup_uis"></param>
-	void UpdateNumberPopupUI(std::vector<std::shared_ptr<NumberPopupUI>> popup_uis);
+	void UpdateNumberPopupUI(const std::vector<std::shared_ptr<NumberPopupUI>> popup_uis);
 
 	/// <summary>
 	/// ˆø”‚Åó‚¯æ‚Á‚½•¨‚ğupdate‚·‚é

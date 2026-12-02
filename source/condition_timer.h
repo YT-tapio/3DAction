@@ -1,4 +1,6 @@
 #pragma once
+#include<memory>
+class Time;
 
 class ConditionTimer
 {
@@ -44,6 +46,11 @@ public:
 	void Max();
 
 	/// <summary>
+	/// タイムマネージャーに登録する
+	/// </summary>
+	void RegistrationTimeManager();
+
+	/// <summary>
 	/// 
 	/// </summary>
 	/// <returns></returns>
@@ -71,8 +78,10 @@ public:
 
 protected:
 
+	std::shared_ptr<Time> time_;
+
 	float max_time_;
-	float time_;
+	float current_time_;
 
 	bool is_stop_;
 	bool is_end_;
