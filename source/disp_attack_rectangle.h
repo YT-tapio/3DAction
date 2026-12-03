@@ -22,6 +22,10 @@ public:
 private:
 
 	std::weak_ptr<IAttackRangeGroup> attack_range_group_;
-	bool can_move_;
+
+	VECTOR* my_pos_;
+	VECTOR* target_pos_;
+
+	bool can_avoid_;
 
 };

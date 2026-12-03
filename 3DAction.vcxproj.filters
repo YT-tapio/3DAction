@@ -1286,6 +1286,9 @@
     <ClCompile Include="source\disp_attack_rectangle.cpp">
       <Filter>ソース ファイル\behavior</Filter>
     </ClCompile>
+    <ClCompile Include="source\animation_cancel.cpp">
+      <Filter>ソース ファイル\behavior</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="source\application.h">
@@ -2168,6 +2171,9 @@
       <Filter>ソース ファイル\behavior\grab_player</Filter>
     </ClInclude>
     <ClInclude Include="source\disp_attack_rectangle.h">
+      <Filter>ソース ファイル\behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="source\animation_cancel.h">
       <Filter>ソース ファイル\behavior</Filter>
     </ClInclude>
   </ItemGroup>

@@ -35,7 +35,8 @@ void AttackRangeRectangle::Update()
 	// if (VSize(target_scale_) == VSize(scale_)) { return; }	// ˆê‚É‚È‚Á‚½‚çœŠO
 	timer_->Update();
 	// Damp‚·‚é
-	scale_ = Lerp::DampV(scale_, target_scale_, 0.4f);
+	const float kSpeed = 0.4f;
+	scale_ = Lerp::DampV(scale_, target_scale_, kSpeed);
 	leading_up_scale_.z = scale_.z;
 	leading_up_scale_.y = scale_.y;
 	
