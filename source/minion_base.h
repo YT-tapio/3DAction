@@ -62,4 +62,7 @@ private:
 	std::shared_ptr<NodeBase> MakeLookAtPlayerNode(std::shared_ptr<EnemyBase> mine);
 
 	std::shared_ptr<NodeBase> MakeGrabPlayerNode(std::shared_ptr<EnemyBase> mine);
+
+	std::shared_ptr<NodeBase> MakeAnimationCancelNode();
+
 };

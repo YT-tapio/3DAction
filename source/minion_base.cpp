@@ -39,6 +39,7 @@
 #include"look_at_target.h"
 #include"decide_attack_target_from_player.h"
 #include"grab_player.h"
+#include"animation_cancel.h"
 
 #include"change_method.h"
 #include"hit_red_body.h"
@@ -187,8 +188,9 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 
 	auto grab_node = MakeGrabPlayerNode(mine);
 
+	auto animation_cancel_node = MakeAnimationCancelNode();
+
 	auto encounter_roar_node = MakeEncounterRoarNode(mine);
-	auto grab_roar_node = MakeRoarNode(mine, "grab_roar");
 	std::function<bool()> condition = [this]()-> bool
 		{
 			float dist_to_player = VSize(VSub(target_player_pos_, pos_));
@@ -197,9 +199,9 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 
 	std::vector<std::shared_ptr<NodeBase>> action_nodes;
 	action_nodes.emplace_back(decide_target);
-	//action_nodes.emplace_back(grab_roar_node);
-	//action_nodes.emplace_back(grab_node);
-	action_nodes.emplace_back(punch_node);
+	action_nodes.emplace_back(grab_node);
+	action_nodes.emplace_back(animation_cancel_node);
+	//action_nodes.emplace_back(punch_node);
 	action_nodes.emplace_back(look_at_player_node);
 	auto sequence_node = std::make_shared<SequenceNode>(action_nodes);
 	std::pair<std::shared_ptr<NodeBase>, std::shared_ptr<NodeBase>> nodes;
@@ -313,15 +315,25 @@ std::shared_ptr<NodeBase> MinionBase::MakeGrabPlayerNode(std::shared_ptr<EnemyBa
 {
 	std::shared_ptr<NodeBase> node = nullptr;
 
-	auto roar_node = MakeRoarNode(mine, "grab_roar");
-	auto grab_behavior = std::make_shared<GrabPlayer>(animator_, rigid_body_, attack_range_group_,&pos_, &target_player_pos_, 2.f, 1.f);
+	// ìñÇΩÇËîªíËÇï\é¶Ç∑ÇÈÉmÅ[Éh
+
+	auto grab_behavior = std::make_shared<GrabPlayer>(animator_, rigid_body_, attack_range_group_,&pos_, &target_player_pos_, 1.f, 1.f);
 	auto grab_node = std::make_shared<ActionNode>(grab_behavior);
 	auto wait_node = MakeLookAtPlayerNode(mine);
 	std::vector<std::shared_ptr<NodeBase>> nodes;
-	nodes.emplace_back(roar_node);
 	nodes.emplace_back(grab_node);
 	nodes.emplace_back(wait_node);
 
 	node = std::make_shared<SequenceNode>(nodes);
+	return node;
+}
+
+std::shared_ptr<NodeBase> MinionBase::MakeAnimationCancelNode()
+{
+	std::shared_ptr<NodeBase> node = nullptr;
+
+	auto cancel_animation = std::make_shared<AnimationCancel>(animator_);
+	node = std::make_shared<ActionNode>(cancel_animation);
+
 	return node;
 }

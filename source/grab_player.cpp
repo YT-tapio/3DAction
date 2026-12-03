@@ -26,11 +26,12 @@ GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr
 	, coll_pos_(VectorAssistant::VGetZero())
 	, dir_(VectorAssistant::VGetZero())
 	, vel_(VectorAssistant::VGetZero())
+	, state_(State::kRoar)
 	, speed_(speed)
 	, is_end_(FALSE)
 {
 	// 当たり判定の生成
-	auto collider = std::make_shared<Capsule>(2.f, 3.f, VectorAssistant::VGetZero());
+	auto collider = std::make_shared<Capsule>(5.f, 3.f, VectorAssistant::VGetZero());
 	rigid_body_ = std::make_shared<RigidBody>(collider, &coll_pos_, FALSE, TRUE, 0.f, 0.f);
 }
 
@@ -54,24 +55,20 @@ void GrabPlayer::Entry()
 	// アニメーションの再生を依頼
 	auto animator = owner_animator_.lock();
 	if (animator == nullptr) { return; }
-	auto rigid_body = owner_rigid_body_.lock();
-	if (rigid_body == nullptr) { return; }
-
-	animator->PlayRequest("grab_run");
-
+	animator->PlayRequest("grab_roar");
+	state_ = State::kRoar;
+	
 	vel_ = VectorAssistant::VGetZero();
+	
 	// ターゲットの場所に走る
 	auto owner_pos = *owner_pos_;
 	auto target_pos = *target_pos_;
 	dir_ = VectorAssistant::VGetDir(owner_pos, target_pos);
-	timer_->ReStart();
 	is_end_ = FALSE;
-	UpdateCollPos();
-	rigid_body_->Active();
 	if (auto attack_range_group = attack_range_group_.lock())
 	{
-		const auto kScale = VGet(5.f, 1.f, 10.f);
-		const auto kTime = 1.f;
+		const auto kScale = VGet(7.f, 1.f, 30.f);
+		const auto kTime = 2.5f;
 
 		auto end_function = [this]() -> bool
 			{
@@ -79,34 +76,45 @@ void GrabPlayer::Entry()
 			};
 		attack_range_group->CantAvoidRectangleDrawRequest(owner_pos, kScale, dir_, kTime, end_function);
 	}
-	
-
-	//printfDx("grab_player_entry\n");
 }
 
 BehaviorStatus GrabPlayer::Update()
 {
-	auto animator = owner_animator_.lock();
-	if (animator == nullptr) { return BehaviorStatus::kFailure; }
-	auto rigid_body = owner_rigid_body_.lock();
-	if (rigid_body == nullptr) { return BehaviorStatus::kFailure; }
-	timer_->Update();
-	const float speed = speed_ * FPS::GetInstance().GetDeltaTime() * FPS::GetInstance().GetTargetFPS();
-	vel_ = VScale(dir_, speed);
-	UpdateCollPos();
-	// 速度を与える
-	rigid_body->SetTargetVelocity(vel_);
-
-	if (timer_->GetIsEnd()) { is_end_ = TRUE; }
-
-	// 終了条件複数のためこの形
-	if (is_end_)
+	auto behavior_status = BehaviorStatus::kFailure;
+	while (TRUE)
 	{
-		rigid_body_->NotActive();
-		return BehaviorStatus::kComplete;
+		switch (state_)
+		{
+		case State::kRoar:
+			behavior_status = RoarUpdate();
+
+			if (behavior_status == BehaviorStatus::kComplete)
+			{
+				GrabEntry();
+			}
+			break;
+
+		case State::kGrab:
+			behavior_status = GrabUpdate();
+			if (behavior_status == BehaviorStatus::kComplete)
+			{
+				GrabbingEntry();
+			}
+			break;
+
+		case State::kGrabbing:
+			behavior_status = GrabbingUpdate();
+			return behavior_status;
+			break;
+		}
+
+		if (behavior_status != BehaviorStatus::kComplete && state_ != State::kGrabbing)
+		{
+			break;
+		}
 	}
 
-	return BehaviorStatus::kRunning;
+	return behavior_status;
 }
 
 void GrabPlayer::Exit()
@@ -135,6 +143,69 @@ void GrabPlayer::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 std::shared_ptr<RigidBody> GrabPlayer::GetRigidBody()
 {
 	return rigid_body_;
+}
+
+BehaviorStatus GrabPlayer::RoarUpdate()
+{
+	if (auto animator = owner_animator_.lock())
+	{
+		if (animator->GetIsEnd("grab_roar"))
+		{
+			return BehaviorStatus::kComplete;
+		}
+	}
+	return BehaviorStatus::kRunning;
+}
+
+void GrabPlayer::GrabEntry()
+{
+	auto animator = owner_animator_.lock();
+	if (animator == nullptr) { return; }
+	auto rigid_body = owner_rigid_body_.lock();
+	if (rigid_body == nullptr) { return; }
+	state_ = State::kGrab;
+	animator->PlayRequest("grab_run");
+	vel_ = VectorAssistant::VGetZero();
+
+	timer_->ReStart();
+	UpdateCollPos();
+	rigid_body_->Active();
+}
+
+BehaviorStatus GrabPlayer::GrabUpdate()
+{
+	auto animator = owner_animator_.lock();
+	if (animator == nullptr) { return BehaviorStatus::kFailure; }
+	auto rigid_body = owner_rigid_body_.lock();
+	if (rigid_body == nullptr) { return BehaviorStatus::kFailure; }
+	timer_->Update();
+	const float speed = speed_ * FPS::GetInstance().GetDeltaTime() * FPS::GetInstance().GetTargetFPS();
+	vel_ = VScale(dir_, speed);
+	UpdateCollPos();
+	// 速度を与える
+	rigid_body->SetTargetVelocity(vel_);
+
+	if (timer_->GetIsEnd()) { is_end_ = TRUE; }
+
+	// 終了条件複数のためこの形
+	if (is_end_)
+	{
+		rigid_body_->NotActive();
+		return BehaviorStatus::kComplete;
+	}
+
+	return BehaviorStatus::kRunning;
+}
+
+void GrabPlayer::GrabbingEntry()
+{
+	rigid_body_->NotActive();
+	state_ = State::kGrabbing;
+}
+
+BehaviorStatus GrabPlayer::GrabbingUpdate()
+{
+	return BehaviorStatus::kComplete;
 }
 
 void GrabPlayer::UpdateCollPos()

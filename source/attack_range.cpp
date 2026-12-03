@@ -20,8 +20,7 @@ AttackRange::AttackRange()
 	, leading_up_scale_(VectorAssistant::VGetZero())
 	, timer_(std::make_shared<VariableTimer>(0.f))
 {
-	time_->SetIsActive(TRUE);
-	TimeManager::GetInstance().AddResource(time_.get());
+	timer_->RegistrationTimeManager();
 }
 
 AttackRange::~AttackRange()
@@ -32,7 +31,9 @@ AttackRange::~AttackRange()
 
 void AttackRange::Init()
 {
-	pos_				= VectorAssistant::VGetZero();
+	timer_->Init();
+	timer_->Stop();
+	pos_			= VectorAssistant::VGetZero();
 	scale_			= VectorAssistant::VGetSame(1.f);
 	target_scale_	= VectorAssistant::VGetSame(0.f);
 }

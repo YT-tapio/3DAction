@@ -44,6 +44,17 @@ void AttackRangeGroup::Init()
 	{
 		attack_ranges_.second->Init();
 	}
+
+	for (auto& attack_ranges_ : attack_range_rectangles_ui_)
+	{
+		attack_ranges_.second->Init();
+	}
+
+	for (auto& attack_ranges_ : attack_range_cant_avoid_rectangles_ui_)
+	{
+		attack_ranges_.second->Init();
+	}
+
 }
 
 void AttackRangeGroup::Update()
