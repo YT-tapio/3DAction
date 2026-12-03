@@ -52,8 +52,6 @@
 #include"approach_and_attack.h"
 #include"summon_enemy_group.h"
 #include"decide_attack_target_from_player.h"
-#include"wait_behavior.h"
-#include"stop_move.h"
 
 #include"time.h"
 #include"vector_assistant.h"
@@ -486,8 +484,7 @@ std::shared_ptr<NodeBase> BossElude::MakeStopMoveNode()
 {
 	std::shared_ptr<NodeBase> node = nullptr;
 
-	auto cant_move = std::make_shared<StopMove>(rigid_body_);
-	node = std::make_shared<ActionNode>(cant_move);
+	
 	return node;
 }
 
@@ -515,10 +512,6 @@ std::shared_ptr<NodeBase> BossElude::MakeSuperAttackNode(std::shared_ptr<EnemyBa
 std::shared_ptr<NodeBase> BossElude::MakeWaitNode(const float& time)
 {
 	std::shared_ptr<NodeBase> node = nullptr;
-
-	auto wait_behavior = std::make_shared<WaitBehavior>(time);
-
-	node = std::make_shared<ActionNode>(wait_behavior);
 
 	return node;
 }
