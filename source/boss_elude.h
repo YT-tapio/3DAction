@@ -42,6 +42,8 @@ private:
 
 	std::shared_ptr<NodeBase> MakeStampNode(std::shared_ptr<EnemyBase> mine, std::function<Phase()> current_phase);
 
+	std::shared_ptr<NodeBase> MakeJumpNode(std::shared_ptr<EnemyBase> mine, const std::string& anim_name, const float& timing_min, const float& timing_max, const float& power);
+
 	std::shared_ptr<NodeBase> MakeDoublePunchNode(std::shared_ptr<EnemyBase> mine, std::function<Phase()> current_phase);
 
 	std::shared_ptr<NodeBase> MakeComboAttackNode(std::shared_ptr<EnemyBase> mine, std::function<Phase()> current_phase);
@@ -53,6 +55,15 @@ private:
 	std::shared_ptr<NodeBase> MakeDecideTargetNode(std::shared_ptr<EnemyBase> mine);
 
 	std::shared_ptr<NodeBase> MakeSummonEnemyGroup(std::shared_ptr<EnemyBase> mine, std::function<Phase()> current_phase);
+
+	/// <summary>
+	/// •KŽE‹Z
+	/// </summary>
+	std::shared_ptr<NodeBase> MakeSuperAttackNode(std::shared_ptr<EnemyBase> mine,std::function<Phase()> current_phase);
+
+	std::shared_ptr<NodeBase> MakeStopMoveNode();
+
+	std::shared_ptr<NodeBase> MakeWaitNode(const float& time);
 
 private:
 
