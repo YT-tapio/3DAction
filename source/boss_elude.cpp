@@ -52,6 +52,8 @@
 #include"approach_and_attack.h"
 #include"summon_enemy_group.h"
 #include"decide_attack_target_from_player.h"
+#include"wait_behavior.h"
+#include"stop_move.h"
 
 #include"time.h"
 #include"vector_assistant.h"
@@ -165,9 +167,11 @@ void BossElude::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 	auto magic_node = MakeMagicNode(mine, current_phase);
 	// タックル
 	auto tackle_node = MakeMultiRoarTackleNode(mine, current_phase);
-
-	auto enemy_summon_node = MakeSummonEnemyGroup(mine, current_phase);
+	// 敵召喚
+	auto summon_enemy_node = MakeSummonEnemyGroup(mine, current_phase);
 	
+	// 
+	auto super_attack_node = MakeSuperAttackNode(mine, current_phase);
 
 	// ランダムのnodeに代入
 	std::vector<std::shared_ptr<NodeBase>> attack_random_nodes;
@@ -175,8 +179,8 @@ void BossElude::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 	attack_random_nodes.emplace_back(stamp_node);
 	//attack_random_nodes.emplace_back(magic_node);
 	attack_random_nodes.emplace_back(tackle_node);
-	attack_random_nodes.emplace_back(enemy_summon_node);
-
+	attack_random_nodes.emplace_back(summon_enemy_node);
+	attack_random_nodes.emplace_back(super_attack_node);
 	// 追いかけるときのノード
 	std::vector<std::shared_ptr<NodeBase>> random_nodes_far;
 	auto random_attack_node = std::make_shared<RandomNode>(attack_random_nodes);
@@ -312,19 +316,13 @@ std::shared_ptr<NodeBase> BossElude::MakeStampNode(std::shared_ptr<EnemyBase> mi
 	// 上から降ってくるノードを生成
 	std::vector<std::shared_ptr<NodeBase>> stump_nodes;
 
-	std::pair<float, float> timing;
-	timing.first = 0.38f;
-	timing.second = 0.45f;
-
-	float stump_radius = 60.f;
 
 	auto phase_node = std::make_shared<CheckPhaseNode>(Phase::second, current_phase);
 
-	// ジャンプ
-	auto jump = std::make_shared<Jump>(mine, "jumping_attack", timing, 1.f);
-	// ジャンプノード
-	auto jump_action_node = std::make_shared<ActionNode>(jump);
+	auto jump_node = MakeJumpNode(mine, "jumping_attack", 0.38f, 0.45f, 1.f);
+	
 	// スタンプ
+	float stump_radius = 60.f;
 	auto stamp = std::make_shared<Stamp>(mine, &pos_, stump_radius, "jumping_attack", 2.f, attack_info_);
 	// スタンプノード
 	auto stamp_action_node = std::make_shared<ActionNode>(stamp);
@@ -342,11 +340,25 @@ std::shared_ptr<NodeBase> BossElude::MakeStampNode(std::shared_ptr<EnemyBase> mi
 	auto stamp_ui_node = std::make_shared<ActionNode>(disp_range);
 	stump_nodes.push_back(phase_node);
 	stump_nodes.push_back(stamp_ui_node);
-	stump_nodes.push_back(jump_action_node);
+	stump_nodes.push_back(jump_node);
 	stump_nodes.push_back(stamp_action_node);
 
 	node = std::make_shared<SequenceNode>(stump_nodes);
 
+	return node;
+}
+
+std::shared_ptr<NodeBase> BossElude::MakeJumpNode(std::shared_ptr<EnemyBase> mine,const std::string& anim_name,const float& timing_min,const float& timing_max,const float& power)
+{
+	std::shared_ptr<NodeBase> node;
+
+	std::pair<float, float> timing;
+	timing.first = timing_min;
+	timing.second = timing_max;
+	// ジャンプ
+	auto jump = std::make_shared<Jump>(mine, anim_name, timing, power);
+	// ジャンプノード
+	node = std::make_shared<ActionNode>(jump);
 	return node;
 }
 
@@ -466,6 +478,47 @@ std::shared_ptr<NodeBase> BossElude::MakeSummonEnemyGroup(std::shared_ptr<EnemyB
 	
 
 	node = std::make_shared<SequenceNode>(summon_nodes);
+
+	return node;
+}
+
+std::shared_ptr<NodeBase> BossElude::MakeStopMoveNode()
+{
+	std::shared_ptr<NodeBase> node = nullptr;
+
+	auto cant_move = std::make_shared<StopMove>(rigid_body_);
+	node = std::make_shared<ActionNode>(cant_move);
+	return node;
+}
+
+std::shared_ptr<NodeBase> BossElude::MakeSuperAttackNode(std::shared_ptr<EnemyBase> mine, std::function<Phase()> current_phase)
+{
+	std::shared_ptr<NodeBase> node = nullptr;
+
+	std::vector<std::shared_ptr<NodeBase>> nodes;
+
+	auto jump_node = MakeJumpNode(mine, "jumping_attack", 0.2f, 0.3f, 2.f);
+	auto up_wait_node = MakeWaitNode(1.f);	// 上がるまで待つ
+	auto stop_move_node = MakeStopMoveNode();
+	auto wait_node = MakeWaitNode(5.f);
+
+	nodes.emplace_back(jump_node);
+	nodes.emplace_back(up_wait_node);
+	nodes.emplace_back(stop_move_node);
+	nodes.emplace_back(wait_node);
+
+	node = std::make_shared<SequenceNode>(nodes);
+
+	return node;
+}
+
+std::shared_ptr<NodeBase> BossElude::MakeWaitNode(const float& time)
+{
+	std::shared_ptr<NodeBase> node = nullptr;
+
+	auto wait_behavior = std::make_shared<WaitBehavior>(time);
+
+	node = std::make_shared<ActionNode>(wait_behavior);
 
 	return node;
 }

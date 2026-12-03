@@ -546,6 +546,15 @@
     <Filter Include="ソース ファイル\behavior\grab_player">
       <UniqueIdentifier>{59713cbc-2202-4439-96cb-26be04578f12}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\behavior\stop_move">
+      <UniqueIdentifier>{4a012607-3774-4da8-89a1-28a96d1da2fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\behavior\wait">
+      <UniqueIdentifier>{532f8983-0f59-4714-ae41-dc78dcd55ea9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\behavior\active_rigid_body">
+      <UniqueIdentifier>{b786bf7a-192f-4587-ac26-409bdb3d86b2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1285,6 +1294,15 @@
     </ClCompile>
     <ClCompile Include="source\disp_attack_rectangle.cpp">
       <Filter>ソース ファイル\behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="source\stop_move.cpp">
+      <Filter>ソース ファイル\behavior\stop_move</Filter>
+    </ClCompile>
+    <ClCompile Include="source\wait_behavior.cpp">
+      <Filter>ソース ファイル\behavior\wait</Filter>
+    </ClCompile>
+    <ClCompile Include="source\active_rigid_body.cpp">
+      <Filter>ソース ファイル\behavior\active_rigid_body</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2169,6 +2187,15 @@
     </ClInclude>
     <ClInclude Include="source\disp_attack_rectangle.h">
       <Filter>ソース ファイル\behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="source\stop_move.h">
+      <Filter>ソース ファイル\behavior\stop_move</Filter>
+    </ClInclude>
+    <ClInclude Include="source\wait_behavior.h">
+      <Filter>ソース ファイル\behavior\wait</Filter>
+    </ClInclude>
+    <ClInclude Include="source\active_rigid_body.h">
+      <Filter>ソース ファイル\behavior\active_rigid_body</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
