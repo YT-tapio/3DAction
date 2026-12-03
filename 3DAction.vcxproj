@@ -161,6 +161,7 @@
     <ClCompile Include="source\bullet_pool.cpp" />
     <ClCompile Include="source\button_ui.cpp" />
     <ClCompile Include="source\button_ui_datas.cpp" />
+    <ClCompile Include="source\animation_cancel.cpp" />
     <ClCompile Include="source\can_execute_node.cpp" />
     <ClCompile Include="source\chase.cpp" />
     <ClCompile Include="source\check_count_node.cpp" />
@@ -397,6 +398,7 @@
     <ClInclude Include="source\attack_target_info.h" />
     <ClInclude Include="source\attack_target_interface.h" />
     <ClInclude Include="source\attack_target_repository.h" />
+    <ClInclude Include="source\animation_cancel.h" />
     <ClInclude Include="source\check_skill_can_use.h" />
     <ClInclude Include="source\check_near_target.h" />
     <ClInclude Include="source\check_skill.h" />
