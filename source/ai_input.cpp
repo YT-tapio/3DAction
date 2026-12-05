@@ -17,6 +17,7 @@
 #include"selector_node.h"
 #include"sequence_node.h"
 #include"action_node.h"
+#include"reverce_node.h"
 
 #include"behavior_interface.h"
 #include"execute_skill.h"
@@ -247,32 +248,35 @@ void AIInput::MakeBehaviorTree()
 	
 	auto check_attack_phase_node = MakeCheckAttackPhase(get_attack_info, AttackPhase::kDodgeTiming);
 	
-	auto chase_attack_target_node = MakeChaseNode(get_attack_target_pos_);
 	auto check_near_target = MakeCheckNearTargetNode();
-	
+	auto chase_attack_target_node = std::make_shared<ReverceNode>(MakeChaseNode(get_attack_target_pos_));
+
 	std::vector<std::shared_ptr<NodeBase>> avoid_nodes;
+
 	avoid_nodes.emplace_back(check_attack_phase_node);
 	avoid_nodes.emplace_back(use_avoid_skill_node);
+
 	auto avoid_node = std::make_shared<SequenceNode>(avoid_nodes);
+	
 	// 遠い時のnode
 	std::vector<std::shared_ptr<NodeBase>> far_nodes;
 	far_nodes.emplace_back(check_near_target);
 	far_nodes.emplace_back(chase_attack_target_node);
-	
 	// 近い時のnode
 	std::vector<std::shared_ptr<NodeBase>> near_nodes;
 	
-	near_nodes.emplace_back(avoid_node);
-	near_nodes.emplace_back(use_strong_skill_node);
-	near_nodes.emplace_back(use_normal_skill_node);
+	near_nodes.emplace_back(avoid_node);				// 回避
+	near_nodes.emplace_back(use_strong_skill_node);		// 
+	near_nodes.emplace_back(use_normal_skill_node);		// ノーマル
 	auto far_node = std::make_shared<SelectorNode>(far_nodes);
 	
 	std::vector<std::shared_ptr<NodeBase>> nodes;
 
+	// 
 	nodes.emplace_back(far_node);
 	nodes.emplace_back(std::make_shared<SelectorNode>(near_nodes));
 	
-	auto first_node = std::make_shared<SelectorNode>(nodes);
+	auto first_node = std::make_shared<SequenceNode>(nodes);
 	behavior_tree_ = std::make_shared<BehaviorTree>(first_node);
 	behavior_tree_->Init();
 }

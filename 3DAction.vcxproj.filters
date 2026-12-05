@@ -549,6 +549,9 @@
     <Filter Include="ソース ファイル\behavior\player_ai\check_attack_phase">
       <UniqueIdentifier>{8ed122ec-9262-4d11-957f-a36eeeecc49e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\behavior_tree\node\reverce_node">
+      <UniqueIdentifier>{5293f1e7-bc40-4a19-8807-c24ae5bbabda}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1306,6 +1309,9 @@
     </ClCompile>
     <ClCompile Include="source\check_attack_phase.cpp">
       <Filter>ソース ファイル\behavior\player_ai\check_attack_phase</Filter>
+    </ClCompile>
+    <ClCompile Include="source\reverce_node.cpp">
+      <Filter>ソース ファイル\behavior_tree\node\reverce_node</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2208,6 +2214,9 @@
     </ClInclude>
     <ClInclude Include="source\check_attack_phase.h">
       <Filter>ソース ファイル\behavior\player_ai\check_attack_phase</Filter>
+    </ClInclude>
+    <ClInclude Include="source\reverce_node.h">
+      <Filter>ソース ファイル\behavior_tree\node\reverce_node</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
