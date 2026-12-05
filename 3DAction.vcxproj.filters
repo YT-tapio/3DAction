@@ -1289,6 +1289,15 @@
     <ClCompile Include="source\animation_cancel.cpp">
       <Filter>ソース ファイル\behavior</Filter>
     </ClCompile>
+    <ClCompile Include="source\stop_move.cpp">
+      <Filter>ソース ファイル\behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="source\wait_behavior.cpp">
+      <Filter>ソース ファイル\behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="source\active_rigid_body.cpp">
+      <Filter>ソース ファイル\behavior</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="source\application.h">
@@ -2174,6 +2183,15 @@
       <Filter>ソース ファイル\behavior</Filter>
     </ClInclude>
     <ClInclude Include="source\animation_cancel.h">
+      <Filter>ソース ファイル\behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="source\stop_move.h">
+      <Filter>ソース ファイル\behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="source\wait_behavior.h">
+      <Filter>ソース ファイル\behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="source\active_rigid_body.h">
       <Filter>ソース ファイル\behavior</Filter>
     </ClInclude>
   </ItemGroup>

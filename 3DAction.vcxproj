@@ -146,6 +146,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="source\active_rigid_body.cpp" />
     <ClCompile Include="source\approach_and_attack.cpp" />
     <ClCompile Include="source\attack_info.cpp" />
     <ClCompile Include="source\attack_info_holder_interface.cpp" />
@@ -324,6 +325,7 @@
     <ClCompile Include="source\status_container.cpp" />
     <ClCompile Include="source\status_holder_interface.cpp" />
     <ClCompile Include="source\stat_modifire_group.cpp" />
+    <ClCompile Include="source\stop_move.cpp" />
     <ClCompile Include="source\string_ui.cpp" />
     <ClCompile Include="source\sub_screen.cpp" />
     <ClCompile Include="source\summonable_interface.cpp" />
@@ -387,6 +389,7 @@
     <ClCompile Include="source\sphere.cpp" />
     <ClCompile Include="source\stage.cpp" />
     <ClCompile Include="source\player.cpp" />
+    <ClCompile Include="source\wait_behavior.cpp" />
     <ClCompile Include="source\wait_node.cpp" />
     <ClCompile Include="source\won_camera.cpp" />
     <ClCompile Include="source\won_ui.cpp" />
@@ -395,6 +398,7 @@
     <ClCompile Include="source\attack_target_repository.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="source\active_rigid_body.h" />
     <ClInclude Include="source\attack_target_info.h" />
     <ClInclude Include="source\attack_target_interface.h" />
     <ClInclude Include="source\attack_target_repository.h" />
@@ -489,6 +493,7 @@
     <ClInclude Include="source\enemy_summoner.h" />
     <ClInclude Include="source\start_guide.h" />
     <ClInclude Include="source\start_string_ui.h" />
+    <ClInclude Include="source\stop_move.h" />
     <ClInclude Include="source\summonable_interface.h" />
     <ClInclude Include="source\summon_enemy_group.h" />
     <ClInclude Include="source\target_selector.h" />
@@ -499,6 +504,7 @@
     <ClInclude Include="source\title_player_controller.h" />
     <ClInclude Include="source\title_second_camera.h" />
     <ClInclude Include="source\title_six_camera.h" />
+    <ClInclude Include="source\wait_behavior.h" />
     <ClInclude Include="source\won_camera.h" />
     <ClInclude Include="source\fade.h" />
     <ClInclude Include="source\fade_color_type.h" />
