@@ -1,7 +1,7 @@
 #include<functional>
 #include"check_attack_phase.h"
 #include"attack_phase.h"
-
+#include"DxLib.h"
 
 CheckAttackPhase::CheckAttackPhase(std::function<AttackPhase()> current_attack_phase,const AttackPhase& target_attack_phase)
 	: IBehavior()
@@ -23,7 +23,7 @@ void CheckAttackPhase::Init()
 
 void CheckAttackPhase::Entry()
 {
-
+	printfDx("敵の攻撃phaseチェック\n");
 }
 
 BehaviorStatus CheckAttackPhase::Update()

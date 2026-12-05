@@ -13,7 +13,6 @@ class AttackTargetRepository;
 
 enum class AttackID;
 
-
 class AIInput : public InputBase
 {
 public:

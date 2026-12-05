@@ -27,7 +27,7 @@ void CheckNearTarget::Init()
 
 void CheckNearTarget::Entry()
 {
-
+	printfDx("check_near_target\n");
 }
 
 BehaviorStatus CheckNearTarget::Update()
@@ -38,8 +38,12 @@ BehaviorStatus CheckNearTarget::Update()
 	auto target_pos = target_selector->GetAttackTarget()->GetAttackTargetInfo().pos;
 
 	auto owner_target_dist = VSub(owner_pos, target_pos);
-	auto state = VSize(owner_target_dist) < near_dist_ ? BehaviorStatus::kComplete : BehaviorStatus::kFailure;
+	auto owner_target_dist_size = VSize(owner_target_dist);
+	auto state = owner_target_dist_size < near_dist_ ? BehaviorStatus::kComplete : BehaviorStatus::kFailure;
 
+	if (state == BehaviorStatus::kFailure) { printfDx("ターゲットが遠いです\n"); }
+	if (state == BehaviorStatus::kComplete) { printfDx("ターゲットが近いです\n"); }
+	
 	return state;
 }
 

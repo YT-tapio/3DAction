@@ -61,7 +61,6 @@ void ComboSkill::Update()
 		is_attack = TRUE;
 		Correction(combo_action);
 		cool_time_->ReSet();
-		can_use_ = FALSE;
 		SoundManager::GetInstance().SetPos("approach_enemy", owner_.lock()->GetPosition());
 		SoundManager::GetInstance().Play3DSound("approach_enemy");
 	}
@@ -73,6 +72,7 @@ void ComboSkill::Update()
 		{
 			if (is_attack) { return; }
 			is_active_ = FALSE;
+			can_use_ = FALSE;
 			combo_action->Exit();
 			owner_.lock()->SetIsStop(FALSE);
 			// ‚±‚±‚Åcool_time‚ðŠJŽn

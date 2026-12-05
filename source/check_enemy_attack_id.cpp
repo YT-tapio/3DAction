@@ -1,7 +1,7 @@
 #include<functional>
 #include"check_enemy_attack_id.h"
 #include"attack_id.h"
-
+#include"DxLib.h"
 CheckEnemyAttackID::CheckEnemyAttackID(std::function<AttackID()> current_target_attack_id, AttackID target_attack_id)
 	: IBehavior()
 	, current_target_attack_id_(current_target_attack_id)
@@ -22,7 +22,7 @@ void CheckEnemyAttackID::Init()
 
 void CheckEnemyAttackID::Entry()
 {
-
+	printfDx("‚È‚ñ‚ÌUŒ‚‚©‚ğ”»’f\n");
 }
 
 BehaviorStatus CheckEnemyAttackID::Update()

@@ -1,167 +1,193 @@
 ﻿0:ChangeWindowMode実行 
 1:ウインドウモードフラグが立てられました
 3:ＤＸライブラリの初期化処理開始
-4:	システムの情報を出力します
-6:		ＤＸライブラリ Ver3.24f
-6:		論理プロセッサの数 : 16
-7:		ＯＳ  Windows11 ( Build 26300  )
-108:		現時点のＣＰＵ動作速度：大体2.90GHz
-108:		ＭＭＸ命令を使用します
-109:		ＳＳＥ命令が使用可能です
-109:		ＳＳＥ２命令が使用可能です
-109:		ＣＰＵベンダ：GenuineIntel
-112:		ＣＰＵ名：13th Gen Intel(R) Core(TM) i7-13620H
-112:	ＣＯＭの初期化... 成功
-137:	非同期読み込み処理の初期化...成功
-138:	ファイルアクセス処理の初期化...成功
-140:	メモリ総量:32497.39MB  空きメモリ領域:16381.61MB 
-140:	タイマーの精度を検査します
-140:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
-141:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
-142:	 
-142:	ソフトの二重起動検査... 二重起動はされていませんでした
-143:	ウインドウクラスを登録します... 登録に成功しました
-144:	ウインドウモード起動用のウインドウを作成します
-144:	ディスプレイ情報のセットアップ開始
-146:		モニターの数：1  ディスプレイデバイスの数：8
-146:		No.0  モニター名：\\.\DISPLAY1　2560x1440　32bit　165Hz  144x144dpi
-154:	ディスプレイ情報のセットアップ完了
-154:	ウインドウ矩形 ( 58, -28 )-( 2480, 1378 )
-157:	ウインドウの作成に成功しました
-158:	ウインドウを表示します
-178:	ＩＭＥを無効にしました
-180:	ウインドウスタイルをウインドウモード用に変更します... 完了
-205:	XInput DLL の読み込み中... 成功
-208:	DirectInput関係初期化処理
-209:		DirectInput8 の取得を試みます...成功
-226:			引き続き初期化処理... 初期化成功
-229:		ジョイパッドの初期化... 
-230:			XInput 対応コントローラーのチェックを開始します
-230:				XInput 対応コントローラー No.0 をチェック
-231:				XInput 対応コントローラー No.0 の接続は確認できませんでした
-231:				XInput 対応コントローラー No.1 をチェック
-232:				XInput 対応コントローラー No.1 の接続は確認できませんでした
-232:				XInput 対応コントローラー No.2 をチェック
-233:				XInput 対応コントローラー No.2 の接続は確認できませんでした
-233:				XInput 対応コントローラー No.3 をチェック
-234:				XInput 対応コントローラー No.3 の接続は確認できませんでした
-234:			XInput 対応コントローラーのチェック完了
-235:			DirectInput 対応ジョイパッドの列挙を開始します
-262:			DirectInput 対応ジョイパッドの列挙終了
-263:		ジョイパッドの初期化は正常に終了しました
-263:		マウスデバイスの初期化... 初期化成功
-264:		キーボードデバイスの初期化... 初期化成功
-267:	DirectInput 関連の初期化は正常に終了しました
-270:	WASAPI の初期化を行います
-273:		デバイス名 : スピーカー (Realtek(R) Audio)
-332:		デフォルト遅延時間 : 10.000 ms
-333:		最小遅延時間       : 3.000 ms
-333:		遅延時間           : 10.000 ms
-334:		チャンネル数  　   : 2 ch
-335:		量子化ビット深度   : 32 bit
-335:		有効ビット深度　   : 32 bit
-336:		サンプリングレート : 48000 Hz
-336:		データ形式         : 浮動小数点型
-852:		動作モード         : 共有モード
-853:	WASAPI の初期化は正常に終了しました
-856:	d3d11.dll の読み込み.... 成功
-859:	dxgi.dll の読み込み.... 成功
-860:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
-861:	IDXGIFactory2 を作成します.... 成功
-884:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
-885:	IDXGIAdapter を列挙
-885:		Adapter No.0 Desc:NVIDIA GeForce RTX 4060 Laptop GPU  VRAM:7956MB
-886:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 2560, 1440 )
-886:		Adapter No.1 Desc:Intel(R) UHD Graphics  VRAM:128MB
-886:		Adapter No.2 Desc:Microsoft Basic Render Driver  VRAM:0MB
-886:	API D3D11CreateDevice のアドレスを取得します.... 成功
-889:	IDXGIAdapter を取得します.... 成功
-890:	IDXGIAdapter1 を取得します.... 成功
-891:	IDXGIAdapter2 を取得します.... 成功
-892:	IDXGIAdapter3 を取得します.... 成功
-893:	IDXGIAdapter4 を取得します.... 成功
-893:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
-894:	ID3D11Device オブジェクトを取得します.... 成功
-1031:	IDXGIDevice1 を取得します.... 成功
-1032:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
-1032:	[ウインドウモード 1600x900 ( 80, 26 )-( 2480, 1376 )]
-1033:	IDXGISwapChain2 を作成します.... 成功
-1034:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
-1034:	IDXGIOutput を取得します.... 成功
-1035:	Graphics Device:NVIDIA GeForce RTX 4060 Laptop GPU
-1036:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-1036:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
-1036:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
-1036:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
-1038:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-1038:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-1039:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
-1039:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-1039:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
-1040:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-1040:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
-1041:	ＤＸＴ２テクスチャフォーマットは使えません
-1041:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
-1042:	ＤＸＴ４テクスチャフォーマットは使えません
-1042:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
-1043:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
-1043:	BC7_UNORM_SRGB テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM_SRGB です
-1044:	ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
-1044:	ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
-1044:	ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-1045:	１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-1045:	１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-1045:	１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-1046:	１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
-1046:	２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
-1046:	２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-1048:	２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-1048:	２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-1048:	描画用 16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
-1049:	描画用 32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
-1049:	描画用アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
-1050:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
-1050:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
-1051:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
-1051:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
-1051:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
-1052:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
-1052:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
-1053:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
-1053:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
-1054:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
-1054:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
-1055:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
-1055:	同時にレンダリングできるバッファの数:8
-1055:	最大テクスチャサイズ　幅:16384 高さ:16384
-1056:	標準描画用の頂点バッファの作成.... 成功
-1057:	シェーダーコード関係の初期化.... 成功
-1064:	各種シェーダー用定数バッファの作成.... 成功
-1065:	各種 ID3D11InputLayout の作成.... 成功
-1076:	画像の単純転送処理の初期化... 成功
-1077:	深度バッファを作成します.... 成功
-1078:	フォントの初期化を行います
-1080:	フォントの初期化は正常に終了しました
-1169:	文字コードバッファの初期化を行います... 完了しました
-1183:ＤＸライブラリの初期化処理終了
-8260:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
-8269:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
-8277:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
-8738:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
-48945:フォントの初期化を行います
-48946:フォントの初期化は正常に終了しました
-49005:d3d11.dll の解放 1
-49005:dxgi.dll の解放 1
-49006:Direct3D11 のオブジェクト数を出力
-49006:Direct3D11 のオブジェクト合計数 : 0
-49008:DirectInput 関連の終了処理... 完了
-49008:サウンド関連の終了処理... 完了
-49038:ウィンドウ関連の終了処理... ウインドウを閉じようとしています
-49045:ウインドウが破棄されようとしています
-49046:ソフトを終了する準備が整いました
-49118:完了
-49118:ＣＯＭを終了... 完了
-49118:
-49119:Alloc memory dump
-49119:	Total size:0(0.000kb)  Alloc num:0
-49120:
+3:	システムの情報を出力します
+4:		ＤＸライブラリ Ver3.24f
+4:		論理プロセッサの数 : 12
+4:		ＯＳ  Windows11 ( Build 26200  )
+105:		現時点のＣＰＵ動作速度：大体2.57GHz
+105:		ＭＭＸ命令を使用します
+105:		ＳＳＥ命令が使用可能です
+106:		ＳＳＥ２命令が使用可能です
+106:		ＣＰＵベンダ：GenuineIntel
+107:		ＣＰＵ名：Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+108:	ＣＯＭの初期化... 成功
+112:	非同期読み込み処理の初期化...成功
+112:	ファイルアクセス処理の初期化...成功
+114:	メモリ総量:16173.36MB  空きメモリ領域:4387.25MB 
+114:	タイマーの精度を検査します
+115:	精度結果 更新回数 マルチメディアタイマー：0  パフォーマンスカウンター：60
+115:	 パフォーマンスカウンターを使用します タイマー精度 : 10000.000000 KHz 
+115:	 
+116:	ソフトの二重起動検査... 二重起動はされていませんでした
+116:	ウインドウクラスを登録します... 登録に成功しました
+117:	ウインドウモード起動用のウインドウを作成します
+117:	ディスプレイ情報のセットアップ開始
+118:		モニターの数：2  ディスプレイデバイスの数：7
+118:		No.0  モニター名：\\.\DISPLAY1　1920x1080　32bit　60Hz  96x96dpi
+118:		No.1  モニター名：\\.\DISPLAY4　1920x1080　32bit　60Hz  96x96dpi
+130:	ディスプレイ情報のセットアップ完了
+130:	ウインドウ矩形 ( 144, 39 )-( 1760, 978 )
+132:	ウインドウの作成に成功しました
+133:	ウインドウを表示します
+151:	ＩＭＥを無効にしました
+152:	ウインドウスタイルをウインドウモード用に変更します... 完了
+178:	XInput DLL の読み込み中... 成功
+181:	DirectInput関係初期化処理
+181:		DirectInput8 の取得を試みます...成功
+197:			引き続き初期化処理... 初期化成功
+200:		ジョイパッドの初期化... 
+201:			XInput 対応コントローラーのチェックを開始します
+201:				XInput 対応コントローラー No.0 をチェック
+202:				XInput 対応コントローラー No.0 の接続は確認できませんでした
+202:				XInput 対応コントローラー No.1 をチェック
+202:				XInput 対応コントローラー No.1 の接続は確認できませんでした
+203:				XInput 対応コントローラー No.2 をチェック
+204:				XInput 対応コントローラー No.2 の接続は確認できませんでした
+204:				XInput 対応コントローラー No.3 をチェック
+205:				XInput 対応コントローラー No.3 の接続は確認できませんでした
+206:			XInput 対応コントローラーのチェック完了
+207:			DirectInput 対応ジョイパッドの列挙を開始します
+236:			DirectInput 対応ジョイパッドの列挙終了
+237:		ジョイパッドの初期化は正常に終了しました
+237:		マウスデバイスの初期化... 初期化成功
+239:		キーボードデバイスの初期化... 初期化成功
+243:	DirectInput 関連の初期化は正常に終了しました
+246:	WASAPI の初期化を行います
+250:		デバイス名 : スピーカー (Realtek(R) Audio)
+786:		デフォルト遅延時間 : 10.000 ms
+786:		最小遅延時間       : 3.000 ms
+788:		遅延時間           : 10.000 ms
+788:		チャンネル数  　   : 2 ch
+789:		量子化ビット深度   : 32 bit
+789:		有効ビット深度　   : 32 bit
+790:		サンプリングレート : 48000 Hz
+790:		データ形式         : 浮動小数点型
+823:		動作モード         : 共有モード
+824:	WASAPI の初期化は正常に終了しました
+828:	d3d11.dll の読み込み.... 成功
+831:	dxgi.dll の読み込み.... 成功
+832:	API CreateDXGIFactory2 のアドレスを取得します.... 成功
+832:	IDXGIFactory2 を作成します.... 成功
+853:	API CreateDXGIFactory6 のアドレスを取得します.... 成功
+854:	IDXGIAdapter を列挙
+855:		Adapter No.0 Desc:NVIDIA GeForce RTX 2060  VRAM:5955MB
+855:			Output Device No.0 Name:\\.\DISPLAY4 ( 0, -1080 )-( 1920, 0 )
+856:		Adapter No.1 Desc:Intel(R) UHD Graphics  VRAM:128MB
+856:			Output Device No.0 Name:\\.\DISPLAY1 ( 0, 0 )-( 1920, 1080 )
+856:		Adapter No.2 Desc:Microsoft Basic Render Driver  VRAM:0MB
+857:	API D3D11CreateDevice のアドレスを取得します.... 成功
+857:	IDXGIAdapter を取得します.... 成功
+858:	IDXGIAdapter1 を取得します.... 成功
+858:	IDXGIAdapter2 を取得します.... 成功
+860:	IDXGIAdapter3 を取得します.... 成功
+861:	IDXGIAdapter4 を取得します.... 成功
+861:	Direct3D 11 FeatureLevel 11_0 以上を対象とします
+862:	ID3D11Device オブジェクトを取得します.... 成功
+902:	IDXGIDevice1 を取得します.... 成功
+904:	IDXGIDevice1->SetMaximunFrameLatency( 1 ); を実行しました
+904:	[ウインドウモード 1600x900 ( 160, 77 )-( 1760, 977 )]
+904:	IDXGISwapChain2 を作成します.... 成功
+905:	IDXGIFactory2->CreateSwapChainForHwnd の戻り値：0x00000000
+906:	IDXGIOutput を取得します.... 成功
+906:	Graphics Device:Intel(R) UHD Graphics
+907:	画面のフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+907:	16bit Zバッファフォーマットは DXGI_FORMAT_D16_UNORM です
+907:	24bit Zバッファフォーマットは DXGI_FORMAT_D24_UNORM_S8_UINT です
+908:	32bit Zバッファフォーマットは DXGI_FORMAT_D32_FLOAT です
+908:	16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+908:	32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+908:	アルファ付き 16bit カラーフォーマットは DXGI_FORMAT_B4G4R4A4_UNORM です
+909:	アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+909:	アルファテスト用 16bit カラーフォーマットは DXGI_FORMAT_B5G5R5A1_UNORM です
+909:	アルファテスト用 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+910:	ＤＸＴ１テクスチャフォーマットは DXGI_FORMAT_BC1_UNORM です
+910:	ＤＸＴ２テクスチャフォーマットは使えません
+910:	ＤＸＴ３テクスチャフォーマットは DXGI_FORMAT_BC2_UNORM です
+910:	ＤＸＴ４テクスチャフォーマットは使えません
+910:	ＤＸＴ５テクスチャフォーマットは DXGI_FORMAT_BC3_UNORM です
+911:	BC7_UNORM テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM です
+911:	BC7_UNORM_SRGB テクスチャフォーマットは DXGI_FORMAT_BC7_UNORM_SRGB です
+911:	ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
+912:	ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
+912:	ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
+912:	１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+913:	１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+913:	１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+913:	１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+914:	２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
+914:	２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
+914:	２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+914:	２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+916:	描画用 16bit カラーフォーマットは DXGI_FORMAT_B5G6R5_UNORM です
+916:	描画用 32bit カラーフォーマットは DXGI_FORMAT_B8G8R8X8_UNORM です
+916:	描画用アルファ付き 32bit カラーフォーマットは DXGI_FORMAT_R8G8B8A8_UNORM です
+917:	描画用 ABGR 整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_UNORM です
+917:	描画用 ABGR 浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16B16A16_FLOAT です
+917:	描画用 ABGR 浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32B32A32_FLOAT です
+917:	描画用１チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8_UNORM です
+918:	描画用１チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_UNORM です
+918:	描画用１チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16_FLOAT です
+918:	描画用１チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32_FLOAT です
+919:	描画用２チャンネル整数 8 ビット型カラーフォーマットは DXGI_FORMAT_R8G8_UNORM です
+919:	描画用２チャンネル整数 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_UNORM です
+919:	描画用２チャンネル浮動小数点 16 ビット型カラーフォーマットは DXGI_FORMAT_R16G16_FLOAT です
+920:	描画用２チャンネル浮動小数点 32 ビット型カラーフォーマットは DXGI_FORMAT_R32G32_FLOAT です
+920:	使用する機能レベル:D3D_FEATURE_LEVEL_11_1
+920:	同時にレンダリングできるバッファの数:8
+920:	最大テクスチャサイズ　幅:16384 高さ:16384
+922:	標準描画用の頂点バッファの作成.... 成功
+922:	シェーダーコード関係の初期化.... 成功
+944:	各種シェーダー用定数バッファの作成.... 成功
+945:	各種 ID3D11InputLayout の作成.... 成功
+966:	画像の単純転送処理の初期化... 成功
+968:	深度バッファを作成します.... 成功
+972:	フォントの初期化を行います
+974:	フォントの初期化は正常に終了しました
+1058:	文字コードバッファの初期化を行います... 完了しました
+1077:ＤＸライブラリの初期化処理終了
+8229:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+8239:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+8250:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+8908:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+24042:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+24054:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+24065:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+24722:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+31572:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+31585:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+31596:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+32252:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+38988:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+38999:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+39010:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+39664:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+46470:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+46482:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+46492:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+47193:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+70072:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+70083:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+70097:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+70755:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+77598:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+77609:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+77623:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+78272:Model File Open Error : C:\Users\student\Desktop\takafile\3DAction\data\model\enemy\zako\animation\Punch.mv1
+94840:フォントの初期化を行います
+94840:フォントの初期化は正常に終了しました
+94862:d3d11.dll の解放 1
+94864:dxgi.dll の解放 1
+94864:Direct3D11 のオブジェクト数を出力
+94865:Direct3D11 のオブジェクト合計数 : 0
+94865:DirectInput 関連の終了処理... 完了
+94866:サウンド関連の終了処理... 完了
+94894:ウィンドウ関連の終了処理... ウインドウを閉じようとしています
+94902:ウインドウが破棄されようとしています
+94902:ソフトを終了する準備が整いました
+94967:完了
+94968:ＣＯＭを終了... 完了
+94968:
+94968:Alloc memory dump
+94968:	Total size:0(0.000kb)  Alloc num:0
+94969:

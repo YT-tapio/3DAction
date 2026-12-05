@@ -157,7 +157,7 @@ void Game::Update()
 
 	if (InputManager::GetInstance().GetMainPlayerInput()->GoResult())
 	{
-		//if (SceneManager::GetInstance().LoadScene("title")) { return; }
+		if (SceneManager::GetInstance().LoadScene("title")) { return; }
 	}
 
 	player_group_->Update();

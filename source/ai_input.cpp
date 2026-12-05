@@ -71,7 +71,7 @@ void AIInput::Update()
 		}
 		return;
 	}
-		
+
 	if (auto player_group = player_group_.lock())
 	{
 		// 現在のプレイヤーの情報を取得
@@ -249,19 +249,30 @@ void AIInput::MakeBehaviorTree()
 	
 	auto chase_attack_target_node = MakeChaseNode(get_attack_target_pos_);
 	auto check_near_target = MakeCheckNearTargetNode();
-	std::vector<std::shared_ptr<NodeBase>> nodes;
 	
-	auto check_near_node = MakeCheckNearTargetNode();
-	//nodes.emplace_back(check_near_node);
-	nodes.emplace_back(chase_attack_target_node);
-	nodes.emplace_back(check_near_target);
-	nodes.emplace_back(check_attack_phase_node);
-	nodes.emplace_back(use_avoid_skill_node);
-	//nodes.emplace_back(use_normal_skill_node);
-	//nodes.emplace_back(use_strong_skill_node);
-	//nodes.emplace_back(use_avoid_skill_node);
-	//nodes.emplace_back(use_jump_skill_node);
-	auto first_node = std::make_shared<SequenceNode>(nodes);
+	std::vector<std::shared_ptr<NodeBase>> avoid_nodes;
+	avoid_nodes.emplace_back(check_attack_phase_node);
+	avoid_nodes.emplace_back(use_avoid_skill_node);
+	auto avoid_node = std::make_shared<SequenceNode>(avoid_nodes);
+	// 遠い時のnode
+	std::vector<std::shared_ptr<NodeBase>> far_nodes;
+	far_nodes.emplace_back(check_near_target);
+	far_nodes.emplace_back(chase_attack_target_node);
+	
+	// 近い時のnode
+	std::vector<std::shared_ptr<NodeBase>> near_nodes;
+	
+	near_nodes.emplace_back(avoid_node);
+	near_nodes.emplace_back(use_strong_skill_node);
+	near_nodes.emplace_back(use_normal_skill_node);
+	auto far_node = std::make_shared<SelectorNode>(far_nodes);
+	
+	std::vector<std::shared_ptr<NodeBase>> nodes;
+
+	nodes.emplace_back(far_node);
+	nodes.emplace_back(std::make_shared<SelectorNode>(near_nodes));
+	
+	auto first_node = std::make_shared<SelectorNode>(nodes);
 	behavior_tree_ = std::make_shared<BehaviorTree>(first_node);
 	behavior_tree_->Init();
 }
@@ -369,7 +380,6 @@ std::shared_ptr<NodeBase> AIInput::MakeCheckEnemyAttackID(std::function<AttackIn
 {
 	//
 	std::shared_ptr<NodeBase> node = nullptr;
-
 
 	auto check_current_enemy_attack_id_func = [this,attack_info]() -> AttackID
 		{
