@@ -1,9 +1,10 @@
+#include<functional>
 #include"check_enemy_attack_id.h"
 #include"attack_id.h"
 
-CheckEnemyAttackID::CheckEnemyAttackID(AttackID* current_attack_id, AttackID target_attack_id)
+CheckEnemyAttackID::CheckEnemyAttackID(std::function<AttackID()> current_target_attack_id, AttackID target_attack_id)
 	: IBehavior()
-	, current_attack_id_(current_attack_id)
+	, current_target_attack_id_(current_target_attack_id)
 	, target_attack_id_(target_attack_id)
 {
 
@@ -26,7 +27,10 @@ void CheckEnemyAttackID::Entry()
 
 BehaviorStatus CheckEnemyAttackID::Update()
 {
-	return target_attack_id_ == *current_attack_id_ ? BehaviorStatus::kComplete : BehaviorStatus::kFailure;
+	AttackID current_attack_id_ = AttackID::kNone;
+	if(current_target_attack_id_ == nullptr){return BehaviorStatus::kFailure;}
+	current_attack_id_ = current_target_attack_id_();
+	return target_attack_id_ == current_attack_id_ ? BehaviorStatus::kComplete : BehaviorStatus::kFailure;
 }
 
 void CheckEnemyAttackID::Exit()

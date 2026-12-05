@@ -25,10 +25,14 @@
 #include"check_near_target.h"
 #include"check_inside_target.h"
 #include"check_stamina.h"
+#include"check_enemy_attack_id.h"
+#include"check_attack_phase.h"
 
 #include"attack_target_repository.h"
 #include"faction.h"
 #include"target_selector.h"
+
+#include"attack_info_holder_interface.h"
 
 AIInput::AIInput(std::weak_ptr<AttackTargetRepository> attack_target_repository)
 	: InputBase()
@@ -59,14 +63,15 @@ void AIInput::Update()
 
 	ResetInfo();
 	target_selector_->Update();
-	if (behavior_tree_ != nullptr) 
+	if (TRUE)
 	{
-		behavior_tree_->Update();
+		if (behavior_tree_ != nullptr)
+		{
+			behavior_tree_->Update();
+		}
+		return;
 	}
-	return;
-	//
-	
-	// メインのプレイヤーについていく
+		
 	if (auto player_group = player_group_.lock())
 	{
 		// 現在のプレイヤーの情報を取得
@@ -209,7 +214,6 @@ void AIInput::LoadFile()
 
 void AIInput::MakeBehaviorTree()
 {	
-
 	get_owner_pos_ = [this]() -> VECTOR
 		{
 			return owner_->GetPosition();
@@ -225,11 +229,24 @@ void AIInput::MakeBehaviorTree()
 			return GetMainPlayerPos();
 		};
 
+	auto get_attack_info = [this]() -> AttackInfo
+		{
+			auto target = target_selector_->GetAttackTarget();
+			if (auto attack_info_holder = dynamic_cast<IAttackInfoHolder*>(target))
+			{
+				return attack_info_holder->GetAttackInfo();
+			}
+			return AttackInfo();
+		};
+
 	auto use_strong_skill_node = MakeExecuteSkillNode(SkillType::kStrong);
 	auto use_normal_skill_node = MakeExecuteSkillNode(SkillType::kNormal);
 	auto use_avoid_skill_node = MakeExecuteSkillNode(SkillType::kAvoid);
 	auto use_jump_skill_node = MakeExecuteSkillNode(SkillType::kJump);
 	auto chase_main_player_node = MakeChaseNode(get_main_player_pos);
+	
+	auto check_attack_phase_node = MakeCheckAttackPhase(get_attack_info, AttackPhase::kDodgeTiming);
+	
 	auto chase_attack_target_node = MakeChaseNode(get_attack_target_pos_);
 	auto check_near_target = MakeCheckNearTargetNode();
 	std::vector<std::shared_ptr<NodeBase>> nodes;
@@ -238,6 +255,7 @@ void AIInput::MakeBehaviorTree()
 	//nodes.emplace_back(check_near_node);
 	nodes.emplace_back(chase_attack_target_node);
 	nodes.emplace_back(check_near_target);
+	nodes.emplace_back(check_attack_phase_node);
 	nodes.emplace_back(use_avoid_skill_node);
 	//nodes.emplace_back(use_normal_skill_node);
 	//nodes.emplace_back(use_strong_skill_node);
@@ -344,6 +362,36 @@ std::shared_ptr<NodeBase> AIInput::MakeAvoidSkillNode()
 
 	node = std::make_shared<SequenceNode>(nodes);
 
+	return node;
+}
+
+std::shared_ptr<NodeBase> AIInput::MakeCheckEnemyAttackID(std::function<AttackInfo()> attack_info, const AttackID& attack_id)
+{
+	//
+	std::shared_ptr<NodeBase> node = nullptr;
+
+
+	auto check_current_enemy_attack_id_func = [this,attack_info]() -> AttackID
+		{
+			auto info = attack_info();
+			return info.id;
+		};
+
+	auto check_enemy_attack_id = std::make_shared<CheckEnemyAttackID>(check_current_enemy_attack_id_func,attack_id);
+	node = std::make_shared<ActionNode>(check_enemy_attack_id);
+	return node;
+}
+
+std::shared_ptr<NodeBase> AIInput::MakeCheckAttackPhase(std::function<AttackInfo()> attack_info, const AttackPhase& attack_phase)
+{
+	std::shared_ptr<NodeBase> node = nullptr;
+	auto get_attack_info_func = [this,attack_info]() -> AttackPhase
+		{
+			auto info = attack_info();
+			return info.phase;
+		};
+	auto check_attack_phase = std::make_shared<CheckAttackPhase>(get_attack_info_func, attack_phase);
+	node = std::make_shared<ActionNode>(check_attack_phase);
 	return node;
 }
 

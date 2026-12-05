@@ -214,6 +214,11 @@ std::shared_ptr<AttackInfoHolder> EnemyBase::GetAttackInfoHolder()
 	return attack_info_;
 }
 
+const AttackInfo EnemyBase::GetAttackInfo() const
+{
+	return attack_info_->GetAttackInfo();
+}
+
 const bool EnemyBase::GetOnGround() const
 {
 	return rigid_body_->GetOnGround();

@@ -1,12 +1,14 @@
 #pragma once
 #include"behavior_interface.h"
+
+class TargetSelector;
 enum class AttackID;
 
 class CheckEnemyAttackID : public IBehavior
 {
 public:
 
-	CheckEnemyAttackID(AttackID* attack_id, AttackID target_attack_id);
+	CheckEnemyAttackID(std::function<AttackID()> current_target_attack_id, AttackID target_attack_id);
 
 	~CheckEnemyAttackID() override;
 
@@ -20,6 +22,6 @@ public:
 
 private:
 
-	AttackID* current_attack_id_;
+	std::function<AttackID()> current_target_attack_id_;
 	AttackID target_attack_id_;
 };

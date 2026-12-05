@@ -154,6 +154,8 @@
     <ClCompile Include="source\attack_range_group_interface.cpp" />
     <ClCompile Include="source\attack_range_rectangle.cpp" />
     <ClCompile Include="source\attack_target_interface.cpp" />
+    <ClCompile Include="source\check_attack_phase.cpp" />
+    <ClCompile Include="source\check_enemy_attack_info.cpp" />
     <ClCompile Include="source\avoid_string_ui.cpp" />
     <ClCompile Include="source\behavior_interface.cpp" />
     <ClCompile Include="source\boss_base.cpp" />
@@ -403,6 +405,8 @@
     <ClInclude Include="source\attack_target_interface.h" />
     <ClInclude Include="source\attack_target_repository.h" />
     <ClInclude Include="source\animation_cancel.h" />
+    <ClInclude Include="source\check_attack_phase.h" />
+    <ClInclude Include="source\check_enemy_attack_info.h" />
     <ClInclude Include="source\check_skill_can_use.h" />
     <ClInclude Include="source\check_near_target.h" />
     <ClInclude Include="source\check_skill.h" />
