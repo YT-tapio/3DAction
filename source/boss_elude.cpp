@@ -468,7 +468,7 @@ std::shared_ptr<NodeBase> BossElude::MakeSummonEnemyGroup(std::shared_ptr<EnemyB
 
 	auto summon_behavior = std::make_shared<SummonEnemyGroup>(mine, summoner_, VGet(0.f, 0.f, 0.f), "name");
 
-	auto phase_node = std::make_shared<CheckPhaseNode>(Phase::first, current_phase);
+	auto phase_node = std::make_shared<CheckPhaseNode>(Phase::second, current_phase);
 	auto summon_node = std::make_shared<ActionNode>(summon_behavior);
 	auto just_one_node = std::make_shared<JustOneNode>();
 
@@ -476,7 +476,6 @@ std::shared_ptr<NodeBase> BossElude::MakeSummonEnemyGroup(std::shared_ptr<EnemyB
 	summon_nodes.emplace_back(just_one_node);
 	summon_nodes.emplace_back(summon_node);
 	
-
 	node = std::make_shared<SequenceNode>(summon_nodes);
 
 	return node;

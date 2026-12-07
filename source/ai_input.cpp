@@ -64,61 +64,11 @@ void AIInput::Update()
 
 	ResetInfo();
 	target_selector_->Update();
-	if (TRUE)
+	if (behavior_tree_ != nullptr)
 	{
-		if (behavior_tree_ != nullptr)
-		{
-			behavior_tree_->Update();
-		}
-		return;
+		behavior_tree_->Update();
 	}
-
-	if (auto player_group = player_group_.lock())
-	{
-		// 現在のプレイヤーの情報を取得
-		auto main_player_pos = *player_group->GetCurrentPlayerHeadPos();
-		auto owner_pos = owner_->GetPosition();
-
-		auto dist = VSub(main_player_pos, owner_pos);
-		
-		// 距離によって変える
-		if (VSize(dist) > 15.f)
-		{
-			move_dir_ = VNorm(dist);
-			move_dir_.y = move_dir_.z;
-			move_dir_.z = 0.f;
-
-			auto status = owner_->GetStatusContainer();
-
-			if (VSize(dist) > 24.f)
-			{
-				is_push_dash_ = TRUE;
-			}
-		}
-
-		if (VSize(dist) < 55.f)
-		{
-			auto area_object = owner_->GetMyAreaObject();
-			for (auto object : area_object)
-			{
-				if (auto obj = std::dynamic_pointer_cast<EnemyBase>(object.lock()))
-				{
-					auto info_holder = obj->GetAttackInfoHolder();
-					auto attack_info = info_holder->GetAttackInfo();
-					is_push_normal_skill_ = TRUE;
-
-					if (attack_info.phase == AttackPhase::kDodgeTiming)
-					{
-						is_push_avoid_ = TRUE;
-					}
-
-					break;
-				}
-			}
-		}
-
-
-	}
+	return;
 }
 
 void AIInput::SetPlayerGroup(std::weak_ptr<PlayerGroup> player_group)
