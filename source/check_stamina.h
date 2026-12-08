@@ -8,7 +8,7 @@ class CheckStamina : public IBehavior
 {
 public:
 
-	CheckStamina(std::function<float()> get_current_stamina, const float target_stamina);
+	CheckStamina(std::function<float()> get_current_stamina, const float& target_stamina);
 
 	~CheckStamina() override;
 

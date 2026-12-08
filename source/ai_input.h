@@ -3,12 +3,15 @@
 #include<functional>
 #include"input_base.h"
 #include"skill_type.h"
+#include"attack_info.h"
 
 class PlayerGroup;
 class BehaviorTree;
 class NodeBase;
 class TargetSelector;
 class AttackTargetRepository;
+
+enum class AttackID;
 
 class AIInput : public InputBase
 {
@@ -63,6 +66,10 @@ private:
 	std::shared_ptr<NodeBase> MakeCheckInsideTarget();
 
 	std::shared_ptr<NodeBase> MakeAvoidSkillNode();
+
+	std::shared_ptr<NodeBase> MakeCheckEnemyAttackID(std::function<AttackInfo()> attack_info,const AttackID& attack_id);
+
+	std::shared_ptr<NodeBase> MakeCheckAttackPhase(std::function<AttackInfo()> attack_info, const AttackPhase& attack_phase);
 
 	VECTOR GetMainPlayerPos();
 

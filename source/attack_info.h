@@ -6,7 +6,7 @@
 struct AttackInfo
 {
 	AttackID id = AttackID::kNone;			// UŒ‚‚Ìí—Ş
-	AttackPhase phase = AttackPhase::kNone;	// UŒ‚‚Ìis
+	AttackPhase phase = AttackPhase::kNone;	// UŒ‚‚Ìis‹ï‡
 
 	VECTOR pos = VGet(0.f, 0.f, 0.f);	// UŒ‚‚ª”­¶‚·‚éêŠ
 	VECTOR dir = VGet(0.f, 0.f, 0.f);		// UŒ‚‚Ì•ûŒü

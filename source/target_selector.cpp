@@ -53,7 +53,7 @@ void TargetSelector::Update()
 	}
 }
 
-const IAttackTarget* TargetSelector::GetAttackTarget() const
+IAttackTarget* TargetSelector::GetAttackTarget() const
 {
 	return target_;
 }

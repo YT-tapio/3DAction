@@ -6,6 +6,7 @@
 #include"status_holder_interface.h"
 #include"phase.h"
 #include"attack_target_interface.h"
+#include"attack_info_holder_interface.h"
 
 enum class AttackType;
 class RigidBody;
@@ -24,7 +25,7 @@ class AttackInfoHolder;
 class AttackTargetRepository;
 class EnemyMovementSupporter;
 
-class EnemyBase : public CharacterBase, public IPhysicsEventReceiver,public ITakableDamagePlayer,public IStatusHolder,public IAttackTarget
+class EnemyBase : public CharacterBase, public IPhysicsEventReceiver,public ITakableDamagePlayer,public IStatusHolder,public IAttackTarget, public IAttackInfoHolder
 {
 public:
 
@@ -60,6 +61,8 @@ public:
 	virtual void OnDamageFromPlayer(float damage,AttackType type,const bool is_critical) override;
 
 	std::shared_ptr<AttackInfoHolder> GetAttackInfoHolder();
+
+	const AttackInfo GetAttackInfo() const override;
 
 	virtual const bool GetOnGround() const;
 

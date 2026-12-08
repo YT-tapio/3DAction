@@ -15,7 +15,7 @@ public:
 
 	void Update();
 
-	const IAttackTarget* GetAttackTarget() const;
+	IAttackTarget* GetAttackTarget() const;
 
 private:
 
