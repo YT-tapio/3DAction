@@ -225,6 +225,7 @@
     <ClCompile Include="source\popup_ui.cpp" />
     <ClCompile Include="source\popup_ui_holder_base.cpp" />
     <ClCompile Include="source\reverce_node.cpp" />
+    <ClCompile Include="source\revive_player.cpp" />
     <ClCompile Include="source\roar.cpp" />
     <ClCompile Include="source\roar_tackle.cpp" />
     <ClCompile Include="source\shadow_circle.cpp" />
@@ -491,6 +492,8 @@
     <ClInclude Include="source\popup_ui.h" />
     <ClInclude Include="source\popup_ui_holder_base.h" />
     <ClInclude Include="source\reverce_node.h" />
+    <ClInclude Include="source\revivable_interface.h" />
+    <ClInclude Include="source\revive_player.h" />
     <ClInclude Include="source\roar_tackle.h" />
     <ClInclude Include="source\shadow_circle.h" />
     <ClInclude Include="source\shadow_circle_controller.h" />

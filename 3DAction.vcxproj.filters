@@ -552,6 +552,9 @@
     <Filter Include="ソース ファイル\behavior_tree\node\reverce_node">
       <UniqueIdentifier>{5293f1e7-bc40-4a19-8807-c24ae5bbabda}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\revive">
+      <UniqueIdentifier>{3853a483-5d4d-4a23-949f-7f2c281ac686}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1312,6 +1315,9 @@
     </ClCompile>
     <ClCompile Include="source\reverce_node.cpp">
       <Filter>ソース ファイル\behavior_tree\node\reverce_node</Filter>
+    </ClCompile>
+    <ClCompile Include="source\revive_player.cpp">
+      <Filter>ソース ファイル\revive</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2217,6 +2223,12 @@
     </ClInclude>
     <ClInclude Include="source\reverce_node.h">
       <Filter>ソース ファイル\behavior_tree\node\reverce_node</Filter>
+    </ClInclude>
+    <ClInclude Include="source\revive_player.h">
+      <Filter>ソース ファイル\revive</Filter>
+    </ClInclude>
+    <ClInclude Include="source\revivable_interface.h">
+      <Filter>ソース ファイル\revive</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

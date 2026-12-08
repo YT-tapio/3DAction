@@ -28,6 +28,7 @@
 
 PlayerGroup::PlayerGroup()
 	: is_death_all_player_(FALSE)
+	, can_revive_(TRUE)
 {
 	
 }
@@ -52,8 +53,8 @@ void PlayerGroup::Awake(VECTOR* camera_dir,std::shared_ptr<IPlayerUIController> 
 {
 	current_player_head_pos_ = VectorAssistant::VGetZero();
 	camera_dir_ = camera_dir;
-	players_.push_back(std::make_shared<Player>(camera_dir_, InputManager::GetInstance().GetPlayer1Input(), "attacker", player_ui_controller, shadow_creater, damage_ui_group,attack_target_repository));
-	players_.push_back(std::make_shared<Player>(camera_dir_, InputManager::GetInstance().GetPlayer2Input(), "healer", player_ui_controller, shadow_creater, damage_ui_group, attack_target_repository));
+	players_.push_back(std::make_shared<Player>(camera_dir_, InputManager::GetInstance().GetPlayer1Input(), "attacker", player_ui_controller, shadow_creater, damage_ui_group,attack_target_repository,&can_revive_));
+	players_.push_back(std::make_shared<Player>(camera_dir_, InputManager::GetInstance().GetPlayer2Input(), "healer", player_ui_controller, shadow_creater, damage_ui_group, attack_target_repository ,&can_revive_));
 	
 	// スタミナを生成
 	for (auto player : players_)
@@ -88,8 +89,10 @@ void PlayerGroup::Update()
 
 	if (is_death_all_player)
 	{
+		
 		if (!is_death_all_player_)
 		{
+			can_revive_ = FALSE;
 			for (auto observer : player_observers_)
 			{
 				observer->OnPlayerDeath();

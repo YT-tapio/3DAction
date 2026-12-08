@@ -97,4 +97,5 @@ private:
 	float current_player_skill_cool_time_;
 	bool current_player_skill_can_use_;
 	bool is_death_all_player_;
+	bool can_revive_;
 };

@@ -61,8 +61,10 @@
 #include"model_repository.h"
 #include"attack_target_repository.h"
 #include"time_manager.h"
+#include"revive_player.h"
 
-Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::string name, std::shared_ptr<IPlayerUIController> player_ui_group,std::shared_ptr<IShadowCreater> shadow_creater,std::shared_ptr<IPopupUIGroup> damage_ui_group,std::shared_ptr<AttackTargetRepository> attack_target_repository)
+Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::string name, std::shared_ptr<IPlayerUIController> player_ui_group,std::shared_ptr<IShadowCreater> shadow_creater,
+	std::shared_ptr<IPopupUIGroup> damage_ui_group,std::shared_ptr<AttackTargetRepository> attack_target_repository,bool* can_revive)
 	: CharacterBase("player")
 	, IPhysicsEventReceiver()
 	, name_(name)
@@ -94,6 +96,7 @@ Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::st
 	rigid_body_ = std::make_shared<RigidBody>(std::make_shared<Capsule>(radius, 6.f, VectorAssistant::VGetZero()), 
 		&pos_, TRUE, FALSE, 0.03f, 0.1f);
 	bullet_ = std::make_shared<Bullet>();
+	revive_ = std::make_shared<RevivePlayer>(this, can_revive);
 	enemy_death_offset_timer_ = std::make_shared<ConditionTimer>(2.8f);
 	VECTOR hp_pos = VectorAssistant::VGet2D(300.f, 800.f);
 	VECTOR hp_size = VectorAssistant::VGet2D(100.f, 30.f);
@@ -139,6 +142,7 @@ void Player::Init()
 
 	// 検知用範囲
 	detection_radius_ = 25.f;
+	attack_target_info_.is_alive = TRUE;
 	bullet_->Init();
 	LoadFile("",name_);
 	MakeSkill(mine);
@@ -216,9 +220,9 @@ void Player::Init()
 	jump_->Init();
 	jump_infite_attack_->Init();
 	test_behavior_->Init();
-	
+	revive_->Init();
 	time_->Init();
-	attack_target_info_.is_alive = TRUE;
+	
 	MakeSkillUI();
 	//rigid_body_->SetUpSpeed(10);
 	//EffectManager::GetInstance().Play(EffectID::kHandAura);
@@ -228,8 +232,8 @@ void Player::Init()
 void Player::Update()
 {
 	time_->Update();
-	if (CheckHitKey(KEY_INPUT_I)) { status_container_->TakeHeal(10); }
-	
+	revive_->Update();
+
 	//TODO：別クラスでの実装
 	if (input_->CheckIsPlayer())
 	{
@@ -871,6 +875,19 @@ void Player::OnEnemyDeath()
 	is_death_enemy_ = TRUE;
 }
 
+void Player::Revive()
+{
+	printfDx("復活\n");
+	// 生き返る
+	animator_->PlayRequest("revive");
+	// プレイヤーのHPの半分を回復
+	float half_hp = status_container_->GetBaseStatus().hp * 0.5f;
+	int heal = static_cast<int>(half_hp);
+	status_container_->TakeHeal(heal);
+	attack_target_info_.is_alive = TRUE;
+	rigid_body_->Active();
+}
+
 std::vector<std::weak_ptr<ObjectBase>> Player::GetMyAreaObject()
 {
 	return my_area_->GetMyAreaObject();
@@ -1030,6 +1047,11 @@ const bool Player::GetIsStop() const
 const bool Player::GetCanMove() const
 {
 	return can_move_;
+}
+
+const bool Player::GetIsAlive() const
+{
+	return attack_target_info_.is_alive;
 }
 
 const VECTOR Player::GetDirection() const

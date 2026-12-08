@@ -8,6 +8,7 @@
 #include"skill_type.h"
 #include"enemy_observer_interface.h"
 #include"attack_target_interface.h"
+#include"revivable_interface.h"
 
 enum class AttackType;
 class RigidBody;
@@ -25,14 +26,15 @@ class IShadowCreater;
 class IPopupUIGroup;
 class Bullet;
 class AttackTargetRepository;
+class RevivePlayer;
 
 class Player : public CharacterBase , public IPhysicsEventReceiver
-	,public ITakableHealPlayer,public ITakableDamageEnemy,public IInputChange,public IStatusHolder,public IEnemyObserver,public IAttackTarget
+	,public ITakableHealPlayer,public ITakableDamageEnemy,public IInputChange,public IStatusHolder,public IEnemyObserver,public IAttackTarget,public IRevivable
 {
 public:
 
 	Player(VECTOR* camera_dir, std::shared_ptr<InputBase> input,const std::string name,std::shared_ptr<IPlayerUIController> player_ui_group,
-		std::shared_ptr<IShadowCreater> shadow_creater, std::shared_ptr<IPopupUIGroup> damage_ui_group, std::shared_ptr<AttackTargetRepository> attack_target_repository);
+		std::shared_ptr<IShadowCreater> shadow_creater, std::shared_ptr<IPopupUIGroup> damage_ui_group, std::shared_ptr<AttackTargetRepository> attack_target_repository,bool* can_revive);
 
 	~Player() override;
 
@@ -76,6 +78,8 @@ public:
 
 	void OnEnemyDeath() override;
 
+	void Revive() override;
+
 	VECTOR* GetHeadPos();
 
 	VECTOR* GetRightHandPos();
@@ -115,6 +119,8 @@ public:
 	const bool GetIsStop() const;
 
 	const bool GetCanMove() const;
+
+	const bool GetIsAlive() const override;
 
 	const VECTOR GetDirection()const;
 
@@ -162,6 +168,7 @@ private:
 	std::shared_ptr<IPopupUIGroup> popup_ui_group_;
 	std::shared_ptr<Bullet> bullet_;
 	std::shared_ptr<ConditionTimer> enemy_death_offset_timer_;	// ŠÔ‚ª‚½‚Á‚Ä‚©‚ç“G‚ª€‚ñ‚¾‚Æ‚«‚Ìˆ—‚ğs‚¤
+	std::shared_ptr<RevivePlayer> revive_;
 
 	AttackTargetInfo attack_target_info_;
 
