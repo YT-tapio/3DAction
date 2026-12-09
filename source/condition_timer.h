@@ -74,6 +74,10 @@ public:
 	/// <returns>タイマーがマックスまで達しているか</returns>
 	const bool GetIsEnd() const;
 
+	/// <summary>
+	/// このフレーム内で終了しているかを判断
+	/// </summary>
+	/// <returns></returns>
 	const bool GetIsEndCurrentFrame() const;
 
 protected:

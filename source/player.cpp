@@ -198,7 +198,7 @@ void Player::Init()
 
 	const bool kIsMain = input_->CheckIsPlayer();
 	// ui表示
-	player_ui_controller_->MakeUI(get_base_hp, get_current_hp, name_,kIsMain);
+	player_ui_controller_->MakeUI(get_base_hp, get_current_hp, revive_->GetReviveTimer(), name_, kIsMain);
 
 	// スタミナのui表示
 	player_ui_controller_->MakeStaminaUI(get_base_stamina, get_current_stamina, can_use_stamina, get_avoid_stamina, name_);
@@ -877,7 +877,7 @@ void Player::OnEnemyDeath()
 
 void Player::Revive()
 {
-	printfDx("復活\n");
+	//printfDx("復活\n");
 	// 生き返る
 	animator_->PlayRequest("revive");
 	// プレイヤーのHPの半分を回復

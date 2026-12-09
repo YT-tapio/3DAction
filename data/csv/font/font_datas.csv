@@ -1,3 +1,4 @@
 ﻿name,file_path
 popup_font,data/csv/font/damage_font_data.csv
 skill_font,data/csv/font/skill_name_font_data.csv
+revive_font,data/csv/font/revive_font_data.csv

@@ -22,6 +22,7 @@
 #include"sub_screen.h"
 #include"screen_size.h"
 #include"vector_assistant.h"
+#include"revive_ui.h"
 
 PlayerUIGroup::PlayerUIGroup(const VECTOR& offset,const bool& is_main)
 	: screen_(std::make_shared<SubScreen>())
@@ -48,6 +49,7 @@ void PlayerUIGroup::Update()
 	if (stamina_ui_ != nullptr) { stamina_ui_->Update(); }
 	if (stat_modifire_ui_group_ != nullptr) { stat_modifire_ui_group_->Update(); }
 	if (skill_ui_group_ != nullptr) { skill_ui_group_->Update(); }
+	if (revive_ui_ != nullptr) { revive_ui_->Update(); }
 	// SubScreen‚É•`‰æ‚·‚é
 	UpdateSubScreen();
 }
@@ -67,7 +69,7 @@ void PlayerUIGroup::Draw()
 	}
 }
 
-void PlayerUIGroup::MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp,const std::string& name)
+void PlayerUIGroup::MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, ConditionTimer* owner_revive_timer,const std::string& name)
 {
 	hpbar_ = std::make_shared<HPBar>("data/csv/ui/player/hp_bar_datas.csv", get_base_hp, get_current_hp);
 	hp_actual_ = std::make_shared<HPActualValueUI>("data/csv/ui/player/hp_actual.csv", get_current_hp);
@@ -83,6 +85,7 @@ void PlayerUIGroup::MakeUI(std::function<int()> get_base_hp, std::function<int()
 		player_name_ = std::make_shared<CharacterNameUI>("data/csv/ui/player/" + name + "/" + name + "_name_data.csv", "ƒWƒŠƒX");
 	}
 	stat_modifire_ui_group_ = std::make_shared<StatModifireUIGroup>("data/csv/ui/stat_modifire/stat_modifire.csv");
+	revive_ui_ = std::make_shared<ReviveUI>(owner_revive_timer, get_current_hp);
 }
 
 void PlayerUIGroup::MakeStaminaUI(std::function<float()> get_base_stamina, std::function<float()> get_current_stamina,
@@ -143,5 +146,6 @@ void PlayerUIGroup::UpdateSubScreen()
 	if (icon_ != nullptr) { icon_->Draw(); }
 	if (player_name_ != nullptr) { player_name_->Draw(); }
 	if (stat_modifire_ui_group_ != nullptr) { stat_modifire_ui_group_->Draw(); }
+	if (revive_ui_ != nullptr) { revive_ui_->Draw(); }
 	screen_->Down();
 }

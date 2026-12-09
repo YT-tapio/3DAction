@@ -23,7 +23,7 @@ void CheckAttackPhase::Init()
 
 void CheckAttackPhase::Entry()
 {
-	printfDx("敵の攻撃phaseチェック\n");
+	//printfDx("敵の攻撃phaseチェック\n");
 }
 
 BehaviorStatus CheckAttackPhase::Update()

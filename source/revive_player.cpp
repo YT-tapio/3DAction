@@ -44,6 +44,11 @@ void RevivePlayer::Update()
 	}
 }
 
+ConditionTimer* RevivePlayer::GetReviveTimer() const
+{
+	return timer_.get();
+}
+
 const bool RevivePlayer::TimerGetIsEnd() const
 {
 	return timer_->GetIsEnd();

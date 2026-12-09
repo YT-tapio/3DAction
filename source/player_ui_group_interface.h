@@ -4,11 +4,13 @@
 #include"stat_type.h"
 #include"modifire_operation.h"
 
+class ConditionTimer;
+
 class IPlayerUIGroup
 {
 public:
 
-	virtual void MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, const std::string& name) {};
+	virtual void MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, ConditionTimer* owner_revive_timer, const std::string& name) {};
 
 	virtual void MakeStaminaUI(std::function<float()> get_base_stamina, std::function<float()> get_current_stamina,
 		std::function<bool()> can_use_stamina, std::function<float()> get_avoid_use_stamina_value) {};

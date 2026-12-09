@@ -27,7 +27,7 @@ void Chase::Init()
 
 void Chase::Entry()
 {
-	printfDx("chase\n");
+	//printfDx("chase\n");
 }
 
 BehaviorStatus Chase::Update()

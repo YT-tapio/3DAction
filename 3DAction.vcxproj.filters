@@ -555,6 +555,9 @@
     <Filter Include="ソース ファイル\revive">
       <UniqueIdentifier>{3853a483-5d4d-4a23-949f-7f2c281ac686}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\ui\revive">
+      <UniqueIdentifier>{6ece4d4b-0048-4f0f-896c-64ca8b0025b4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1318,6 +1321,9 @@
     </ClCompile>
     <ClCompile Include="source\revive_player.cpp">
       <Filter>ソース ファイル\revive</Filter>
+    </ClCompile>
+    <ClCompile Include="source\revive_ui.cpp">
+      <Filter>ソース ファイル\ui\revive</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2229,6 +2235,9 @@
     </ClInclude>
     <ClInclude Include="source\revivable_interface.h">
       <Filter>ソース ファイル\revive</Filter>
+    </ClInclude>
+    <ClInclude Include="source\revive_ui.h">
+      <Filter>ソース ファイル\ui\revive</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

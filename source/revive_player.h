@@ -20,6 +20,8 @@ public:
 	/// </summary>
 	const bool TimerGetIsEnd() const;
 
+	ConditionTimer* GetReviveTimer() const;
+
 private:
 
 	void LoadFile();

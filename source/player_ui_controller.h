@@ -1,6 +1,8 @@
 #pragma once
 #include"player_ui_controller_interface.h"
+
 class PlayerUIGroup;
+class ConditionTimer;
 
 class PlayerUIController : public IPlayerUIController
 {
@@ -13,7 +15,7 @@ public:
 	/// <summary>
 	/// ÉvÉåÉCÉÑÅ[Ç…ÇÊÇ¡Çƒê∂ê¨
 	/// </summary>
-	void MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, const std::string& name, const bool& is_main) override;
+	void MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, ConditionTimer* owner_revive_timer, const std::string& name, const bool& is_main) override;
 
 	void MakeStaminaUI(std::function<float()> get_base_stamina, std::function<float()> get_current_stamina,
 		std::function<bool()> can_use_stamina, std::function<float()> get_avoid_use_stamina_value, const std::string& name);
