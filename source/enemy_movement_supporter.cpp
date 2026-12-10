@@ -31,14 +31,15 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 
 	auto isTargetEnemy = [this,movement_enemy,target_pos,my_pos](EnemyBase* enemy)
 		{
+			// 自分ではなく、アクティブでHPのある敵かつ近いか
 			auto is_same = (enemy == movement_enemy);
 			auto is_active = enemy->GetIsActive();
 			auto is_alive = enemy->GetStatusContainer()->GetIsAlive();
 			auto is_near = CheckDist(enemy, my_pos, target_pos);
-			// 自分ではなく、アクティブでHPのある敵かつ近いか
 			return !is_same && is_active && is_alive && is_near;
 		};
 
+	// 対象を取得
 	auto activate_enemies = linq::from(enemies_)
 		.where(isTargetEnemy)
 		.to_vector();
@@ -50,7 +51,6 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 	// 敵がどこにいるかを取得する
 	for (auto enemy : activate_enemies)
 	{
-		// 
 		auto other_pos = enemy->GetPosition();
 		auto dist = VSub(other_pos, my_pos);
 		auto cross = VectorAssistant::VGetCross(support_dir, VNorm(dist));
@@ -79,7 +79,7 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 		{
 			rot_rad = -rot_rad;
 		}
-
+		// 元の移動方向をrad文ずらす
 		support_dir = VectorAssistant::VGetRotRadY(support_dir, rot_rad);
 	}
 

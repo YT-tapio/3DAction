@@ -10,6 +10,8 @@ class IUIObject;
 class StatModifireUIGroup;
 class SubScreen;
 class PlayerSkillUIGroup;
+class ReviveUI;
+class ConditionTimer;
 
 class PlayerUIGroup : public IPlayerUIGroup
 {
@@ -25,7 +27,7 @@ public:
 
 	void Draw();
 
-	void MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, const std::string& name) override;
+	void MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, ConditionTimer* owner_revive_timer,const std::string& name) override;
 
 	void MakeStaminaUI(std::function<float()> get_base_stamina, std::function<float()> get_current_stamina,
 		std::function<bool()> can_use_stamina, std::function<float()> get_avoid_use_stamina_value) override;
@@ -62,7 +64,7 @@ private:
 	std::shared_ptr<StringUI> player_name_;
 	std::shared_ptr<IUIObject> stamina_ui_;
 	std::shared_ptr<StatModifireUIGroup> stat_modifire_ui_group_;
-
+	std::shared_ptr<ReviveUI> revive_ui_;
 	// ÉXÉLÉã
 	std::shared_ptr<PlayerSkillUIGroup> skill_ui_group_;
 

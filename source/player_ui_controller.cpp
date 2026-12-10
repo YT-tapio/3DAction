@@ -16,13 +16,13 @@ PlayerUIController::~PlayerUIController()
 
 }
 
-void PlayerUIController::MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, const std::string& name,const bool& is_main)
+void PlayerUIController::MakeUI(std::function<int()> get_base_hp, std::function<int()> get_current_hp, ConditionTimer* owner_revive_timer, const std::string& name,const bool& is_main)
 {
 	const int kPlayerUIGroupsSize = player_ui_groups_.size();
 	const VECTOR kOffsetPos = VScale(kOffset, kPlayerUIGroupsSize);
 	// uiÇÃê∂ê¨
 	player_ui_groups_[name] = std::make_shared<PlayerUIGroup>(kOffsetPos,is_main);
-	player_ui_groups_[name]->MakeUI(get_base_hp, get_current_hp, name);
+	player_ui_groups_[name]->MakeUI(get_base_hp, get_current_hp, owner_revive_timer, name);
 }
 
 void PlayerUIController::MakeStaminaUI(std::function<float()> get_base_stamina, std::function<float()> get_current_stamina,

@@ -14,7 +14,6 @@ FileData LoadCSVFile::GetData(const std::string& file_path,const int pass_row,st
 	file_data.name_data.target_name = target_name;
 	if (CheckSameData(file_data))
 	{
-		//printfDx("Same File\n");
 		return file_data;
 	}
 	std::ifstream file(file_path);

@@ -1,3 +1,4 @@
 ﻿name,file_path
 critical_damage,data/ui/damage/critical_damage.png
 attacker_avoid,data/ui/stat_modifire/physical_attack_buff.png
+revive_background,data/ui/player/revive/revive_background.png

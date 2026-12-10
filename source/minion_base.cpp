@@ -167,7 +167,7 @@ void MinionBase::UnGround()
 
 void MinionBase::Summon(const VECTOR& pos)
 {
-	printfDx("è¢ä´\n");
+	//printfDx("è¢ä´\n");
 	is_active_ = TRUE;
 	attack_target_info_.is_alive = TRUE;
 	pos_ = pos;
@@ -199,9 +199,9 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 
 	std::vector<std::shared_ptr<NodeBase>> action_nodes;
 	action_nodes.emplace_back(decide_target);
-	action_nodes.emplace_back(grab_node);
-	action_nodes.emplace_back(animation_cancel_node);
-	//action_nodes.emplace_back(punch_node);
+	//action_nodes.emplace_back(grab_node);
+	//action_nodes.emplace_back(animation_cancel_node);
+	action_nodes.emplace_back(punch_node);
 	action_nodes.emplace_back(look_at_player_node);
 	auto sequence_node = std::make_shared<SequenceNode>(action_nodes);
 	std::pair<std::shared_ptr<NodeBase>, std::shared_ptr<NodeBase>> nodes;
