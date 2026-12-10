@@ -418,6 +418,7 @@
     <ClInclude Include="source\enemy_movement_supporter.h" />
     <ClInclude Include="source\execute_skill.h" />
     <ClInclude Include="source\font_data.h" />
+    <ClInclude Include="source\grabbable_interface.h" />
     <ClInclude Include="source\grab_player.h" />
     <ClInclude Include="source\image_popup_ui.h" />
     <ClInclude Include="source\number_popup_ui.h" />

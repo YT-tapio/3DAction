@@ -136,6 +136,7 @@ void GrabPlayer::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 	// ‘Šè‚ªplayer‚Ì‚Æ‚«‚Ì‚İ
 	if (other_tag == "player")
 	{
+		// “G‚ğó‚¯æ‚é
 		is_end_ = TRUE;
 	}
 }
@@ -205,6 +206,9 @@ void GrabPlayer::GrabbingEntry()
 
 BehaviorStatus GrabPlayer::GrabbingUpdate()
 {
+	// ’Í‚ñ‚¾‘ÎÛ‚©‚çó‚¯æ‚é
+
+
 	return BehaviorStatus::kComplete;
 }
 

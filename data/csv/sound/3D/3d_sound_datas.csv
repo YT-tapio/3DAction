@@ -4,6 +4,7 @@ data/csv/sound/3D/player/avoid_collect_se_data.csv
 data/csv/sound/3D/player/avoid_se_data.csv
 data/csv/sound/3D/player/just_avoid_se_data.csv
 data/csv/sound/3D/player/punch_hit_se_data.csv
+data/csv/sound/3D/player/player_on_damage_se_data.csv
 data/csv/sound/3D/enemy/tackle_se_data.csv
 data/csv/sound/3D/enemy/enemy_tackle_voice_data.csv
 data/csv/sound/3D/enemy/area_of_effect_se_data.csv

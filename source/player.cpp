@@ -249,7 +249,7 @@ void Player::Update()
 			}
 		}
 	}
-	
+
 	if (is_death_enemy_)
 	{
 		enemy_death_offset_timer_->Update();
@@ -262,21 +262,10 @@ void Player::Update()
 
 	if (status_container_->GetCurrentStatus().hp <= 0)
 	{
-		animator_->PlayRequest("death");
-		rigid_body_->SetTargetVelocity(VectorAssistant::VGetZero());
-		rigid_body_->NotActive();
 		
 	}
 	else
-	{
-		
-		if (!bullet_->GetIsActive())
-		{
-			bullet_->Shot(VGet(0.f,0.f,-20.f), VGet(1.f, 0.f, 0.f));
-		}
-		//bullet_->Update();
-		
-		
+	{		
 		Move();
 		if (skill_ != nullptr)
 		{
@@ -292,14 +281,14 @@ void Player::Update()
 		rigid_body_->SetTargetVelocity(vel_);
 		jump_->Update();
 		status_container_->Update();
-	}
-	if (rigid_body_->GetOnGround())
-	{
-		animator_->PlayRequest("idle");
-	}
-	else
-	{
-		animator_->PlayRequest("falling");
+		if (rigid_body_->GetOnGround())
+		{
+			animator_->PlayRequest("idle");
+		}
+		else
+		{
+			animator_->PlayRequest("falling");
+		}
 	}
 
 	animator_->Update(time_);
@@ -853,6 +842,9 @@ void Player::OnDamageFromEnemy(float damage,AttackType type, const bool is_criti
 	auto final_damage = status_container_->TakeDamage(damage,type);
 	if (status_container_->GetCurrentStatus().hp == 0)
 	{
+		animator_->PlayRequest("death");
+		rigid_body_->SetTargetVelocity(VectorAssistant::VGetZero());
+		rigid_body_->NotActive();
 		attack_target_info_.is_alive = FALSE;
 	}
 	// ƒTƒEƒ“ƒh‚ğÄ¶
@@ -1085,11 +1077,7 @@ const std::string Player::GetName() const
 
 void Player::EffectUpdate()
 {
-	VECTOR effect_right_hand_pos = VGet(right_hand_pos_.x, right_hand_pos_.y - 1.f, right_hand_pos_.z);
-	VECTOR effect_left_hand_pos = VGet(left_hand_pos_.x, left_hand_pos_.y - 1.f, left_hand_pos_.z);
-
-	//EffectManager::GetInstance().SetPos(EffectID::kHandAura,effect_right_hand_pos);
-	//EffectManager::GetInstance().SetPos(EffectID::kHandAura2,effect_left_hand_pos);
+	
 }
 
 void Player::AttackTargetInfoUpdate()

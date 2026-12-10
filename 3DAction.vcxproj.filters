@@ -558,6 +558,9 @@
     <Filter Include="ソース ファイル\ui\revive">
       <UniqueIdentifier>{6ece4d4b-0048-4f0f-896c-64ca8b0025b4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\grabbable_interface">
+      <UniqueIdentifier>{65464d28-8fdd-4a02-8010-cf25501b0169}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -2238,6 +2241,9 @@
     </ClInclude>
     <ClInclude Include="source\revive_ui.h">
       <Filter>ソース ファイル\ui\revive</Filter>
+    </ClInclude>
+    <ClInclude Include="source\grabbable_interface.h">
+      <Filter>ソース ファイル\grabbable_interface</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

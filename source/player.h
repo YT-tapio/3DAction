@@ -152,6 +152,14 @@ private:
 
 private:
 	
+	enum class State
+	{
+		kIdle,
+		kTakeDamage,
+		kHeld,
+		kDeath
+	};
+
 	std::vector<IPlayerObserver*> observers_;
 
 	std::shared_ptr<RigidBody> rigid_body_;		// 
@@ -179,6 +187,8 @@ private:
 	VECTOR hip_pos_;
 
 	VECTOR attack_target_pos_;
+
+	State state_;
 
 	std::string name_;
 	std::string job_;
