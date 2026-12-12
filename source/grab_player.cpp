@@ -217,6 +217,10 @@ void GrabPlayer::GrabbingEntry()
 {
 	rigid_body_->NotActive();
 	state_ = State::kGrabbing;
+	if (auto animator = owner_animator_.lock())
+	{
+		animator->PlayRequest("roar_attack");
+	}
 }
 
 BehaviorStatus GrabPlayer::GrabbingUpdate()
@@ -233,19 +237,19 @@ BehaviorStatus GrabPlayer::GrabbingUpdate()
 	}
 	else
 	{
-		// ダメージを食らっていないときに判定
-		// owner_on_damage_ = owner_on_damage;
+		// 通知を飛ばしていない
+		// release_player = *owner_on_damage_;
 	}
-	
-
 	
 	if (release_player)
 	{
 		player->GrabRelease();
+		// アニメーションのキャンセルを行う
+		
+		return BehaviorStatus::kComplete;
 	}
 
-
-	return BehaviorStatus::kComplete;
+	return BehaviorStatus::kRunning;
 }
 
 void GrabPlayer::UpdateCollPos()

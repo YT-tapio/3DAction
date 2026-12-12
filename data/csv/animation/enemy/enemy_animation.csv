@@ -15,4 +15,5 @@ death,data/model/enemy/zako/animation/enemy_zako_death.mv1,0,0.5,1000,0,-1,nothi
 roar,data/model/enemy/zako/animation/roar.mv1,0,0.73,11,0,-1,noothing
 walk,data/model/enemy/zako/animation/walking.mv1,0,0.5,3,1,-1,nothing
 grab_roar,data/model/enemy/zako/animation/grab_scream.mv1,0,0.5,13,0,-1,nothing
-grab_run,data/model/enemy/zako/animation/grab_run.mv1,0,0.5,13,1,-1,nothing
+grab_run,data/model/enemy/zako/animation/grab_run.mv1,0,0.5,14,1,-1,nothing
+grab_attack,data/model/enemy/zako/animation/grab_attack.mv1,0,0.5,15,1,-1,nothing

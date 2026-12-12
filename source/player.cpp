@@ -62,6 +62,7 @@
 #include"attack_target_repository.h"
 #include"time_manager.h"
 #include"revive_player.h"
+#include"grab_controller.h"
 
 Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::string name, std::shared_ptr<IPlayerUIController> player_ui_group,std::shared_ptr<IShadowCreater> shadow_creater,
 	std::shared_ptr<IPopupUIGroup> damage_ui_group,std::shared_ptr<AttackTargetRepository> attack_target_repository,bool* can_revive)
@@ -97,6 +98,7 @@ Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::st
 		&pos_, TRUE, FALSE, 0.03f, 0.1f);
 	bullet_ = std::make_shared<Bullet>();
 	revive_ = std::make_shared<RevivePlayer>(this, can_revive);
+	grab_controller_ = std::make_shared<GrabController>();
 	enemy_death_offset_timer_ = std::make_shared<ConditionTimer>(2.8f);
 	VECTOR hp_pos = VectorAssistant::VGet2D(300.f, 800.f);
 	VECTOR hp_size = VectorAssistant::VGet2D(100.f, 30.f);
@@ -221,6 +223,7 @@ void Player::Init()
 	jump_infite_attack_->Init();
 	test_behavior_->Init();
 	revive_->Init();
+	grab_controller_->Init();
 	time_->Init();
 	
 	MakeSkillUI();
@@ -234,22 +237,6 @@ void Player::Update()
 	time_->Update();
 	revive_->Update();
 
-	//TODO：別クラスでの実装
-	if (input_->CheckIsPlayer())
-	{
-		if (input_->IsLockOnEnemy())
-		{
-			Brain::GetInstance().ChangeCamera("lock_on_enemy");
-		}
-		else
-		{
-			if (Brain::GetInstance().GetCurrentCameraName() == "lock_on_enemy")
-			{
-				Brain::GetInstance().ChangeCamera("sphere");
-			}
-		}
-	}
-
 	if (is_death_enemy_)
 	{
 		enemy_death_offset_timer_->Update();
@@ -257,6 +244,24 @@ void Player::Update()
 		{
 			can_move_ = FALSE;
 			animator_->PlayRequest("won");
+		}
+	}
+	else
+	{
+		//TODO：別クラスでの実装
+		if (input_->CheckIsPlayer())
+		{
+			if (input_->IsLockOnEnemy())
+			{
+				Brain::GetInstance().ChangeCamera("lock_on_enemy");
+			}
+			else
+			{
+				if (Brain::GetInstance().GetCurrentCameraName() == "lock_on_enemy")
+				{
+					Brain::GetInstance().ChangeCamera("sphere");
+				}
+			}
 		}
 	}
 
@@ -290,7 +295,7 @@ void Player::Update()
 			animator_->PlayRequest("falling");
 		}
 	}
-
+	grab_controller_->Update();
 	animator_->Update(time_);
 	Setting();
 	// 参照の更新
@@ -685,6 +690,7 @@ void Player::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 	if (target_tag == "grab")
 	{
 		animator_->PlayRequest("held");
+		grab_controller_->GrabStart();
 		is_stop_ = TRUE;
 	}
 
@@ -1053,7 +1059,7 @@ const bool Player::GetIsAlive() const
 
 const bool Player::GrabReleaseRequest() const
 {
-	return FALSE;
+	return grab_controller_->GetCanRelease();
 }
 
 const VECTOR Player::GetDirection() const

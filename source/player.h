@@ -28,6 +28,7 @@ class IPopupUIGroup;
 class Bullet;
 class AttackTargetRepository;
 class RevivePlayer;
+class GrabController;
 
 class Player : public CharacterBase , public IPhysicsEventReceiver,
 	public ITakableHealPlayer,public ITakableDamageEnemy,public IInputChange,public IStatusHolder,
@@ -183,6 +184,8 @@ private:
 	std::shared_ptr<Bullet> bullet_;
 	std::shared_ptr<ConditionTimer> enemy_death_offset_timer_;	// ŠÔ‚ª‚½‚Á‚Ä‚©‚ç“G‚ª€‚ñ‚¾‚Æ‚«‚Ìˆ—‚ğs‚¤
 	std::shared_ptr<RevivePlayer> revive_;
+	std::shared_ptr<GrabController> grab_controller_;
+
 
 	AttackTargetInfo attack_target_info_;
 

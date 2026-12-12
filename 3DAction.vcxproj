@@ -180,6 +180,7 @@
     <ClCompile Include="source\enemy_movement_supporter.cpp" />
     <ClCompile Include="source\execute_skill.cpp" />
     <ClCompile Include="source\font_data.cpp" />
+    <ClCompile Include="source\grab_controller.cpp" />
     <ClCompile Include="source\image_popup_ui.cpp" />
     <ClCompile Include="source\number_popup_ui.cpp" />
     <ClCompile Include="source\dash_string_ui.cpp" />
@@ -419,6 +420,7 @@
     <ClInclude Include="source\execute_skill.h" />
     <ClInclude Include="source\font_data.h" />
     <ClInclude Include="source\grabbable_interface.h" />
+    <ClInclude Include="source\grab_controller.h" />
     <ClInclude Include="source\grab_player.h" />
     <ClInclude Include="source\image_popup_ui.h" />
     <ClInclude Include="source\number_popup_ui.h" />
