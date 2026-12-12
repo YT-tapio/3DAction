@@ -191,6 +191,7 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 	auto animation_cancel_node = MakeAnimationCancelNode();
 
 	auto encounter_roar_node = MakeEncounterRoarNode(mine);
+
 	std::function<bool()> condition = [this]()-> bool
 		{
 			float dist_to_player = VSize(VSub(target_player_pos_, pos_));
@@ -199,9 +200,9 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 
 	std::vector<std::shared_ptr<NodeBase>> action_nodes;
 	action_nodes.emplace_back(decide_target);
-	//action_nodes.emplace_back(grab_node);
-	//action_nodes.emplace_back(animation_cancel_node);
-	action_nodes.emplace_back(punch_node);
+	action_nodes.emplace_back(grab_node);
+	action_nodes.emplace_back(animation_cancel_node);
+	//action_nodes.emplace_back(punch_node);
 	action_nodes.emplace_back(look_at_player_node);
 	auto sequence_node = std::make_shared<SequenceNode>(action_nodes);
 	std::pair<std::shared_ptr<NodeBase>, std::shared_ptr<NodeBase>> nodes;

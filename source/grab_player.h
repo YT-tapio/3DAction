@@ -6,6 +6,7 @@ class AnimatorBase;
 class RigidBody;
 class ConditionTimer;
 class IAttackRangeGroup;
+class IGrabbable;
 
 class GrabPlayer : public IBehavior , public IPhysicsEventReceiver
 {
@@ -59,7 +60,7 @@ private:
 
 	std::weak_ptr<AnimatorBase> owner_animator_;
 	std::weak_ptr<RigidBody> owner_rigid_body_;
-
+	std::weak_ptr<IGrabbable> player_;	// ïﬂÇ‹Ç¶ÇΩëŒè€
 	std::shared_ptr<RigidBody> rigid_body_;
 
 	std::weak_ptr<IAttackRangeGroup> attack_range_group_;
@@ -75,8 +76,8 @@ private:
 	State state_;
 
 	float speed_;
-
 	
+	bool is_grabbing_;
 	bool is_end_; // èIóπ
 
 };

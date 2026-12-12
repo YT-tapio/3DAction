@@ -9,6 +9,7 @@
 #include"enemy_observer_interface.h"
 #include"attack_target_interface.h"
 #include"revivable_interface.h"
+#include"grabbable_interface.h"
 
 enum class AttackType;
 class RigidBody;
@@ -28,8 +29,9 @@ class Bullet;
 class AttackTargetRepository;
 class RevivePlayer;
 
-class Player : public CharacterBase , public IPhysicsEventReceiver
-	,public ITakableHealPlayer,public ITakableDamageEnemy,public IInputChange,public IStatusHolder,public IEnemyObserver,public IAttackTarget,public IRevivable
+class Player : public CharacterBase , public IPhysicsEventReceiver,
+	public ITakableHealPlayer,public ITakableDamageEnemy,public IInputChange,public IStatusHolder,
+	public IEnemyObserver,public IAttackTarget,public IRevivable,public IGrabbable
 {
 public:
 
@@ -80,6 +82,8 @@ public:
 
 	void Revive() override;
 
+	void GrabRelease() override;
+
 	VECTOR* GetHeadPos();
 
 	VECTOR* GetRightHandPos();
@@ -121,6 +125,8 @@ public:
 	const bool GetCanMove() const;
 
 	const bool GetIsAlive() const override;
+
+	const bool GrabReleaseRequest() const override;
 
 	const VECTOR GetDirection()const;
 

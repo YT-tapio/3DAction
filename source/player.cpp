@@ -880,6 +880,11 @@ void Player::Revive()
 	rigid_body_->Active();
 }
 
+void Player::GrabRelease()
+{
+
+}
+
 std::vector<std::weak_ptr<ObjectBase>> Player::GetMyAreaObject()
 {
 	return my_area_->GetMyAreaObject();
@@ -1044,6 +1049,11 @@ const bool Player::GetCanMove() const
 const bool Player::GetIsAlive() const
 {
 	return attack_target_info_.is_alive;
+}
+
+const bool Player::GrabReleaseRequest() const
+{
+	return FALSE;
 }
 
 const VECTOR Player::GetDirection() const

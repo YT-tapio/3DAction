@@ -13,6 +13,7 @@
 #include"physics.h"
 #include<functional>
 #include"attack_range_group_interface.h"
+#include"grabbable_interface.h"
 
 GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr<RigidBody> owner_rigid_body, 
 	std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos, VECTOR* target_pos, const float& time, const float& speed)
@@ -28,6 +29,7 @@ GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr
 	, vel_(VectorAssistant::VGetZero())
 	, state_(State::kRoar)
 	, speed_(speed)
+	, is_grabbing_(FALSE)
 	, is_end_(FALSE)
 {
 	// 当たり判定の生成
@@ -64,6 +66,7 @@ void GrabPlayer::Entry()
 	auto owner_pos = *owner_pos_;
 	auto target_pos = *target_pos_;
 	dir_ = VectorAssistant::VGetDir(owner_pos, target_pos);
+	is_grabbing_ = FALSE;
 	is_end_ = FALSE;
 	if (auto attack_range_group = attack_range_group_.lock())
 	{
@@ -119,6 +122,10 @@ BehaviorStatus GrabPlayer::Update()
 
 void GrabPlayer::Exit()
 {
+	if (auto animator = owner_animator_.lock())
+	{
+		animator->Cancel();
+	}
 	rigid_body_->NotActive();
 	timer_->Stop();
 	vel_ = VectorAssistant::VGetZero();
@@ -138,6 +145,10 @@ void GrabPlayer::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 	{
 		// 敵を受け取る
 		is_end_ = TRUE;
+		// 取得しておく
+		rigid_body_->NotActive();
+		auto player = std::dynamic_pointer_cast<IGrabbable>(object);
+		player_ = player;
 	}
 }
 
@@ -186,8 +197,12 @@ BehaviorStatus GrabPlayer::GrabUpdate()
 	// 速度を与える
 	rigid_body->SetTargetVelocity(vel_);
 
-	if (timer_->GetIsEnd()) { is_end_ = TRUE; }
-
+	if (timer_->GetIsEnd()) { is_grabbing_ = TRUE; }
+	if (is_grabbing_)
+	{
+		rigid_body_->NotActive();
+		return BehaviorStatus::kFailure;
+	}
 	// 終了条件複数のためこの形
 	if (is_end_)
 	{
@@ -207,6 +222,27 @@ void GrabPlayer::GrabbingEntry()
 BehaviorStatus GrabPlayer::GrabbingUpdate()
 {
 	// 掴んだ対象から受け取る
+	auto player = player_.lock();
+	if (player == nullptr) { return BehaviorStatus::kFailure; }
+	bool release_player = FALSE;
+	// プレイヤーから放してくれという通知が飛んできているかを確認
+	auto request = player->GrabReleaseRequest();
+	if(request)
+	{
+		release_player = TRUE;
+	}
+	else
+	{
+		// ダメージを食らっていないときに判定
+		// owner_on_damage_ = owner_on_damage;
+	}
+	
+
+	
+	if (release_player)
+	{
+		player->GrabRelease();
+	}
 
 
 	return BehaviorStatus::kComplete;

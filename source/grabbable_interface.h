@@ -6,7 +6,10 @@ public:
 
 	virtual ~IGrabbable() = default;
 
+	// ”²‚¯o‚·‚Æ‚«‚Ìˆ—
+	virtual void GrabRelease() = 0;
+
 	// ”²‚¯o‚³‚¹‚Ä‚Æ‚¢‚¤’Ê’m‚ğ‘—‚é
-	virtual bool () = 0;
+	virtual const bool GrabReleaseRequest() const = 0;
 
 };
