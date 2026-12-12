@@ -6,7 +6,7 @@ class GrabController
 {
 public:
 
-	GrabController();
+	GrabController(bool* on_damage);
 
 	~GrabController();
 
@@ -27,6 +27,8 @@ public:
 
 	const bool GetCanRelease() const;
 
+	const bool GetIsActive() const;
+	
 private:
 
 	void LoadFile();
@@ -35,6 +37,7 @@ private:
 
 	std::shared_ptr<ConditionTimer> timer_;	// ŽžŠÔ
 
+	bool* owner_on_damage_;
 	bool is_active_;
 	bool can_release_;
 };

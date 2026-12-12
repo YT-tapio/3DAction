@@ -40,6 +40,8 @@
 #include"decide_attack_target_from_player.h"
 #include"grab_player.h"
 #include"animation_cancel.h"
+#include"request_animation.h"
+#include"check_end_animation.h"
 
 #include"change_method.h"
 #include"hit_red_body.h"
@@ -101,6 +103,7 @@ void MinionBase::Init()
 	is_active_ = FALSE;
 	rigid_body_->NotActive();
 	attack_target_info_.is_alive = TRUE;
+	on_damage_ = FALSE;
 }
 
 void MinionBase::Update()
@@ -122,6 +125,7 @@ void MinionBase::Update()
 	hit_red_body_->Update();
 	animator_->Update(time_);
 	UpdateAttackTargetInfo();
+	on_damage_ = FALSE;
 }
 
 void MinionBase::LateUpdate()
@@ -179,10 +183,12 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 {
 	// 近づく
 	auto chase_node = MakeChaseNode(mine);
+	
 	// パンチ
 	auto punch_node = MakePunchNode(mine);
+
 	// プレイヤーを見る
-	auto look_at_player_node = MakeLookAtPlayerNode(mine);
+	auto look_at_player_node = MakeLookAtPlayerNode(mine,1.f);
 
 	auto decide_target = MakeDecideTargetNode(mine);
 
@@ -268,8 +274,6 @@ std::shared_ptr<NodeBase> MinionBase::MakeRoarNode(std::shared_ptr<EnemyBase> mi
 {
 	std::shared_ptr<NodeBase> node = nullptr;
 
-	std::vector<std::shared_ptr<NodeBase>> roar_nodes;
-
 	auto roar = std::make_shared<Roar>(mine,anim_name);
 
 	node = std::make_shared<ActionNode>(roar);
@@ -283,8 +287,10 @@ std::shared_ptr<NodeBase> MinionBase::MakeEncounterRoarNode(std::shared_ptr<Enem
 	std::vector<std::shared_ptr<NodeBase>> nodes;
 	auto roar_node = MakeRoarNode(mine, "roar");
 	auto just_one_node = std::make_shared<JustOneNode>();
+	auto decide_target = MakeDecideTargetNode(mine);
 
 	nodes.emplace_back(just_one_node);
+	nodes.emplace_back(decide_target);
 	nodes.emplace_back(roar_node);
 
 	node = std::make_shared<SequenceNode>(nodes);
@@ -293,6 +299,7 @@ std::shared_ptr<NodeBase> MinionBase::MakeEncounterRoarNode(std::shared_ptr<Enem
 
 std::shared_ptr<NodeBase> MinionBase::MakeDecideTargetNode(std::shared_ptr<EnemyBase> mine)
 {
+
 	std::shared_ptr<NodeBase> node = nullptr;
 
 	auto decide_target = std::make_shared<DecideAttackTargetFromPlayer>(mine, player_group_, decide_target_);
@@ -302,11 +309,11 @@ std::shared_ptr<NodeBase> MinionBase::MakeDecideTargetNode(std::shared_ptr<Enemy
 	return node;
 }
 
-std::shared_ptr<NodeBase> MinionBase::MakeLookAtPlayerNode(std::shared_ptr<EnemyBase> mine)
+std::shared_ptr<NodeBase> MinionBase::MakeLookAtPlayerNode(std::shared_ptr<EnemyBase> mine, const float& time)
 {
 	std::shared_ptr<NodeBase> node = nullptr;
 
-	auto behavior = std::make_shared<LookAtTarget>(mine,1.f);
+	auto behavior = std::make_shared<LookAtTarget>(mine, time);
 	node = std::make_shared<ActionNode>(behavior);
 
 	return node;
@@ -317,12 +324,15 @@ std::shared_ptr<NodeBase> MinionBase::MakeGrabPlayerNode(std::shared_ptr<EnemyBa
 	std::shared_ptr<NodeBase> node = nullptr;
 
 	// 当たり判定を表示するノード
-
-	auto grab_behavior = std::make_shared<GrabPlayer>(animator_, rigid_body_, attack_range_group_,&pos_, &target_player_pos_, 1.f, 1.f);
-	auto grab_node = std::make_shared<ActionNode>(grab_behavior);
-	auto wait_node = MakeLookAtPlayerNode(mine);
+	auto grab_behavior = std::make_shared<GrabPlayer>(animator_, rigid_body_, attack_range_group_, &pos_, &target_player_pos_, 1.f, 1.f, &on_damage_);
+	auto grab_node				= std::make_shared<ActionNode>(grab_behavior);
+	auto play_animation			= MakeRequestAnimationNode("critical_hit");
+	auto check_end_animation	= MakeCheckEndAnimationNode("critical_hit");
+	auto wait_node				= MakeLookAtPlayerNode(mine,1.f);
 	std::vector<std::shared_ptr<NodeBase>> nodes;
 	nodes.emplace_back(grab_node);
+	nodes.emplace_back(play_animation);
+	nodes.emplace_back(check_end_animation);
 	nodes.emplace_back(wait_node);
 
 	node = std::make_shared<SequenceNode>(nodes);
@@ -335,6 +345,26 @@ std::shared_ptr<NodeBase> MinionBase::MakeAnimationCancelNode()
 
 	auto cancel_animation = std::make_shared<AnimationCancel>(animator_);
 	node = std::make_shared<ActionNode>(cancel_animation);
+
+	return node;
+}
+
+std::shared_ptr<NodeBase> MinionBase::MakeRequestAnimationNode(const std::string& anim_name)
+{
+	std::shared_ptr<NodeBase> node = nullptr;
+
+	auto request_animation = std::make_shared<RequestAnimation>(animator_,anim_name);
+	node = std::make_shared<ActionNode>(request_animation);
+
+	return node;
+}
+
+std::shared_ptr<NodeBase> MinionBase::MakeCheckEndAnimationNode(const std::string& anim_name)
+{
+	std::shared_ptr<NodeBase> node = nullptr;
+
+	auto check_end_animation = std::make_shared<CheckEndAnimation>(animator_,anim_name);
+	node = std::make_shared<ActionNode>(check_end_animation);
 
 	return node;
 }

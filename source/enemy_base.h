@@ -129,6 +129,7 @@ protected:
 	float fall_speed_;
 
 	bool* game_start_;
+	bool on_damage_;
 
 private:
 

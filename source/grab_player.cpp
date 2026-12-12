@@ -16,7 +16,7 @@
 #include"grabbable_interface.h"
 
 GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr<RigidBody> owner_rigid_body, 
-	std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos, VECTOR* target_pos, const float& time, const float& speed)
+	std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos, VECTOR* target_pos, const float& time, const float& speed,bool* owner_on_damage)
 	: IBehavior()
 	, owner_animator_(owner_animator)
 	, owner_rigid_body_(owner_rigid_body)
@@ -31,6 +31,7 @@ GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr
 	, speed_(speed)
 	, is_grabbing_(FALSE)
 	, is_end_(FALSE)
+	, owner_on_damage_(owner_on_damage)
 {
 	// 当たり判定の生成
 	auto collider = std::make_shared<Capsule>(5.f, 3.f, VectorAssistant::VGetZero());
@@ -238,14 +239,18 @@ BehaviorStatus GrabPlayer::GrabbingUpdate()
 	else
 	{
 		// 通知を飛ばしていない
-		// release_player = *owner_on_damage_;
+		release_player = *owner_on_damage_;
 	}
 	
 	if (release_player)
 	{
 		player->GrabRelease();
 		// アニメーションのキャンセルを行う
-		
+		if (auto animator = owner_animator_.lock())
+		{
+			animator->Cancel();
+		}
+
 		return BehaviorStatus::kComplete;
 	}
 

@@ -1,12 +1,13 @@
 #pragma once
-
 #include"skill_base.h"
+
+class GrabController;
 
 class AvoidSkill : public SkillBase
 {
 public:
 
-	AvoidSkill(std::weak_ptr<Player> owner, float speed,float stamina_consumption);
+	AvoidSkill(std::weak_ptr<Player> owner, float speed,float stamina_consumption,std::weak_ptr<GrabController> grab_controller);
 
 	~AvoidSkill() override;
 
@@ -19,9 +20,13 @@ public:
 
 private:
 
-	bool CheckIsAvoid(std::shared_ptr<Player> owner);
+	const bool CheckIsAvoid(std::shared_ptr<Player> owner) const;
 
 	void DecideVelocity(std::shared_ptr<Player> owner);
+
+private:
+
+	std::weak_ptr<GrabController> grab_controller_;
 
 	float speed_;
 	float stamina_consumption_;

@@ -98,7 +98,7 @@ Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::st
 		&pos_, TRUE, FALSE, 0.03f, 0.1f);
 	bullet_ = std::make_shared<Bullet>();
 	revive_ = std::make_shared<RevivePlayer>(this, can_revive);
-	grab_controller_ = std::make_shared<GrabController>();
+	grab_controller_ = std::make_shared<GrabController>(&on_damage_);
 	enemy_death_offset_timer_ = std::make_shared<ConditionTimer>(2.8f);
 	VECTOR hp_pos = VectorAssistant::VGet2D(300.f, 800.f);
 	VECTOR hp_size = VectorAssistant::VGet2D(100.f, 30.f);
@@ -471,7 +471,7 @@ void Player::LoadFile(const char* file_path,const std::string my_name)
 	file.close();
 	/*ƒXƒLƒ‹‚ğì‚Á‚Ä‚¢‚­‚æ*/
 	auto mine = std::dynamic_pointer_cast<Player>(shared_from_this());
-	avoid_ = std::make_shared<AvoidSkill>(mine,avoid_speed,avoid_stamina_consumption_);
+	avoid_ = std::make_shared<AvoidSkill>(mine, avoid_speed, avoid_stamina_consumption_, grab_controller_);
 	std::pair<float, float> timing;
 	timing.first = 0.17f;
 	timing.second = 1.f;

@@ -107,7 +107,7 @@ BossBase::~BossBase()
 
 void BossBase::Init()
 {
-	
+	on_damage_ = FALSE;
 }
 
 void BossBase::Update()
@@ -140,6 +140,7 @@ void BossBase::Update()
 	UpdateBone();
 	hit_red_body_->Update();
 	UpdateAttackTargetInfo();
+	on_damage_ = FALSE;
 }
 
 void BossBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)

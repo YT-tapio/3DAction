@@ -7,8 +7,9 @@
 #include"condition_timer.h"
 #include"input_base.h"
 
-GrabController::GrabController()
-	: is_active_(FALSE)
+GrabController::GrabController(bool* on_damage)
+	: owner_on_damage_(on_damage)
+	, is_active_(FALSE)
 	, can_release_(FALSE)
 {
 	LoadFile();
@@ -30,8 +31,14 @@ void GrabController::Update()
 {
 	if (!is_active_) { return; }
 	timer_->Update();
+	bool is_end = timer_->GetIsEnd();
+	
+	if (!is_end) 
+	{
+		is_end = *owner_on_damage_;
+	}
 
-	if (timer_->GetIsEnd())
+	if (is_end)
 	{
 		// ”²‚¯o‚·‚Ì‚ğ‹–‰Â
 		can_release_ = TRUE;
@@ -50,6 +57,11 @@ void GrabController::GrabStart()
 const bool GrabController::GetCanRelease() const
 {
 	return can_release_;
+}
+
+const bool GrabController::GetIsActive() const
+{
+	return is_active_;
 }
 
 void GrabController::LoadFile()

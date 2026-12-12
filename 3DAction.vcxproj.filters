@@ -564,6 +564,9 @@
     <Filter Include="ソース ファイル\grab_controller">
       <UniqueIdentifier>{6a9d312c-8289-4f67-8a5e-51a3966408eb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\behavior\request_animation">
+      <UniqueIdentifier>{a89cda09-9099-4c0b-b01e-10ebf46d25b7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1333,6 +1336,12 @@
     </ClCompile>
     <ClCompile Include="source\grab_controller.cpp">
       <Filter>ソース ファイル\grab_controller</Filter>
+    </ClCompile>
+    <ClCompile Include="source\request_animation.cpp">
+      <Filter>ソース ファイル\behavior\request_animation</Filter>
+    </ClCompile>
+    <ClCompile Include="source\check_end_animation.cpp">
+      <Filter>ソース ファイル\behavior</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2253,6 +2262,12 @@
     </ClInclude>
     <ClInclude Include="source\grab_controller.h">
       <Filter>ソース ファイル\grab_controller</Filter>
+    </ClInclude>
+    <ClInclude Include="source\request_animation.h">
+      <Filter>ソース ファイル\behavior\request_animation</Filter>
+    </ClInclude>
+    <ClInclude Include="source\check_end_animation.h">
+      <Filter>ソース ファイル\behavior</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

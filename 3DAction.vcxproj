@@ -155,6 +155,7 @@
     <ClCompile Include="source\attack_range_rectangle.cpp" />
     <ClCompile Include="source\attack_target_interface.cpp" />
     <ClCompile Include="source\check_attack_phase.cpp" />
+    <ClCompile Include="source\check_end_animation.cpp" />
     <ClCompile Include="source\check_enemy_attack_info.cpp" />
     <ClCompile Include="source\avoid_string_ui.cpp" />
     <ClCompile Include="source\behavior_interface.cpp" />
@@ -186,6 +187,7 @@
     <ClCompile Include="source\dash_string_ui.cpp" />
     <ClCompile Include="source\input_control_ui.cpp" />
     <ClCompile Include="source\cool_time_behavior.cpp" />
+    <ClCompile Include="source\request_animation.cpp" />
     <ClCompile Include="source\popup_ui_group_interface.cpp" />
     <ClCompile Include="source\debide_attack_target_from_player.cpp" />
     <ClCompile Include="source\debug_camera.cpp" />
@@ -410,6 +412,7 @@
     <ClInclude Include="source\attack_target_repository.h" />
     <ClInclude Include="source\animation_cancel.h" />
     <ClInclude Include="source\check_attack_phase.h" />
+    <ClInclude Include="source\check_end_animation.h" />
     <ClInclude Include="source\check_enemy_attack_info.h" />
     <ClInclude Include="source\check_skill_can_use.h" />
     <ClInclude Include="source\check_near_target.h" />
@@ -453,6 +456,7 @@
     <ClInclude Include="source\config_datas.h" />
     <ClInclude Include="source\config_name.h" />
     <ClInclude Include="source\cool_time_behavior.h" />
+    <ClInclude Include="source\request_animation.h" />
     <ClInclude Include="source\popup_ui_group_interface.h" />
     <ClInclude Include="source\boss_elude.h" />
     <ClInclude Include="source\attack_id.h" />
