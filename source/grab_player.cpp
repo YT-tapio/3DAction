@@ -13,9 +13,10 @@
 #include"physics.h"
 #include<functional>
 #include"attack_range_group_interface.h"
+#include"grabbable_interface.h"
 
 GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr<RigidBody> owner_rigid_body, 
-	std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos, VECTOR* target_pos, const float& time, const float& speed)
+	std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos, VECTOR* target_pos, const float& time, const float& speed,bool* owner_on_damage)
 	: IBehavior()
 	, owner_animator_(owner_animator)
 	, owner_rigid_body_(owner_rigid_body)
@@ -28,7 +29,9 @@ GrabPlayer::GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator, std::weak_ptr
 	, vel_(VectorAssistant::VGetZero())
 	, state_(State::kRoar)
 	, speed_(speed)
+	, is_grabbing_(FALSE)
 	, is_end_(FALSE)
+	, owner_on_damage_(owner_on_damage)
 {
 	// 当たり判定の生成
 	auto collider = std::make_shared<Capsule>(5.f, 3.f, VectorAssistant::VGetZero());
@@ -55,7 +58,10 @@ void GrabPlayer::Entry()
 	// アニメーションの再生を依頼
 	auto animator = owner_animator_.lock();
 	if (animator == nullptr) { return; }
+	auto rigid_body = owner_rigid_body_.lock();
+	if (rigid_body == nullptr) { return; }
 	animator->PlayRequest("grab_roar");
+	rigid_body_->ResetVelocity();
 	state_ = State::kRoar;
 	
 	vel_ = VectorAssistant::VGetZero();
@@ -64,6 +70,7 @@ void GrabPlayer::Entry()
 	auto owner_pos = *owner_pos_;
 	auto target_pos = *target_pos_;
 	dir_ = VectorAssistant::VGetDir(owner_pos, target_pos);
+	is_grabbing_ = FALSE;
 	is_end_ = FALSE;
 	if (auto attack_range_group = attack_range_group_.lock())
 	{
@@ -92,6 +99,10 @@ BehaviorStatus GrabPlayer::Update()
 			{
 				GrabEntry();
 			}
+			else
+			{
+				return behavior_status;
+			}
 			break;
 
 		case State::kGrab:
@@ -100,18 +111,31 @@ BehaviorStatus GrabPlayer::Update()
 			{
 				GrabbingEntry();
 			}
+			else
+			{
+				return behavior_status;
+			}
 			break;
 
 		case State::kGrabbing:
+
 			behavior_status = GrabbingUpdate();
+			if (*owner_on_damage_ && behavior_status == BehaviorStatus::kComplete)
+			{
+				OnDamageEntry();
+			}
+			else
+			{
+				return behavior_status;
+			}
+			break;
+
+		case State::kOnDamage:
+			behavior_status = OnDamageUpdate();
 			return behavior_status;
 			break;
 		}
 
-		if (behavior_status != BehaviorStatus::kComplete && state_ != State::kGrabbing)
-		{
-			break;
-		}
 	}
 
 	return behavior_status;
@@ -119,6 +143,10 @@ BehaviorStatus GrabPlayer::Update()
 
 void GrabPlayer::Exit()
 {
+	if (auto animator = owner_animator_.lock())
+	{
+		animator->Cancel();
+	}
 	rigid_body_->NotActive();
 	timer_->Stop();
 	vel_ = VectorAssistant::VGetZero();
@@ -136,7 +164,12 @@ void GrabPlayer::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 	// 相手がplayerのときのみ
 	if (other_tag == "player")
 	{
+		// 敵を受け取る
 		is_end_ = TRUE;
+		// 取得しておく
+		rigid_body_->NotActive();
+		auto player = std::dynamic_pointer_cast<IGrabbable>(object);
+		player_ = player;
 	}
 }
 
@@ -185,8 +218,12 @@ BehaviorStatus GrabPlayer::GrabUpdate()
 	// 速度を与える
 	rigid_body->SetTargetVelocity(vel_);
 
-	if (timer_->GetIsEnd()) { is_end_ = TRUE; }
-
+	if (timer_->GetIsEnd()) { is_grabbing_ = TRUE; }
+	if (is_grabbing_)
+	{
+		rigid_body_->NotActive();
+		return BehaviorStatus::kFailure;
+	}
 	// 終了条件複数のためこの形
 	if (is_end_)
 	{
@@ -201,11 +238,64 @@ void GrabPlayer::GrabbingEntry()
 {
 	rigid_body_->NotActive();
 	state_ = State::kGrabbing;
+	if (auto animator = owner_animator_.lock())
+	{
+		animator->PlayRequest("roar_attack");
+	}
 }
 
 BehaviorStatus GrabPlayer::GrabbingUpdate()
 {
-	return BehaviorStatus::kComplete;
+	// 掴んだ対象から受け取る
+	auto player = player_.lock();
+	if (player == nullptr) { return BehaviorStatus::kFailure; }
+	bool release_player = FALSE;
+	// プレイヤーから放してくれという通知が飛んできているかを確認
+	auto request = player->GrabReleaseRequest();
+	if (request)
+	{
+		release_player = TRUE;
+	}
+	else
+	{
+		// 通知を飛ばしていない
+		release_player = *owner_on_damage_;
+	}
+
+	if (release_player)
+	{
+		player->GrabRelease();
+		// アニメーションのキャンセルを行う
+		if (auto animator = owner_animator_.lock())
+		{
+			animator->Cancel();
+		}
+
+		return BehaviorStatus::kComplete;
+	}
+
+	return BehaviorStatus::kRunning;
+}
+
+void GrabPlayer::OnDamageEntry()
+{
+	state_ = State::kOnDamage;
+	if (auto animator = owner_animator_.lock())
+	{
+		animator->PlayRequest("critical_hit");
+	}
+}
+
+BehaviorStatus GrabPlayer::OnDamageUpdate()
+{
+	if (auto animator = owner_animator_.lock())
+	{
+		if (animator->GetIsEnd("critical_hit"))
+		{
+			return BehaviorStatus::kComplete;
+		}
+	}
+	return BehaviorStatus::kRunning;
 }
 
 void GrabPlayer::UpdateCollPos()

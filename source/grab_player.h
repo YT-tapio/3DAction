@@ -6,13 +6,14 @@ class AnimatorBase;
 class RigidBody;
 class ConditionTimer;
 class IAttackRangeGroup;
+class IGrabbable;
 
 class GrabPlayer : public IBehavior , public IPhysicsEventReceiver
 {
 public:
 
 	GrabPlayer(std::weak_ptr<AnimatorBase> owner_animator,std::weak_ptr<RigidBody> owner_rigid_body,
-		std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos,VECTOR* target_pos,const float& speed, const float& time);
+		std::weak_ptr<IAttackRangeGroup> attack_range_group,VECTOR* owner_pos,VECTOR* target_pos,const float& speed, const float& time,bool* owner_on_damage);
 
 	~GrabPlayer() override;
 
@@ -42,6 +43,10 @@ private:
 
 	BehaviorStatus GrabbingUpdate();
 
+	void OnDamageEntry();
+
+	BehaviorStatus OnDamageUpdate();
+
 	/// <summary>
 	/// “–‚½‚è”»’è‚ÌêŠ‚ğXV
 	/// </summary>
@@ -53,13 +58,14 @@ private:
 	{
 		kRoar,
 		kGrab,
-		kGrabbing
+		kGrabbing,
+		kOnDamage
 	};
 
 
 	std::weak_ptr<AnimatorBase> owner_animator_;
 	std::weak_ptr<RigidBody> owner_rigid_body_;
-
+	std::weak_ptr<IGrabbable> player_;	// •ß‚Ü‚¦‚½‘ÎÛ
 	std::shared_ptr<RigidBody> rigid_body_;
 
 	std::weak_ptr<IAttackRangeGroup> attack_range_group_;
@@ -75,8 +81,9 @@ private:
 	State state_;
 
 	float speed_;
-
 	
+	bool* owner_on_damage_;
+	bool is_grabbing_;
 	bool is_end_; // I—¹
 
 };

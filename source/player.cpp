@@ -62,6 +62,7 @@
 #include"attack_target_repository.h"
 #include"time_manager.h"
 #include"revive_player.h"
+#include"grab_controller.h"
 
 Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::string name, std::shared_ptr<IPlayerUIController> player_ui_group,std::shared_ptr<IShadowCreater> shadow_creater,
 	std::shared_ptr<IPopupUIGroup> damage_ui_group,std::shared_ptr<AttackTargetRepository> attack_target_repository,bool* can_revive)
@@ -97,6 +98,7 @@ Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::st
 		&pos_, TRUE, FALSE, 0.03f, 0.1f);
 	bullet_ = std::make_shared<Bullet>();
 	revive_ = std::make_shared<RevivePlayer>(this, can_revive);
+	grab_controller_ = std::make_shared<GrabController>(&on_damage_);
 	enemy_death_offset_timer_ = std::make_shared<ConditionTimer>(2.8f);
 	VECTOR hp_pos = VectorAssistant::VGet2D(300.f, 800.f);
 	VECTOR hp_size = VectorAssistant::VGet2D(100.f, 30.f);
@@ -221,6 +223,7 @@ void Player::Init()
 	jump_infite_attack_->Init();
 	test_behavior_->Init();
 	revive_->Init();
+	grab_controller_->Init();
 	time_->Init();
 	
 	MakeSkillUI();
@@ -234,22 +237,6 @@ void Player::Update()
 	time_->Update();
 	revive_->Update();
 
-	//TODO：別クラスでの実装
-	if (input_->CheckIsPlayer())
-	{
-		if (input_->IsLockOnEnemy())
-		{
-			Brain::GetInstance().ChangeCamera("lock_on_enemy");
-		}
-		else
-		{
-			if (Brain::GetInstance().GetCurrentCameraName() == "lock_on_enemy")
-			{
-				Brain::GetInstance().ChangeCamera("sphere");
-			}
-		}
-	}
-	
 	if (is_death_enemy_)
 	{
 		enemy_death_offset_timer_->Update();
@@ -259,24 +246,31 @@ void Player::Update()
 			animator_->PlayRequest("won");
 		}
 	}
+	else
+	{
+		//TODO：別クラスでの実装
+		if (input_->CheckIsPlayer())
+		{
+			if (input_->IsLockOnEnemy())
+			{
+				Brain::GetInstance().ChangeCamera("lock_on_enemy");
+			}
+			else
+			{
+				if (Brain::GetInstance().GetCurrentCameraName() == "lock_on_enemy")
+				{
+					Brain::GetInstance().ChangeCamera("sphere");
+				}
+			}
+		}
+	}
 
 	if (status_container_->GetCurrentStatus().hp <= 0)
 	{
-		animator_->PlayRequest("death");
-		rigid_body_->SetTargetVelocity(VectorAssistant::VGetZero());
-		rigid_body_->NotActive();
 		
 	}
 	else
-	{
-		
-		if (!bullet_->GetIsActive())
-		{
-			bullet_->Shot(VGet(0.f,0.f,-20.f), VGet(1.f, 0.f, 0.f));
-		}
-		//bullet_->Update();
-		
-		
+	{		
 		Move();
 		if (skill_ != nullptr)
 		{
@@ -292,16 +286,16 @@ void Player::Update()
 		rigid_body_->SetTargetVelocity(vel_);
 		jump_->Update();
 		status_container_->Update();
+		if (rigid_body_->GetOnGround())
+		{
+			animator_->PlayRequest("idle");
+		}
+		else
+		{
+			animator_->PlayRequest("falling");
+		}
 	}
-	if (rigid_body_->GetOnGround())
-	{
-		animator_->PlayRequest("idle");
-	}
-	else
-	{
-		animator_->PlayRequest("falling");
-	}
-
+	grab_controller_->Update();
 	animator_->Update(time_);
 	Setting();
 	// 参照の更新
@@ -477,7 +471,7 @@ void Player::LoadFile(const char* file_path,const std::string my_name)
 	file.close();
 	/*スキルを作っていくよ*/
 	auto mine = std::dynamic_pointer_cast<Player>(shared_from_this());
-	avoid_ = std::make_shared<AvoidSkill>(mine,avoid_speed,avoid_stamina_consumption_);
+	avoid_ = std::make_shared<AvoidSkill>(mine, avoid_speed, avoid_stamina_consumption_, grab_controller_);
 	std::pair<float, float> timing;
 	timing.first = 0.17f;
 	timing.second = 1.f;
@@ -695,7 +689,10 @@ void Player::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 
 	if (target_tag == "grab")
 	{
+		animator_->Cancel();
 		animator_->PlayRequest("held");
+		grab_controller_->GrabStart();
+		rigid_body_->ResetVelocity();
 		is_stop_ = TRUE;
 	}
 
@@ -853,6 +850,9 @@ void Player::OnDamageFromEnemy(float damage,AttackType type, const bool is_criti
 	auto final_damage = status_container_->TakeDamage(damage,type);
 	if (status_container_->GetCurrentStatus().hp == 0)
 	{
+		animator_->PlayRequest("death");
+		rigid_body_->SetTargetVelocity(VectorAssistant::VGetZero());
+		rigid_body_->NotActive();
 		attack_target_info_.is_alive = FALSE;
 	}
 	// サウンドを再生
@@ -886,6 +886,19 @@ void Player::Revive()
 	status_container_->TakeHeal(heal);
 	attack_target_info_.is_alive = TRUE;
 	rigid_body_->Active();
+}
+
+void Player::GrabRelease()
+{
+	// ここでリリース
+	is_stop_ = FALSE;
+	grab_controller_->Release();
+	auto now_play_anim = animator_->GetNowAnimName();
+	// つかまり亜イメーションのキャンセル
+	if (now_play_anim == "held")
+	{
+		animator_->Cancel();
+	}
 }
 
 std::vector<std::weak_ptr<ObjectBase>> Player::GetMyAreaObject()
@@ -1054,6 +1067,11 @@ const bool Player::GetIsAlive() const
 	return attack_target_info_.is_alive;
 }
 
+const bool Player::GrabReleaseRequest() const
+{
+	return grab_controller_->GetCanRelease();
+}
+
 const VECTOR Player::GetDirection() const
 {
 	return dir_;
@@ -1085,11 +1103,7 @@ const std::string Player::GetName() const
 
 void Player::EffectUpdate()
 {
-	VECTOR effect_right_hand_pos = VGet(right_hand_pos_.x, right_hand_pos_.y - 1.f, right_hand_pos_.z);
-	VECTOR effect_left_hand_pos = VGet(left_hand_pos_.x, left_hand_pos_.y - 1.f, left_hand_pos_.z);
-
-	//EffectManager::GetInstance().SetPos(EffectID::kHandAura,effect_right_hand_pos);
-	//EffectManager::GetInstance().SetPos(EffectID::kHandAura2,effect_left_hand_pos);
+	
 }
 
 void Player::AttackTargetInfoUpdate()

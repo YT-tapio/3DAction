@@ -78,6 +78,7 @@ EnemyBase::EnemyBase(const VECTOR& pos,bool* game_start,std::shared_ptr<IEnemyUI
 	, player_group_(player_group)
 	, attack_range_group_(attack_range_group)
 	, movement_supporter_(movement_supporter)
+	, on_damage_(FALSE)
 {
 	decide_target_ = [this](std::string target_player_name)
 		{
@@ -191,7 +192,7 @@ void EnemyBase::UnGround()
 void EnemyBase::OnDamageFromPlayer(float damage,AttackType type, const bool is_critical)
 {
 	if (!is_active_) { return; }
-
+	on_damage_ = TRUE;
 	auto final_damage = status_container_->TakeDamage(damage,type);
 	for (auto& observer : observers_)
 	{

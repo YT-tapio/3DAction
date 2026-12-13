@@ -17,11 +17,13 @@
 #include"status_container.h"
 #include"time.h"
 #include"sound_manager.h"
+#include"grab_controller.h"
 
-AvoidSkill::AvoidSkill(std::weak_ptr<Player> owner,float speed,float stamina_consumption)
+AvoidSkill::AvoidSkill(std::weak_ptr<Player> owner,float speed,float stamina_consumption, std::weak_ptr<GrabController> grab_controller)
 	: SkillBase(owner,std::make_shared<Avoid>(owner),SkillType::kConstant,0.f)
 	, speed_(speed)
 	, stamina_consumption_(stamina_consumption)
+	, grab_controller_(grab_controller)
 {
 
 }
@@ -58,19 +60,26 @@ void AvoidSkill::Update()
 	}
 	else
 	{
-		can_use_ = owner->GetStatusContainer()->CanUseStamina();
-		if (CheckIsAvoid(owner))
+		if (CheckCanAvoid(owner))
 		{
-			owner->SetInvincible(TRUE);
-			// スタミナを減らす
-			owner->GetStatusContainer()->StaminaDown(stamina_consumption_);
-			SoundManager::GetInstance().SetPos("avoid", owner->GetPosition());
-			SoundManager::GetInstance().Play3DSound("avoid");
-			is_active_ = TRUE;
+			can_use_ = TRUE;
+			if (owner->GetInput()->IsAvoid())
+			{
+				owner->SetInvincible(TRUE);
+				// スタミナを減らす
+				owner->GetStatusContainer()->StaminaDown(stamina_consumption_);
+				SoundManager::GetInstance().SetPos("avoid", owner->GetPosition());
+				SoundManager::GetInstance().Play3DSound("avoid");
+				is_active_ = TRUE;
+				can_use_ = FALSE;
+				owner->GetAnimator()->PlayRequest("avoid");
+				owner->SetIsStop(TRUE);
+				DecideVelocity(owner);
+			}
+		}
+		else
+		{
 			can_use_ = FALSE;
-			owner->GetAnimator()->PlayRequest("avoid");
-			owner->SetIsStop(TRUE);
-			DecideVelocity(owner);
 		}
 	}
 
@@ -83,10 +92,17 @@ void AvoidSkill::Debug()
 	behavior_->Debug();
 }
 
-bool AvoidSkill::CheckIsAvoid(std::shared_ptr<Player> owner)
+const bool AvoidSkill::CheckCanAvoid(std::shared_ptr<Player> owner) const
 {
 	auto owner_animator = owner->GetAnimator();
 	auto now_anim_name = owner_animator->GetNowAnimName();
+	if (auto grab_controller = grab_controller_.lock())
+	{
+		if (grab_controller->GetIsActive()) 
+		{ 
+			return FALSE;
+		}
+	}
 	if (now_anim_name == "punch") 
 	{
 		if (owner_animator->GetRatio("punch") < 0.74f)
@@ -110,9 +126,8 @@ bool AvoidSkill::CheckIsAvoid(std::shared_ptr<Player> owner)
 			return FALSE;
 		}
 	}
-	
+	if (now_anim_name == "held") { return FALSE; }
 	if (!owner->GetStatusContainer()->CanUseStamina())	{ return FALSE; }
-	if (!owner->GetInput()->IsAvoid())					{ return FALSE; }
 	if (!owner->GetOnGround())								{ return FALSE; }
 	if (owner->GetAnimator()->GetNowAnimName() == "avoid")	{ return FALSE; }
 	return TRUE;

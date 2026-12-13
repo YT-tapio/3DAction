@@ -59,10 +59,14 @@ private:
 
 	std::shared_ptr<NodeBase> MakeDecideTargetNode(std::shared_ptr<EnemyBase> mine);
 
-	std::shared_ptr<NodeBase> MakeLookAtPlayerNode(std::shared_ptr<EnemyBase> mine);
+	std::shared_ptr<NodeBase> MakeLookAtPlayerNode(std::shared_ptr<EnemyBase> mine, const float& time);
 
 	std::shared_ptr<NodeBase> MakeGrabPlayerNode(std::shared_ptr<EnemyBase> mine);
 
 	std::shared_ptr<NodeBase> MakeAnimationCancelNode();
+
+	std::shared_ptr<NodeBase> MakeRequestAnimationNode(const std::string& anim_name);
+
+	std::shared_ptr<NodeBase> MakeCheckEndAnimationNode(const std::string& anim_name);
 
 };

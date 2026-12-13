@@ -9,6 +9,7 @@
 #include"enemy_observer_interface.h"
 #include"attack_target_interface.h"
 #include"revivable_interface.h"
+#include"grabbable_interface.h"
 
 enum class AttackType;
 class RigidBody;
@@ -27,9 +28,11 @@ class IPopupUIGroup;
 class Bullet;
 class AttackTargetRepository;
 class RevivePlayer;
+class GrabController;
 
-class Player : public CharacterBase , public IPhysicsEventReceiver
-	,public ITakableHealPlayer,public ITakableDamageEnemy,public IInputChange,public IStatusHolder,public IEnemyObserver,public IAttackTarget,public IRevivable
+class Player : public CharacterBase , public IPhysicsEventReceiver,
+	public ITakableHealPlayer,public ITakableDamageEnemy,public IInputChange,public IStatusHolder,
+	public IEnemyObserver,public IAttackTarget,public IRevivable,public IGrabbable
 {
 public:
 
@@ -80,6 +83,8 @@ public:
 
 	void Revive() override;
 
+	void GrabRelease() override;
+
 	VECTOR* GetHeadPos();
 
 	VECTOR* GetRightHandPos();
@@ -122,6 +127,8 @@ public:
 
 	const bool GetIsAlive() const override;
 
+	const bool GrabReleaseRequest() const override;
+
 	const VECTOR GetDirection()const;
 
 	const VECTOR GetInputDir() const;
@@ -152,6 +159,14 @@ private:
 
 private:
 	
+	enum class State
+	{
+		kIdle,
+		kTakeDamage,
+		kHeld,
+		kDeath
+	};
+
 	std::vector<IPlayerObserver*> observers_;
 
 	std::shared_ptr<RigidBody> rigid_body_;		// 
@@ -169,6 +184,8 @@ private:
 	std::shared_ptr<Bullet> bullet_;
 	std::shared_ptr<ConditionTimer> enemy_death_offset_timer_;	// ŠÔ‚ª‚½‚Á‚Ä‚©‚ç“G‚ª€‚ñ‚¾‚Æ‚«‚Ìˆ—‚ğs‚¤
 	std::shared_ptr<RevivePlayer> revive_;
+	std::shared_ptr<GrabController> grab_controller_;
+
 
 	AttackTargetInfo attack_target_info_;
 
@@ -179,6 +196,8 @@ private:
 	VECTOR hip_pos_;
 
 	VECTOR attack_target_pos_;
+
+	State state_;
 
 	std::string name_;
 	std::string job_;

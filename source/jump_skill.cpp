@@ -14,7 +14,8 @@
 #include"behavior_status.h"
 #include"status.h"
 #include"status_container.h"
-#include"rigid_body.h"
+#include<unordered_map>
+#include"animator_base.h"
 
 JumpSkill::JumpSkill(std::weak_ptr<Player> owner, std::pair<float,float> timing,const float up_speed, float cool_time)
 	: SkillBase(owner,std::make_shared<Jump>(owner,"jump", timing,up_speed), SkillType::kConstant, cool_time)
@@ -37,21 +38,28 @@ void JumpSkill::Update()
 {
 	auto owner = owner_.lock();
 	if (owner == nullptr) { return; }
-	can_use_ = owner->GetStatusContainer()->CanUseStamina();
 	switch (state_)
 	{
 	case JumpState::ready:
 		
 		// ジャンプボタンが入力されているか
-		if (IsPush())
+		if (CheckCanJump())
 		{
-			// されていたらジャンプ
-			behavior_->Entry();
-			state_ = JumpState::jump;
-			is_complete_ = FALSE;
-			//printfDx("push\n");
-			// スタミナの減少かつスタミナを使えないように
-			owner->GetStatusContainer()->StaminaDown(2.f);
+			can_use_ = TRUE;
+			if (owner->GetInput()->IsJump())
+			{
+				// されていたらジャンプ
+				behavior_->Entry();
+				state_ = JumpState::jump;
+				is_complete_ = FALSE;
+				//printfDx("push\n");
+				// スタミナの減少かつスタミナを使えないように
+				owner->GetStatusContainer()->StaminaDown(2.f);
+				can_use_ = FALSE;
+			}
+		}
+		else
+		{
 			can_use_ = FALSE;
 		}
 		break;
@@ -71,18 +79,17 @@ void JumpSkill::Update()
 
 }
 
-const bool JumpSkill::IsPush() const
+const bool JumpSkill::CheckCanJump() const
 {
 	auto owner = owner_.lock();
-	if (!can_use_) { return FALSE; }
-	if (!owner->GetStatusContainer()->CanUseStamina()) 
+	if (!owner->GetStatusContainer()->CanUseStamina())
 	{
 		return FALSE;
 	}
+	if (owner->GetAnimator()->GetNowAnimName() == "avoid") { return FALSE; }
 	if (!owner->GetCanMove()) { return FALSE; }		// 動けるか
 	if (owner->GetIsStop()) { return FALSE; }
 	if (!owner->GetRigidBody()->GetOnGround()) { return FALSE; }	// 地上にいるか
-	if (!owner->GetInput()->IsJump()) { return FALSE; }		//押されてるか
 	
 	return TRUE;
 }
