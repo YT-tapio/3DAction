@@ -567,6 +567,9 @@
     <Filter Include="ソース ファイル\behavior\request_animation">
       <UniqueIdentifier>{a89cda09-9099-4c0b-b01e-10ebf46d25b7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\object\stage\sub_stage">
+      <UniqueIdentifier>{b63846ef-5382-424f-8c8b-fbf27dd7cde8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1342,6 +1345,9 @@
     </ClCompile>
     <ClCompile Include="source\check_end_animation.cpp">
       <Filter>ソース ファイル\behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sub_stage.cpp">
+      <Filter>ソース ファイル\object\stage\sub_stage</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2268,6 +2274,9 @@
     </ClInclude>
     <ClInclude Include="source\check_end_animation.h">
       <Filter>ソース ファイル\behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sub_stage.h">
+      <Filter>ソース ファイル\object\stage\sub_stage</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

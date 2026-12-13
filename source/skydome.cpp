@@ -5,7 +5,7 @@
 #include"vector_assistant.h"
 
 SkyDome::SkyDome()
-	: Object3D("skydome")
+	: Object3D()
 {
 	const std::string model_path	= "data/model/skydome/SkyDome.mv1";
 	handle_							= MV1LoadModel(model_path.c_str());

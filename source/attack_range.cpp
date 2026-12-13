@@ -12,7 +12,7 @@
 #include"time_manager.h"
 
 AttackRange::AttackRange()
-	: Object3D("")
+	: Object3D()
 	, target_scale_(VectorAssistant::VGetZero())
 	, leading_up_ratio_(nullptr)
 	, leading_up_pos_(VectorAssistant::VGetZero())

@@ -8,6 +8,7 @@ class RigidBody;
 class CollisionMeshObject : public Object3D,public IPhysicsEventReceiver
 {
 public:
+
 	CollisionMeshObject();
 
 	virtual ~CollisionMeshObject() override;

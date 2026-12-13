@@ -11,7 +11,7 @@
 #include"color.h"
 
 CollisionMeshObject::CollisionMeshObject()
-	: Object3D("collision")
+	: Object3D()
 {
 	std::string path = "data/model/collision/test_CollisionField.mv1";
 	handle_ = MV1LoadModel(path.c_str());

@@ -64,7 +64,7 @@
 EnemyBase::EnemyBase(const VECTOR& pos,bool* game_start,std::shared_ptr<IEnemyUIGroup> enemy_ui_group,
 	std::shared_ptr<IPopupUIGroup> damage_ui_group, std::shared_ptr<IPlayerGroup> player_group,
 	std::shared_ptr<IAttackRangeGroup> attack_range_group, std::shared_ptr<EnemyMovementSupporter> movement_supporter)
-	: CharacterBase("enemy")
+	: CharacterBase()
 	, IPhysicsEventReceiver()
 	, game_start_(game_start)
 	, attack_info_(std::make_shared<AttackInfoHolder>())

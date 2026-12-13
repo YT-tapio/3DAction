@@ -4,7 +4,7 @@
 #include"object_3D.h"
 #include"vector_assistant.h"
 
-Object3D::Object3D(const char* id)
+Object3D::Object3D()
 	:ObjectBase()
 {
 	//static int count = 0;

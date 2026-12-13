@@ -505,6 +505,9 @@ std::shared_ptr<NodeBase> BossElude::MakeSuperAttackNode(std::shared_ptr<EnemyBa
 	nodes.emplace_back(up_wait_node);
 	nodes.emplace_back(stop_move_node);
 	nodes.emplace_back(wait_node);
+	// カメラの起動
+	// アニメーション再生
+	// 必殺技専用のクラス
 
 	node = std::make_shared<SequenceNode>(nodes);
 

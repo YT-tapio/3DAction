@@ -66,7 +66,7 @@
 
 Player::Player(VECTOR* camera_dir,std::shared_ptr<InputBase> input,const std::string name, std::shared_ptr<IPlayerUIController> player_ui_group,std::shared_ptr<IShadowCreater> shadow_creater,
 	std::shared_ptr<IPopupUIGroup> damage_ui_group,std::shared_ptr<AttackTargetRepository> attack_target_repository,bool* can_revive)
-	: CharacterBase("player")
+	: CharacterBase()
 	, IPhysicsEventReceiver()
 	, name_(name)
 	, player_ui_controller_(player_ui_group)
