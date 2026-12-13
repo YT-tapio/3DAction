@@ -15,7 +15,7 @@ public:
 
 private:
 
-	const bool IsPush() const;
+	const bool CheckCanJump() const;
 
 private:
 

@@ -43,6 +43,10 @@ private:
 
 	BehaviorStatus GrabbingUpdate();
 
+	void OnDamageEntry();
+
+	BehaviorStatus OnDamageUpdate();
+
 	/// <summary>
 	/// “–‚½‚è”»’è‚ÌêŠ‚ğXV
 	/// </summary>
@@ -54,7 +58,8 @@ private:
 	{
 		kRoar,
 		kGrab,
-		kGrabbing
+		kGrabbing,
+		kOnDamage
 	};
 
 

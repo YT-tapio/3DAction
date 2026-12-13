@@ -25,6 +25,11 @@ public:
 	/// </summary>
 	void GrabStart();
 
+	/// <summary>
+	///  ˜b‚³‚ê‚½‚Ìˆ—
+	/// </summary>
+	void Release();
+
 	const bool GetCanRelease() const;
 
 	const bool GetIsActive() const;

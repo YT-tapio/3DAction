@@ -33,7 +33,7 @@ void GrabController::Update()
 	timer_->Update();
 	bool is_end = timer_->GetIsEnd();
 	
-	if (!is_end) 
+	if (!is_end)
 	{
 		is_end = *owner_on_damage_;
 	}
@@ -52,6 +52,13 @@ void GrabController::GrabStart()
 	is_active_ = TRUE;
 	can_release_ = FALSE;
 	timer_->ReStart();
+}
+
+void GrabController::Release()
+{
+	is_active_ = FALSE;
+	can_release_ = FALSE;
+	timer_->ReSet();
 }
 
 const bool GrabController::GetCanRelease() const

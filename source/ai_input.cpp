@@ -216,8 +216,8 @@ void AIInput::MakeBehaviorTree()
 	std::vector<std::shared_ptr<NodeBase>> near_nodes;
 	
 	near_nodes.emplace_back(avoid_node);				// 回避
-	near_nodes.emplace_back(use_strong_skill_node);		// 
-	near_nodes.emplace_back(use_normal_skill_node);		// ノーマル
+	//near_nodes.emplace_back(use_strong_skill_node);		// 
+	//near_nodes.emplace_back(use_normal_skill_node);		// ノーマル
 	auto far_node = std::make_shared<SelectorNode>(far_nodes);
 	
 	std::vector<std::shared_ptr<NodeBase>> nodes;

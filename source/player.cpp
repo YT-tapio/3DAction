@@ -689,8 +689,10 @@ void Player::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 
 	if (target_tag == "grab")
 	{
+		animator_->Cancel();
 		animator_->PlayRequest("held");
 		grab_controller_->GrabStart();
+		rigid_body_->ResetVelocity();
 		is_stop_ = TRUE;
 	}
 
@@ -888,7 +890,15 @@ void Player::Revive()
 
 void Player::GrabRelease()
 {
-
+	// ここでリリース
+	is_stop_ = FALSE;
+	grab_controller_->Release();
+	auto now_play_anim = animator_->GetNowAnimName();
+	// つかまり亜イメーションのキャンセル
+	if (now_play_anim == "held")
+	{
+		animator_->Cancel();
+	}
 }
 
 std::vector<std::weak_ptr<ObjectBase>> Player::GetMyAreaObject()

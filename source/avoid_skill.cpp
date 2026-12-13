@@ -60,19 +60,26 @@ void AvoidSkill::Update()
 	}
 	else
 	{
-		can_use_ = owner->GetStatusContainer()->CanUseStamina();
-		if (CheckIsAvoid(owner))
+		if (CheckCanAvoid(owner))
 		{
-			owner->SetInvincible(TRUE);
-			// スタミナを減らす
-			owner->GetStatusContainer()->StaminaDown(stamina_consumption_);
-			SoundManager::GetInstance().SetPos("avoid", owner->GetPosition());
-			SoundManager::GetInstance().Play3DSound("avoid");
-			is_active_ = TRUE;
+			can_use_ = TRUE;
+			if (owner->GetInput()->IsAvoid())
+			{
+				owner->SetInvincible(TRUE);
+				// スタミナを減らす
+				owner->GetStatusContainer()->StaminaDown(stamina_consumption_);
+				SoundManager::GetInstance().SetPos("avoid", owner->GetPosition());
+				SoundManager::GetInstance().Play3DSound("avoid");
+				is_active_ = TRUE;
+				can_use_ = FALSE;
+				owner->GetAnimator()->PlayRequest("avoid");
+				owner->SetIsStop(TRUE);
+				DecideVelocity(owner);
+			}
+		}
+		else
+		{
 			can_use_ = FALSE;
-			owner->GetAnimator()->PlayRequest("avoid");
-			owner->SetIsStop(TRUE);
-			DecideVelocity(owner);
 		}
 	}
 
@@ -85,7 +92,7 @@ void AvoidSkill::Debug()
 	behavior_->Debug();
 }
 
-const bool AvoidSkill::CheckIsAvoid(std::shared_ptr<Player> owner) const
+const bool AvoidSkill::CheckCanAvoid(std::shared_ptr<Player> owner) const
 {
 	auto owner_animator = owner->GetAnimator();
 	auto now_anim_name = owner_animator->GetNowAnimName();
@@ -119,9 +126,8 @@ const bool AvoidSkill::CheckIsAvoid(std::shared_ptr<Player> owner) const
 			return FALSE;
 		}
 	}
-	
+	if (now_anim_name == "held") { return FALSE; }
 	if (!owner->GetStatusContainer()->CanUseStamina())	{ return FALSE; }
-	if (!owner->GetInput()->IsAvoid())					{ return FALSE; }
 	if (!owner->GetOnGround())								{ return FALSE; }
 	if (owner->GetAnimator()->GetNowAnimName() == "avoid")	{ return FALSE; }
 	return TRUE;

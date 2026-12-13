@@ -20,7 +20,7 @@ public:
 
 private:
 
-	const bool CheckIsAvoid(std::shared_ptr<Player> owner) const;
+	const bool CheckCanAvoid(std::shared_ptr<Player> owner) const;
 
 	void DecideVelocity(std::shared_ptr<Player> owner);
 

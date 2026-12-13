@@ -58,7 +58,10 @@ void GrabPlayer::Entry()
 	// アニメーションの再生を依頼
 	auto animator = owner_animator_.lock();
 	if (animator == nullptr) { return; }
+	auto rigid_body = owner_rigid_body_.lock();
+	if (rigid_body == nullptr) { return; }
 	animator->PlayRequest("grab_roar");
+	rigid_body_->ResetVelocity();
 	state_ = State::kRoar;
 	
 	vel_ = VectorAssistant::VGetZero();
@@ -96,6 +99,10 @@ BehaviorStatus GrabPlayer::Update()
 			{
 				GrabEntry();
 			}
+			else
+			{
+				return behavior_status;
+			}
 			break;
 
 		case State::kGrab:
@@ -104,18 +111,31 @@ BehaviorStatus GrabPlayer::Update()
 			{
 				GrabbingEntry();
 			}
+			else
+			{
+				return behavior_status;
+			}
 			break;
 
 		case State::kGrabbing:
+
 			behavior_status = GrabbingUpdate();
+			if (*owner_on_damage_ && behavior_status == BehaviorStatus::kComplete)
+			{
+				OnDamageEntry();
+			}
+			else
+			{
+				return behavior_status;
+			}
+			break;
+
+		case State::kOnDamage:
+			behavior_status = OnDamageUpdate();
 			return behavior_status;
 			break;
 		}
 
-		if (behavior_status != BehaviorStatus::kComplete && state_ != State::kGrabbing)
-		{
-			break;
-		}
 	}
 
 	return behavior_status;
@@ -232,7 +252,7 @@ BehaviorStatus GrabPlayer::GrabbingUpdate()
 	bool release_player = FALSE;
 	// プレイヤーから放してくれという通知が飛んできているかを確認
 	auto request = player->GrabReleaseRequest();
-	if(request)
+	if (request)
 	{
 		release_player = TRUE;
 	}
@@ -241,7 +261,7 @@ BehaviorStatus GrabPlayer::GrabbingUpdate()
 		// 通知を飛ばしていない
 		release_player = *owner_on_damage_;
 	}
-	
+
 	if (release_player)
 	{
 		player->GrabRelease();
@@ -254,6 +274,27 @@ BehaviorStatus GrabPlayer::GrabbingUpdate()
 		return BehaviorStatus::kComplete;
 	}
 
+	return BehaviorStatus::kRunning;
+}
+
+void GrabPlayer::OnDamageEntry()
+{
+	state_ = State::kOnDamage;
+	if (auto animator = owner_animator_.lock())
+	{
+		animator->PlayRequest("critical_hit");
+	}
+}
+
+BehaviorStatus GrabPlayer::OnDamageUpdate()
+{
+	if (auto animator = owner_animator_.lock())
+	{
+		if (animator->GetIsEnd("critical_hit"))
+		{
+			return BehaviorStatus::kComplete;
+		}
+	}
 	return BehaviorStatus::kRunning;
 }
 

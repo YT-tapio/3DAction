@@ -326,13 +326,9 @@ std::shared_ptr<NodeBase> MinionBase::MakeGrabPlayerNode(std::shared_ptr<EnemyBa
 	// “–‚½‚è”»’è‚ð•\Ž¦‚·‚éƒm[ƒh
 	auto grab_behavior = std::make_shared<GrabPlayer>(animator_, rigid_body_, attack_range_group_, &pos_, &target_player_pos_, 1.f, 1.f, &on_damage_);
 	auto grab_node				= std::make_shared<ActionNode>(grab_behavior);
-	auto play_animation			= MakeRequestAnimationNode("critical_hit");
-	auto check_end_animation	= MakeCheckEndAnimationNode("critical_hit");
 	auto wait_node				= MakeLookAtPlayerNode(mine,1.f);
 	std::vector<std::shared_ptr<NodeBase>> nodes;
 	nodes.emplace_back(grab_node);
-	nodes.emplace_back(play_animation);
-	nodes.emplace_back(check_end_animation);
 	nodes.emplace_back(wait_node);
 
 	node = std::make_shared<SequenceNode>(nodes);
