@@ -51,6 +51,7 @@
 #include"input_control_ui.h"
 #include"attack_target_repository.h"
 #include"time_manager.h"
+#include"sub_stage.h"
 
 Game::Game()
 	: SceneBase()
@@ -67,6 +68,7 @@ Game::Game()
 	camera_ = std::make_shared<Camera>(VGet(0.f, 0.f, 0.f), VGet(0.f, 0.f, 15.f),TRUE);
 	shadow_map_ = std::make_shared<ShadowMap>();
 	objects_.push_back(std::make_shared<Stage>());
+	objects_.push_back(std::make_shared<SubStage>());
 	player_group_ = std::make_shared<PlayerGroup>();
 	InputManager::GetInstance().SetPlayerGroup(player_group_);
 	enemy_controller_ = std::make_shared<EnemyController>(&game_start_, shadow_circle_controller_, enemy_ui_group_,
@@ -86,6 +88,7 @@ Game::Game()
 	player_group_->Awake(&camera_->dir_, player_ui_controller_, enemy_controller_, shadow_circle_controller_, damage_ui_group_,attack_target_repository_);
 
 	no_shadow_objects_.push_back(std::make_shared<SkyDome>());
+	
 	game_start_timer_ = std::make_shared<GameStartTimer>(&game_start_);
 	
 	player_group_->AddPlayerObserver(won_ui_.get());

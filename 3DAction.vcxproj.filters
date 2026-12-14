@@ -570,6 +570,9 @@
     <Filter Include="ソース ファイル\object\stage\sub_stage">
       <UniqueIdentifier>{b63846ef-5382-424f-8c8b-fbf27dd7cde8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\behavior\teleport">
+      <UniqueIdentifier>{717b6dc5-7835-494f-97b8-56c6a5fe8c26}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1348,6 +1351,9 @@
     </ClCompile>
     <ClCompile Include="source\sub_stage.cpp">
       <Filter>ソース ファイル\object\stage\sub_stage</Filter>
+    </ClCompile>
+    <ClCompile Include="source\teleport_behavior.cpp">
+      <Filter>ソース ファイル\behavior\teleport</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2277,6 +2283,9 @@
     </ClInclude>
     <ClInclude Include="source\sub_stage.h">
       <Filter>ソース ファイル\object\stage\sub_stage</Filter>
+    </ClInclude>
+    <ClInclude Include="source\teleport_behavior.h">
+      <Filter>ソース ファイル\behavior\teleport</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

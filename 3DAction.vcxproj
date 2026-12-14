@@ -347,6 +347,7 @@
     <ClCompile Include="source\target_selector.cpp" />
     <ClCompile Include="source\target_string_ui.cpp" />
     <ClCompile Include="source\grab_player.cpp" />
+    <ClCompile Include="source\teleport_behavior.cpp" />
     <ClCompile Include="source\test_scene.cpp" />
     <ClCompile Include="source\time.cpp" />
     <ClCompile Include="source\time_manager.cpp" />
@@ -518,6 +519,7 @@
     <ClInclude Include="source\summon_enemy_group.h" />
     <ClInclude Include="source\target_selector.h" />
     <ClInclude Include="source\target_string_ui.h" />
+    <ClInclude Include="source\teleport_behavior.h" />
     <ClInclude Include="source\time_manager.h" />
     <ClInclude Include="source\title_first_camera.h" />
     <ClInclude Include="source\title_enemy_controller.h" />

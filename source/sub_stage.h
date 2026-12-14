@@ -1,9 +1,10 @@
 #pragma once
 #include"object_3D.h"
+#include"physics_interface.h"
 
 class RigidBody;
 
-class SubStage : public Object3D
+class SubStage : public Object3D , public IPhysicsEventReceiver
 {
 public:
 
@@ -18,6 +19,10 @@ public:
 	void Draw() override;
 
 	void Debug() override;
+
+	std::shared_ptr<RigidBody> GetRigidBody() override;
+
+	const float GetDeltaTime() const override;
 
 private:
 
