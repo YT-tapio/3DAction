@@ -3,14 +3,13 @@
 
 class CharacterBase;
 class RigidBody;
-class VariableTimer;
 class Time;
 
 class TeleportBehavior : public IBehavior
 {
 public:
 
-	TeleportBehavior(CharacterBase* owner, std::weak_ptr<RigidBody> owner_rigid_body_,const VECTOR& teleport_pos, const float& down_value, const float& speed, const float& time, const bool& is_registration);
+	TeleportBehavior(CharacterBase* owner, std::weak_ptr<RigidBody> owner_rigid_body_,const VECTOR& teleport_pos, const float& down_value, const float& speed, const bool& is_registration);
 
 	~TeleportBehavior() override;
 
@@ -39,7 +38,6 @@ private:
 
 	CharacterBase* owner_;
 	std::weak_ptr<RigidBody> owner_rigid_body_;
-	std::shared_ptr<VariableTimer> timer_;
 	std::shared_ptr<Time> time_;
 
 	VECTOR teleport_pos_;

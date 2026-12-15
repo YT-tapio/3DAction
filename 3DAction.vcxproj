@@ -177,7 +177,9 @@
     <ClCompile Include="source\check_skill_can_use.cpp" />
     <ClCompile Include="source\check_stamina.cpp" />
     <ClCompile Include="source\config_datas.cpp" />
+    <ClCompile Include="source\cristal.cpp" />
     <ClCompile Include="source\disp_attack_rectangle.cpp" />
+    <ClCompile Include="source\elude_super_attack.cpp" />
     <ClCompile Include="source\enemy_movement_supporter.cpp" />
     <ClCompile Include="source\execute_skill.cpp" />
     <ClCompile Include="source\font_data.cpp" />
@@ -420,7 +422,9 @@
     <ClInclude Include="source\check_near_target.h" />
     <ClInclude Include="source\check_skill.h" />
     <ClInclude Include="source\cpplinq.hpp" />
+    <ClInclude Include="source\crystal.h" />
     <ClInclude Include="source\disp_attack_rectangle.h" />
+    <ClInclude Include="source\elude_super_attack.h" />
     <ClInclude Include="source\enemy_movement_supporter.h" />
     <ClInclude Include="source\execute_skill.h" />
     <ClInclude Include="source\font_data.h" />

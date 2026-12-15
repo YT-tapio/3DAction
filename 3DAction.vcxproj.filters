@@ -573,6 +573,12 @@
     <Filter Include="ソース ファイル\behavior\teleport">
       <UniqueIdentifier>{717b6dc5-7835-494f-97b8-56c6a5fe8c26}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\behavior\elude_super_attack">
+      <UniqueIdentifier>{7aa3c436-dc1f-4926-8253-3f8c2a23a9c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\object\enemy\crystal">
+      <UniqueIdentifier>{dd634407-41c3-4277-bf6f-fba5499f2a1c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1354,6 +1360,12 @@
     </ClCompile>
     <ClCompile Include="source\teleport_behavior.cpp">
       <Filter>ソース ファイル\behavior\teleport</Filter>
+    </ClCompile>
+    <ClCompile Include="source\elude_super_attack.cpp">
+      <Filter>ソース ファイル\behavior\elude_super_attack</Filter>
+    </ClCompile>
+    <ClCompile Include="source\cristal.cpp">
+      <Filter>ソース ファイル\object\enemy\crystal</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2286,6 +2298,12 @@
     </ClInclude>
     <ClInclude Include="source\teleport_behavior.h">
       <Filter>ソース ファイル\behavior\teleport</Filter>
+    </ClInclude>
+    <ClInclude Include="source\elude_super_attack.h">
+      <Filter>ソース ファイル\behavior\elude_super_attack</Filter>
+    </ClInclude>
+    <ClInclude Include="source\crystal.h">
+      <Filter>ソース ファイル\object\enemy\crystal</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

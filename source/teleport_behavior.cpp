@@ -9,10 +9,9 @@
 #include"time.h"
 #include"lerp.h"
 
-TeleportBehavior::TeleportBehavior(CharacterBase* owner, std::weak_ptr<RigidBody> owner_rigid_body, const VECTOR& teleport_pos, const float& down_value,const float& speed, const float& time, const bool& is_registration)
+TeleportBehavior::TeleportBehavior(CharacterBase* owner, std::weak_ptr<RigidBody> owner_rigid_body, const VECTOR& teleport_pos, const float& down_value,const float& speed, const bool& is_registration)
 	: owner_(owner)
 	, owner_rigid_body_(owner_rigid_body)
-	, timer_(std::make_shared<VariableTimer>(time))
 	, time_(std::make_shared<Time>())
 	, state_(State::kBefore)
 	, teleport_pos_(teleport_pos)
@@ -32,11 +31,7 @@ TeleportBehavior::~TeleportBehavior()
 
 void TeleportBehavior::Init()
 {
-	timer_->Init();
-	if (is_registration_)
-	{
-		timer_->RegistrationTimeManager();
-	}
+	time_->Init();
 	
 }
 
@@ -47,8 +42,11 @@ void TeleportBehavior::Entry()
 	{
 		rigid_body->NotActive();
 	}
-	timer_->ReStart();
 	is_teleport_ = FALSE;
+	state_ = State::kBefore;
+	auto pos = owner_->GetPosition();
+	// ここでテレポートの沈む座標を決める
+	before_teleport_pos_ = VAdd(pos, VGet(0.f, -down_value_, 0.f));
 }
 
 BehaviorStatus TeleportBehavior::Update()
@@ -59,7 +57,6 @@ BehaviorStatus TeleportBehavior::Update()
 		return BehaviorStatus::kFailure;
 	}
 
-	timer_->Update();
 	time_->Update();
 
 	switch (state_)
@@ -86,16 +83,23 @@ BehaviorStatus TeleportBehavior::BeforeTeleportUpdate()
 {
 	auto pos = owner_->GetPosition();
 	auto speed = speed_ * time_->GetFPSRate();
-	//auto future_pos = Lerp()
-
-	if (timer_->GetIsEnd())
+	auto future_pos = Lerp::LerpV(pos, before_teleport_pos_, speed);
+	
+	if (VectorAssistant::IsSamePos(future_pos, before_teleport_pos_))
 	{
 		// テレポートのposのちょっとしたに移動
-		//future_pos = VAdd(teleport_pos_, VGet(0.f, -down_value_, 0.f));
+		// テレポート場所に移動
+		future_pos = VAdd(teleport_pos_, VGet(0.f, -down_value_, 0.f));
+		// 中心を向く
+		auto dir = VectorAssistant::VGetReverce(VectorAssistant::VGetDir(future_pos, VectorAssistant::VGetZero()));
+		auto rot_y = VectorAssistant::VGetTan(dir);
+		auto rot = VGet(0.f, rot_y, 0.f);
+		owner_->SetRotation(rot);
+
 		state_ = State::kAfter;
 	}
 
-	//owner_->Teleport(future_pos);
+	owner_->Teleport(future_pos);
 	return BehaviorStatus::kRunning;
 }
 
@@ -104,14 +108,12 @@ BehaviorStatus TeleportBehavior::AfterTeleportUpdate()
 	auto pos = owner_->GetPosition();
 	auto speed = speed_ * time_->GetFPSRate();
 	auto future_pos = Lerp::LerpV(pos, teleport_pos_, speed);
-	/*
-	if (future_pos_ == teleport_pos_)
+	
+	if (VectorAssistant::IsSamePos(future_pos, teleport_pos_))
 	{
-		owner_->Teleport(future_pos);
+		owner_->Teleport(teleport_pos_);
 		return BehaviorStatus::kComplete;
 	}
-	*/
-	
 
 	owner_->Teleport(future_pos);
 	return BehaviorStatus::kRunning;
