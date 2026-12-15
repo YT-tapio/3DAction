@@ -1364,7 +1364,7 @@
     <ClCompile Include="source\elude_super_attack.cpp">
       <Filter>ソース ファイル\behavior\elude_super_attack</Filter>
     </ClCompile>
-    <ClCompile Include="source\cristal.cpp">
+    <ClCompile Include="source\crystal.cpp">
       <Filter>ソース ファイル\object\enemy\crystal</Filter>
     </ClCompile>
   </ItemGroup>

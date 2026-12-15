@@ -284,7 +284,7 @@ void EnemyBase::Death()
 {
 	
 	rigid_body_->NotActive();
-	animator_->PlayRequest("death");
+	if(animator_ != nullptr){ animator_->PlayRequest("death"); }
 	if (IsBoss())
 	{
 		Brain::GetInstance().ChangeCamera("won");

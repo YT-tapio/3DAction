@@ -177,7 +177,7 @@
     <ClCompile Include="source\check_skill_can_use.cpp" />
     <ClCompile Include="source\check_stamina.cpp" />
     <ClCompile Include="source\config_datas.cpp" />
-    <ClCompile Include="source\cristal.cpp" />
+    <ClCompile Include="source\crystal.cpp" />
     <ClCompile Include="source\disp_attack_rectangle.cpp" />
     <ClCompile Include="source\elude_super_attack.cpp" />
     <ClCompile Include="source\enemy_movement_supporter.cpp" />
