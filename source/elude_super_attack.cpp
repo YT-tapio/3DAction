@@ -50,7 +50,6 @@ void EludeSuperAttack::Entry()
 		animator->PlayRequest(kAnimName);
 	}
 	state_ = State::charging_before;
-	
 }
 
 BehaviorStatus EludeSuperAttack::Update()
