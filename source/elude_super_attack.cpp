@@ -7,6 +7,7 @@
 #include"physics.h"
 #include"rigid_body.h"
 #include"collider_base.h"
+#include"sphere.h"
 #include"capsule.h"
 #include"vector_assistant.h"
 #include"animator_base.h"
@@ -19,12 +20,11 @@ EludeSuperAttack::EludeSuperAttack(std::weak_ptr<AnimatorBase> owner_animator)
 	: IBehavior()
 	, owner_animator_(owner_animator)
 	, timer_(std::make_shared<ConditionTimer>(3.f))
-	, pos_(VGet(0.f,-30.f,0.f))
+	, pos_(VGet(0.f,0.f,0.f))
 	, state_(State::charging_before)
 {
-	const float kRadius = 100.f;
-	const float kVertical = 20.f;
-	auto collider = std::make_shared<Capsule>(kRadius, kVertical, VectorAssistant::VGetZero());
+	const float kRadius = 250.f;
+	auto collider = std::make_shared<Sphere>(kRadius, VectorAssistant::VGetZero());
 	rigid_body_ = std::make_shared<RigidBody>(collider, &pos_, FALSE, TRUE, 0.f, 0.f);
 }
 
@@ -72,7 +72,6 @@ BehaviorStatus EludeSuperAttack::Update()
 		return ChargingAfterUpdate(animator);
 		break;
 	}
-	
 
 	return BehaviorStatus::kFailure;
 }
@@ -127,10 +126,25 @@ BehaviorStatus EludeSuperAttack::ChargingBeforeUpdate(std::shared_ptr<AnimatorBa
 BehaviorStatus EludeSuperAttack::ChargingUpdate(std::shared_ptr<AnimatorBase> animator)
 {
 	timer_->Update();
+	// ここで
+
+	/*
+	if(crystal->GetIsBreak())
+	{
+		// 疲れたアニメーションを再生
+		animator->PlayRequest("tired_idle");
+		return 
+	}
+	*/
+
 	if (timer_->GetIsEnd())
 	{
 		// アニメーションの再生を開始
 		animator->Start();
+		//
+		EffectManager::GetInstance().Play(EffectID::kHandAura);
+		// 当たり判定をON
+		rigid_body_->Active();
 		state_ = State::charging_after;
 	}
 
@@ -140,9 +154,10 @@ BehaviorStatus EludeSuperAttack::ChargingUpdate(std::shared_ptr<AnimatorBase> an
 BehaviorStatus EludeSuperAttack::ChargingAfterUpdate(std::shared_ptr<AnimatorBase> animator)
 {
 	// アニメーションが終了すれば完了
-
+	rigid_body_->NotActive();
 	if (animator->GetIsEnd(kAnimName))
 	{
+		animator->PlayRequest("tired_idle");
 		return BehaviorStatus::kComplete;
 	}
 

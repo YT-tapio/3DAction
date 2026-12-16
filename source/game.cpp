@@ -52,6 +52,7 @@
 #include"attack_target_repository.h"
 #include"time_manager.h"
 #include"sub_stage.h"
+#include"check_elude_super_attack.h"
 
 Game::Game()
 	: SceneBase()
@@ -99,7 +100,7 @@ Game::Game()
 	is_finished_fade_ = FALSE;
 	SoundManager::GetInstance().Play2DSound("game_bgm");
 	Fade::GetInstance().StartFadeOut(3.f);
-	
+	CheckEludeSuperAttack::GetInstance().Init();
 }
 
 Game::~Game()
