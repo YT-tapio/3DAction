@@ -27,5 +27,5 @@ public:
 private:
 
 	std::shared_ptr<RigidBody> rigid_body_;
-
+	bool is_disp_;
 };

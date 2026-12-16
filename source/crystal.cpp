@@ -15,6 +15,7 @@
 #include"animator_base.h"
 #include"hit_red_body.h"
 #include"time.h"
+#include"check_elude_super_attack.h"
 
 Crystal::Crystal(const VECTOR& pos, bool* game_start, std::shared_ptr<IEnemyUIGroup> enemy_ui_group, std::shared_ptr<IPopupUIGroup> damage_ui_group,
 	std::shared_ptr<IPlayerGroup> player_group, std::shared_ptr<IAttackRangeGroup> attack_range_group, std::shared_ptr<EnemyMovementSupporter> movement_supporter)
@@ -52,20 +53,42 @@ void Crystal::Init()
 {
 	rigid_body_->Init(weak_from_this());
 	rigid_body_->SetTag("enemy");
-	rigid_body_->Active();
+	rigid_body_->NotActive();
 	Physics::GetInstance().AddBody(rigid_body_);
 	//animator_->Init();
 	hit_red_body_->Init();
 	time_->Init();
-	is_active_ = TRUE;
+	is_active_ = FALSE;
 	attack_target_info_.is_alive = TRUE;
 	on_damage_ = FALSE;
 }
 
 void Crystal::Update()
 {
+	
+	if (!is_active_) 
+	{ 
+		if (CheckEludeSuperAttack::GetInstance().IsCreateSubStage())
+		{
+			is_active_ = TRUE; 
+			rigid_body_->Active();
+			status_container_->TakeHeal(status_container_->GetBaseStatus().hp);
+			CheckEludeSuperAttack::GetInstance().SetIsBreak(FALSE);	// ¶¬‚³‚ê‚Ä‚¢‚é‚Ì‚Å
+		}
+		else
+		{
+			return;
+		}
+	}
 	time_->Update();
 	hit_red_body_->Update();
+
+}
+
+void Crystal::Draw()
+{
+	if (!is_active_) { return; }
+	MV1DrawModel(handle_);
 }
 
 void Crystal::Debug()
@@ -75,5 +98,8 @@ void Crystal::Debug()
 
 void Crystal::Death()
 {
-
+	CheckEludeSuperAttack::GetInstance().SetIsBreak(TRUE);
+	CheckEludeSuperAttack::GetInstance().SetIsCreate(FALSE);
+	rigid_body_->NotActive();
+	is_active_ = FALSE;
 }

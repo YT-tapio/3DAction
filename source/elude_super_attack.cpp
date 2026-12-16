@@ -15,11 +15,12 @@
 #include"effect_id.h"
 #include"takable_damage_enemy_interface.h"
 #include"attack_type.h"
+#include"check_elude_super_attack.h"
 
 EludeSuperAttack::EludeSuperAttack(std::weak_ptr<AnimatorBase> owner_animator)
 	: IBehavior()
 	, owner_animator_(owner_animator)
-	, timer_(std::make_shared<ConditionTimer>(3.f))
+	, timer_(std::make_shared<ConditionTimer>(10.f))
 	, pos_(VGet(0.f,0.f,0.f))
 	, state_(State::charging_before)
 {
@@ -50,6 +51,7 @@ void EludeSuperAttack::Entry()
 		animator->PlayRequest(kAnimName);
 	}
 	state_ = State::charging_before;
+	CheckEludeSuperAttack::GetInstance().SetIsCreate(TRUE);
 }
 
 BehaviorStatus EludeSuperAttack::Update()
@@ -127,15 +129,12 @@ BehaviorStatus EludeSuperAttack::ChargingUpdate(std::shared_ptr<AnimatorBase> an
 {
 	timer_->Update();
 	// ここで
-
-	/*
-	if(crystal->GetIsBreak())
+	if (CheckEludeSuperAttack::GetInstance().IsBreakCrystal())
 	{
-		// 疲れたアニメーションを再生
 		animator->PlayRequest("tired_idle");
-		return 
+		animator->Start();
+		return BehaviorStatus::kComplete;
 	}
-	*/
 
 	if (timer_->GetIsEnd())
 	{

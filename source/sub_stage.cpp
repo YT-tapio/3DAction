@@ -9,6 +9,7 @@
 #include"physics.h"
 #include"mesh.h"
 #include"time.h"
+#include"check_elude_super_attack.h"
 
 SubStage::SubStage()
 	: Object3D()
@@ -18,6 +19,7 @@ SubStage::SubStage()
 	scale_ = VectorAssistant::VGetSame(0.15f);
 	auto collider = std::make_shared<Mesh>(handle_);
 	rigid_body_ = std::make_shared<RigidBody>(collider, &pos_, FALSE, TRUE, 1.f, 0.f);
+	is_disp_ = FALSE;
 }
 
 SubStage::~SubStage()
@@ -29,18 +31,40 @@ void SubStage::Init()
 {
 	time_->Init();
 	rigid_body_->Init(weak_from_this());
+	rigid_body_->NotActive();
 	rigid_body_->SetTag("sub_stage");
 	Physics::GetInstance().AddBody(rigid_body_);
+	is_active_ = TRUE;
+	is_disp_ = FALSE;
 }
 
 void SubStage::Update()
 {
+	// 壊されたら非アクティブ
+	if (CheckEludeSuperAttack::GetInstance().IsBreakCrystal())
+	{
+		if (is_disp_)
+		{
+			rigid_body_->NotActive();
+			is_disp_ = FALSE;
+		}
+	}
+	
+	if (CheckEludeSuperAttack::GetInstance().IsCreateSubStage())
+	{
+		if (!is_disp_)
+		{
+			rigid_body_->Active();
+			is_disp_ = TRUE;
+		}
+	}
 	time_->Update();
 	Setting();
 }
 
 void SubStage::Draw()
 {
+	if (!is_disp_) { return; }
 	SetUseLighting(FALSE);
 	MV1DrawModel(handle_);
 	SetUseLighting(TRUE);
