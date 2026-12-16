@@ -161,9 +161,6 @@ void BossBase::UpdatePhase()
 	case Phase::first:
 		if (hp_ratio < 0.8f)
 		{
-			// カメラを切り替える
-			//Brain::GetInstance().ChangeCamera("boss_phase2");
-			//printfDx("フェーズ切り替え\n");
 			phase_ = Phase::second;
 		}
 
@@ -177,7 +174,16 @@ void BossBase::UpdatePhase()
 
 	case Phase::third:
 
+		if (hp_ratio < 0.25f)
+		{
+			phase_ = Phase::fourth;
+		}
 		break;
+
+	case Phase::fourth:
+
+		break;
+
 	}
 
 

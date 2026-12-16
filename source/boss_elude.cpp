@@ -175,27 +175,35 @@ void BossElude::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 	// “G¢Š«
 	auto summon_enemy_node = MakeSummonEnemyGroup(mine, current_phase);
 	
-	// 
-	auto super_attack_node = MakeSuperAttackNode(mine, current_phase);
-
+	// •KE‚Ì‚æ‚¤‚ÈUŒ‚
+	auto phase2_super_attack_node = MakeSuperAttackNode(mine, Phase::second,current_phase);
+	auto phase4_super_attack_node = MakeSuperAttackNode(mine, Phase::fourth, current_phase);
 	// ƒ‰ƒ“ƒ_ƒ€‚Ìnode‚É‘ã“ü
 	std::vector<std::shared_ptr<NodeBase>> attack_random_nodes;
 	attack_random_nodes.emplace_back(conbo_attack_node);
 	attack_random_nodes.emplace_back(stamp_node);
 	attack_random_nodes.emplace_back(tackle_node);
-	attack_random_nodes.emplace_back(summon_enemy_node);
-	attack_random_nodes.emplace_back(super_attack_node);
+	
 	// ’Ç‚¢‚©‚¯‚é‚Æ‚«‚Ìƒm[ƒh
 	std::vector<std::shared_ptr<NodeBase>> random_nodes_far;
+	
+	
+	
 	auto random_attack_node = std::make_shared<RandomNode>(attack_random_nodes);
 
 
+	std::vector<std::shared_ptr<NodeBase>> attack_nodes;
+	attack_nodes.emplace_back(phase2_super_attack_node);
+	attack_nodes.emplace_back(summon_enemy_node);
+	attack_nodes.emplace_back(phase4_super_attack_node);
+	attack_nodes.emplace_back(random_attack_node);
+	auto attack_node = std::make_shared<SelectorNode>(attack_nodes);
 	std::vector<std::shared_ptr<NodeBase>> infite_nodes;
 
 	auto decide_target_node = MakeDecideTargetNode(mine);
 
 	infite_nodes.emplace_back(decide_target_node);
-	infite_nodes.emplace_back(random_attack_node);
+	infite_nodes.emplace_back(attack_node);
 	auto infite_node = std::make_shared<SequenceNode>(infite_nodes);
 
 	// ƒGƒtƒFƒNƒg‚É‚æ‚éUŒ‚
@@ -471,7 +479,7 @@ std::shared_ptr<NodeBase> BossElude::MakeSummonEnemyGroup(std::shared_ptr<EnemyB
 
 	auto summon_behavior = std::make_shared<SummonEnemyGroup>(mine, summoner_, VGet(0.f, 0.f, 0.f), "name");
 
-	auto phase_node = std::make_shared<CheckPhaseNode>(Phase::second, current_phase);
+	auto phase_node = std::make_shared<CheckPhaseNode>(Phase::third, current_phase);
 	auto summon_node = std::make_shared<ActionNode>(summon_behavior);
 	auto just_one_node = std::make_shared<JustOneNode>();
 
@@ -493,13 +501,15 @@ std::shared_ptr<NodeBase> BossElude::MakeStopMoveNode()
 	return node;
 }
 
-std::shared_ptr<NodeBase> BossElude::MakeSuperAttackNode(std::shared_ptr<EnemyBase> mine, std::function<Phase()> current_phase)
+std::shared_ptr<NodeBase> BossElude::MakeSuperAttackNode(std::shared_ptr<EnemyBase> mine, const Phase& phase,std::function<Phase()> current_phase)
 {
 	std::shared_ptr<NodeBase> node = nullptr;
 
 	std::vector<std::shared_ptr<NodeBase>> nodes;
 	auto first_teleport = MakeTeleportNode(VGet(15.f, -0.f, -130.f), 0.2f);
 	std::weak_ptr<AnimatorBase> animator = animator_;
+	auto just_one_node = std::make_shared<JustOneNode>();
+	auto check_phase_node = std::make_shared<CheckPhaseNode>(phase, current_phase);
 	auto super_attack_behavior = std::make_shared<EludeSuperAttack>(animator);
 	auto super_attack_node = std::make_shared<ActionNode>(super_attack_behavior);
 	auto second_teleport = MakeTeleportNode(VGet(12.4f, -17.3f, -104.f), 0.2f);
@@ -507,6 +517,8 @@ std::shared_ptr<NodeBase> BossElude::MakeSuperAttackNode(std::shared_ptr<EnemyBa
 	auto check_anim_node = std::make_shared<ActionNode>(std::make_shared<CheckNowAnimation>(animator, "tired_idle"));
 	auto wait_node = std::make_shared<ActionNode>(std::make_shared<WaitBehavior>(5.f));
 	auto anim_cancel_node = std::make_shared<ActionNode>(std::make_shared <CancelAnimation>(animator));
+	nodes.emplace_back(check_phase_node);
+	nodes.emplace_back(just_one_node);
 	nodes.emplace_back(first_teleport);
 	nodes.emplace_back(super_attack_node);
 	nodes.emplace_back(second_teleport);

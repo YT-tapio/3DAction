@@ -26,7 +26,8 @@ EnemyGroup::EnemyGroup(bool* game_start, std::shared_ptr<IShadowCreater> shadow_
 	std::shared_ptr<AttackTargetRepository> attack_target_repository, std::shared_ptr<EnemyMovementSupporter> movement_supporter)
 	: is_active_(FALSE)
 {
-	for (int i = 0; i < 1; i++)
+	int num = 3;
+	for (int i = 0; i < num; i++)
 	{
 		auto pos = VGet(25, 0, 9 * (i + 1));
 		auto minion = std::make_shared<MinionBase>(pos, game_start, shadow_creater, enemy_ui_group, damage_ui_group, player_group, attack_range_group, movement_supporter);

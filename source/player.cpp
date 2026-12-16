@@ -679,7 +679,7 @@ void Player::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 		return;
 	}
 
-	if (target_tag == "tackle")
+	if (target_tag == "tackle" || target_tag == "super_attack")
 	{
 		if (is_invincible_) { return; }
 		animator_->PlayRequest("knock_back");
@@ -856,7 +856,8 @@ void Player::OnDamageFromEnemy(float damage,AttackType type, const bool is_criti
 		attack_target_info_.is_alive = FALSE;
 	}
 	// サウンドを再生
-	SoundManager::GetInstance().Play3DSound("palyer_on_damage");
+	SoundManager::GetInstance().Play3DSound("player_take_damage");
+	SoundManager::GetInstance().SetPos("player_take_damage", pos_);
 	// ui描画を行う
 	// 頭のpositionにしようかな
 	popup_ui_group_->SpawnPlayerDamageUI(head_pos_,final_damage,is_critical);

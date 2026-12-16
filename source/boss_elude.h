@@ -59,7 +59,7 @@ private:
 	/// <summary>
 	/// •KŽE‹Z
 	/// </summary>
-	std::shared_ptr<NodeBase> MakeSuperAttackNode(std::shared_ptr<EnemyBase> mine,std::function<Phase()> current_phase);
+	std::shared_ptr<NodeBase> MakeSuperAttackNode(std::shared_ptr<EnemyBase> mine, const Phase& phase, std::function<Phase()> current_phase);
 
 	std::shared_ptr<NodeBase> MakeStopMoveNode();
 

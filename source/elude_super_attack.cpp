@@ -38,6 +38,7 @@ void EludeSuperAttack::Init()
 {
 	timer_->Init();
 	rigid_body_->Init(weak_from_this());
+	rigid_body_->SetTag("super_attack");
 	rigid_body_->NotActive();
 	Physics::GetInstance().AddBody(rigid_body_);
 }
@@ -156,7 +157,8 @@ BehaviorStatus EludeSuperAttack::ChargingAfterUpdate(std::shared_ptr<AnimatorBas
 	rigid_body_->NotActive();
 	if (animator->GetIsEnd(kAnimName))
 	{
-		animator->PlayRequest("tired_idle");
+		// ã≠êßìIÇ…âÛÇ∑
+		CheckEludeSuperAttack::GetInstance().SetIsBreak(TRUE);
 		return BehaviorStatus::kComplete;
 	}
 

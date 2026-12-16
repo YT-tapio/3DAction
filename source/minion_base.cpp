@@ -31,6 +31,7 @@
 #include"action_node.h"
 #include"branch_node.h"
 #include"just_one_node.h"
+#include"random_node.h"
 
 #include"behavior_base.h"
 #include"chase_player.h"
@@ -203,12 +204,21 @@ void MinionBase::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 			float dist_to_player = VSize(VSub(target_player_pos_, pos_));
 			return dist_to_player > 28.f;
 		};
+	std::vector<std::shared_ptr<NodeBase>> grab_nodes;
+	grab_nodes.emplace_back(grab_node);
+	grab_nodes.emplace_back(animation_cancel_node);
+
+	auto grabs_node = std::make_shared<SequenceNode>(grab_nodes);
+	std::vector<std::shared_ptr<NodeBase>> random_nodes;
+	
+	random_nodes.emplace_back(grabs_node);
+	random_nodes.emplace_back(punch_node);
+
+	auto random_node = std::make_shared<RandomNode>(random_nodes);
 
 	std::vector<std::shared_ptr<NodeBase>> action_nodes;
 	action_nodes.emplace_back(decide_target);
-	action_nodes.emplace_back(grab_node);
-	action_nodes.emplace_back(animation_cancel_node);
-	//action_nodes.emplace_back(punch_node);
+	action_nodes.emplace_back(random_node);
 	action_nodes.emplace_back(look_at_player_node);
 	auto sequence_node = std::make_shared<SequenceNode>(action_nodes);
 	std::pair<std::shared_ptr<NodeBase>, std::shared_ptr<NodeBase>> nodes;
