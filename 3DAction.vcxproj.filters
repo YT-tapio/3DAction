@@ -567,6 +567,30 @@
     <Filter Include="ソース ファイル\behavior\request_animation">
       <UniqueIdentifier>{a89cda09-9099-4c0b-b01e-10ebf46d25b7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\object\stage\sub_stage">
+      <UniqueIdentifier>{b63846ef-5382-424f-8c8b-fbf27dd7cde8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\behavior\teleport">
+      <UniqueIdentifier>{717b6dc5-7835-494f-97b8-56c6a5fe8c26}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\behavior\elude_super_attack">
+      <UniqueIdentifier>{7aa3c436-dc1f-4926-8253-3f8c2a23a9c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\object\enemy\crystal">
+      <UniqueIdentifier>{dd634407-41c3-4277-bf6f-fba5499f2a1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\behavior\active_rigid_body">
+      <UniqueIdentifier>{7565a950-6a84-45a0-88c8-16f2252bdc18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\behavior\check_now_animation">
+      <UniqueIdentifier>{da7653c3-0858-423b-a472-e5f92901afa1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\behavior\cancel_animation">
+      <UniqueIdentifier>{37e5c81f-14c3-40d8-82b4-8ea947f96998}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\check_elude_super_attack">
+      <UniqueIdentifier>{105b1c9f-fd84-4375-8380-ce210a7e0abe}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1316,9 +1340,6 @@
     <ClCompile Include="source\wait_behavior.cpp">
       <Filter>ソース ファイル\behavior</Filter>
     </ClCompile>
-    <ClCompile Include="source\active_rigid_body.cpp">
-      <Filter>ソース ファイル\behavior</Filter>
-    </ClCompile>
     <ClCompile Include="source\check_enemy_attack_info.cpp">
       <Filter>ソース ファイル\behavior\player_ai\avoid_condition</Filter>
     </ClCompile>
@@ -1342,6 +1363,30 @@
     </ClCompile>
     <ClCompile Include="source\check_end_animation.cpp">
       <Filter>ソース ファイル\behavior</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sub_stage.cpp">
+      <Filter>ソース ファイル\object\stage\sub_stage</Filter>
+    </ClCompile>
+    <ClCompile Include="source\teleport_behavior.cpp">
+      <Filter>ソース ファイル\behavior\teleport</Filter>
+    </ClCompile>
+    <ClCompile Include="source\elude_super_attack.cpp">
+      <Filter>ソース ファイル\behavior\elude_super_attack</Filter>
+    </ClCompile>
+    <ClCompile Include="source\crystal.cpp">
+      <Filter>ソース ファイル\object\enemy\crystal</Filter>
+    </ClCompile>
+    <ClCompile Include="source\active_rigid_body.cpp">
+      <Filter>ソース ファイル\behavior\active_rigid_body</Filter>
+    </ClCompile>
+    <ClCompile Include="source\check_now_animation.cpp">
+      <Filter>ソース ファイル\behavior\check_now_animation</Filter>
+    </ClCompile>
+    <ClCompile Include="source\cancel_animation.cpp">
+      <Filter>ソース ファイル\behavior\cancel_animation</Filter>
+    </ClCompile>
+    <ClCompile Include="source\check_elude_super_attack.cpp">
+      <Filter>ソース ファイル\check_elude_super_attack</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2236,9 +2281,6 @@
     <ClInclude Include="source\wait_behavior.h">
       <Filter>ソース ファイル\behavior</Filter>
     </ClInclude>
-    <ClInclude Include="source\active_rigid_body.h">
-      <Filter>ソース ファイル\behavior</Filter>
-    </ClInclude>
     <ClInclude Include="source\check_enemy_attack_info.h">
       <Filter>ソース ファイル\behavior\player_ai\avoid_condition</Filter>
     </ClInclude>
@@ -2268,6 +2310,30 @@
     </ClInclude>
     <ClInclude Include="source\check_end_animation.h">
       <Filter>ソース ファイル\behavior</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sub_stage.h">
+      <Filter>ソース ファイル\object\stage\sub_stage</Filter>
+    </ClInclude>
+    <ClInclude Include="source\teleport_behavior.h">
+      <Filter>ソース ファイル\behavior\teleport</Filter>
+    </ClInclude>
+    <ClInclude Include="source\elude_super_attack.h">
+      <Filter>ソース ファイル\behavior\elude_super_attack</Filter>
+    </ClInclude>
+    <ClInclude Include="source\crystal.h">
+      <Filter>ソース ファイル\object\enemy\crystal</Filter>
+    </ClInclude>
+    <ClInclude Include="source\active_rigid_body.h">
+      <Filter>ソース ファイル\behavior\active_rigid_body</Filter>
+    </ClInclude>
+    <ClInclude Include="source\check_now_animation.h">
+      <Filter>ソース ファイル\behavior\check_now_animation</Filter>
+    </ClInclude>
+    <ClInclude Include="source\cancel_animation.h">
+      <Filter>ソース ファイル\behavior\cancel_animation</Filter>
+    </ClInclude>
+    <ClInclude Include="source\check_elude_super_attack.h">
+      <Filter>ソース ファイル\check_elude_super_attack</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

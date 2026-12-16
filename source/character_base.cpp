@@ -7,8 +7,8 @@
 #include"animator_base.h"
 #include"vector_assistant.h"
 
-CharacterBase::CharacterBase(const char* id)
-	:Object3D(id)
+CharacterBase::CharacterBase()
+	:Object3D()
 	, is_ground_(FALSE)
 {
 	is_invincible_ = FALSE;

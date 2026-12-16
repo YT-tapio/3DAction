@@ -11,7 +11,7 @@
 #include"color.h"
 
 Stage::Stage()
-	:Object3D("stage")
+	:Object3D()
 {
 	LoadFile();
 

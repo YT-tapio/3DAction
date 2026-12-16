@@ -15,6 +15,7 @@
 #include"status_container.h"
 #include"attack_target_repository.h"
 #include"enemy_movement_supporter.h"
+#include"crystal.h"
 
 EnemyController::EnemyController(bool* game_start, std::shared_ptr<IShadowCreater> shadow_creater, std::shared_ptr<IEnemyUIGroup> enemy_ui_group, std::shared_ptr<IPopupUIGroup> damage_ui_group,
 	std::shared_ptr<IPlayerGroup> player_group, std::shared_ptr<IAttackRangeGroup> attack_range_group, std::shared_ptr<AttackTargetRepository> attack_target_repository)
@@ -23,6 +24,8 @@ EnemyController::EnemyController(bool* game_start, std::shared_ptr<IShadowCreate
 	movement_suppoter_ = std::make_shared<EnemyMovementSupporter>();
 	boss_ = std::make_shared<BossElude>(VectorAssistant::VGetZero(), game_start, shadow_creater, enemy_ui_group, damage_ui_group, player_group, attack_range_group, summoner_,movement_suppoter_);
 	attack_target_repository->AddTarget(Faction::enemy, boss_.get());
+	crystal_= std::make_shared<Crystal>(VectorAssistant::VGetZero(), game_start, enemy_ui_group, damage_ui_group, player_group, attack_range_group, movement_suppoter_);
+	
 	movement_suppoter_->AddResource(boss_.get());
 	enemy_groups_.push_back(std::make_shared<EnemyGroup>(game_start, shadow_creater, enemy_ui_group, damage_ui_group, player_group, attack_range_group,summoner_,attack_target_repository,movement_suppoter_));
 }
@@ -44,7 +47,7 @@ void EnemyController::Awake()
 void EnemyController::Init()
 {
 	boss_->Init();
-	
+	crystal_->Init();
 	for (auto& enemy_group : enemy_groups_)
 	{
 		enemy_group->Init();
@@ -55,7 +58,7 @@ void EnemyController::Init()
 void EnemyController::Update()
 {
 	boss_->Update();
-	
+	crystal_->Update();
 	if (boss_->GetStatusContainer()->GetCurrentStatus().hp <= 0)
 	{
 		for (auto& enemy_group : enemy_groups_)
@@ -81,7 +84,7 @@ void EnemyController::AddBossObserver(IEnemyObserver* observer)
 const void EnemyController::Draw() const
 {
 	boss_->Draw();
-	
+	crystal_->Draw();
 	for (const auto& enemy_group : enemy_groups_)
 	{
 		enemy_group->Draw();
@@ -92,7 +95,7 @@ const void EnemyController::Draw() const
 const void EnemyController::Debug() const
 {
 	boss_->Debug();
-
+	crystal_->Debug();
 	for (const auto& enemy_group : enemy_groups_)
 	{
 		enemy_group->Debug();

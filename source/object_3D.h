@@ -5,7 +5,7 @@ class Object3D : public ObjectBase
 {
 public:
 
-	Object3D(const char* id);
+	Object3D();
 
 	virtual ~Object3D() override;
 

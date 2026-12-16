@@ -15,7 +15,7 @@
 #include"time.h"
 
 Bullet::Bullet()
-	: Object3D("")
+	: Object3D()
 	, vel_(VectorAssistant::VGetZero())
 	, dir_(VectorAssistant::VGetZero())
 	, handle_(-1)

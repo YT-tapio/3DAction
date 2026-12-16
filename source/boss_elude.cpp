@@ -54,6 +54,11 @@
 #include"decide_attack_target_from_player.h"
 #include"wait_behavior.h"
 #include"stop_move.h"
+#include"teleport_behavior.h"
+#include"elude_super_attack.h"
+#include"active_rigid_body.h"
+#include"check_now_animation.h"
+#include"cancel_animation.h"
 
 #include"time.h"
 #include"vector_assistant.h"
@@ -98,7 +103,7 @@ BossElude::BossElude(const VECTOR& pos, bool* game_start, std::shared_ptr<IShado
 	summoner_ = summoner;
 	float shadow_size = 7.f;
 	shadow_creater->CreateShadow(&flat_hips_pos_, &is_active_, shadow_size);
-	
+	animator_ = std::make_shared<AnimatorEnemy>(handle_, "enemy");
 
 }
 
@@ -137,7 +142,7 @@ void BossElude::Init()
 
 	UpdateBone();
 
-	animator_ = std::make_shared<AnimatorEnemy>(handle_, "enemy");
+	
 	time_->Init();
 	animator_->Init();
 	status_container_->Init();
@@ -177,10 +182,9 @@ void BossElude::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 	std::vector<std::shared_ptr<NodeBase>> attack_random_nodes;
 	attack_random_nodes.emplace_back(conbo_attack_node);
 	attack_random_nodes.emplace_back(stamp_node);
-	//attack_random_nodes.emplace_back(magic_node);
 	attack_random_nodes.emplace_back(tackle_node);
 	attack_random_nodes.emplace_back(summon_enemy_node);
-	//attack_random_nodes.emplace_back(super_attack_node);
+	attack_random_nodes.emplace_back(super_attack_node);
 	// 追いかけるときのノード
 	std::vector<std::shared_ptr<NodeBase>> random_nodes_far;
 	auto random_attack_node = std::make_shared<RandomNode>(attack_random_nodes);
@@ -405,7 +409,6 @@ std::shared_ptr<NodeBase> BossElude::MakeComboAttackNode(std::shared_ptr<EnemyBa
 	}
 
 	std::vector<std::shared_ptr<NodeBase>> combo_attack_nodes;
-
 	for (auto& combo : combos)
 	{
 		combo_attack_nodes.emplace_back(std::make_shared<ActionNode>(combo));
@@ -495,16 +498,25 @@ std::shared_ptr<NodeBase> BossElude::MakeSuperAttackNode(std::shared_ptr<EnemyBa
 	std::shared_ptr<NodeBase> node = nullptr;
 
 	std::vector<std::shared_ptr<NodeBase>> nodes;
-
-	auto jump_node = MakeJumpNode(mine, "jumping_attack", 0.2f, 0.3f, 2.f);
-	auto up_wait_node = MakeWaitNode(1.f);	// 上がるまで待つ
-	auto stop_move_node = MakeStopMoveNode();
-	auto wait_node = MakeWaitNode(5.f);
-
-	nodes.emplace_back(jump_node);
-	nodes.emplace_back(up_wait_node);
-	nodes.emplace_back(stop_move_node);
+	auto first_teleport = MakeTeleportNode(VGet(15.f, -0.f, -130.f), 0.2f);
+	std::weak_ptr<AnimatorBase> animator = animator_;
+	auto super_attack_behavior = std::make_shared<EludeSuperAttack>(animator);
+	auto super_attack_node = std::make_shared<ActionNode>(super_attack_behavior);
+	auto second_teleport = MakeTeleportNode(VGet(12.4f, -17.3f, -104.f), 0.2f);
+	auto active_rigid_body_node = std::make_shared<ActionNode>(std::make_shared<ActiveRigidBody>(rigid_body_));
+	auto check_anim_node = std::make_shared<ActionNode>(std::make_shared<CheckNowAnimation>(animator, "tired_idle"));
+	auto wait_node = std::make_shared<ActionNode>(std::make_shared<WaitBehavior>(5.f));
+	auto anim_cancel_node = std::make_shared<ActionNode>(std::make_shared <CancelAnimation>(animator));
+	nodes.emplace_back(first_teleport);
+	nodes.emplace_back(super_attack_node);
+	nodes.emplace_back(second_teleport);
+	nodes.emplace_back(active_rigid_body_node);
+	nodes.emplace_back(check_anim_node);			// ここで疲れているアニメーションなのかをチェック
 	nodes.emplace_back(wait_node);
+	nodes.emplace_back(anim_cancel_node);
+	// カメラの起動
+	// アニメーション再生
+	// 必殺技専用のクラス
 
 	node = std::make_shared<SequenceNode>(nodes);
 
@@ -519,5 +531,14 @@ std::shared_ptr<NodeBase> BossElude::MakeWaitNode(const float& time)
 
 	node = std::make_shared<ActionNode>(wait_behavior);
 
+	return node;
+}
+
+std::shared_ptr<NodeBase> BossElude::MakeTeleportNode(const VECTOR& teleport_pos, const float& speed)
+{
+	std::shared_ptr<NodeBase> node = nullptr;
+
+	auto teleport = std::make_shared<TeleportBehavior>(this, rigid_body_, teleport_pos, 30.f, speed, TRUE);
+	node = std::make_shared<ActionNode>(teleport);
 	return node;
 }

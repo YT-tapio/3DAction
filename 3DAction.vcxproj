@@ -154,6 +154,9 @@
     <ClCompile Include="source\attack_range_group_interface.cpp" />
     <ClCompile Include="source\attack_range_rectangle.cpp" />
     <ClCompile Include="source\attack_target_interface.cpp" />
+    <ClCompile Include="source\cancel_animation.cpp" />
+    <ClCompile Include="source\check_elude_super_attack.cpp" />
+    <ClCompile Include="source\check_now_animation.cpp" />
     <ClCompile Include="source\check_attack_phase.cpp" />
     <ClCompile Include="source\check_end_animation.cpp" />
     <ClCompile Include="source\check_enemy_attack_info.cpp" />
@@ -177,7 +180,9 @@
     <ClCompile Include="source\check_skill_can_use.cpp" />
     <ClCompile Include="source\check_stamina.cpp" />
     <ClCompile Include="source\config_datas.cpp" />
+    <ClCompile Include="source\crystal.cpp" />
     <ClCompile Include="source\disp_attack_rectangle.cpp" />
+    <ClCompile Include="source\elude_super_attack.cpp" />
     <ClCompile Include="source\enemy_movement_supporter.cpp" />
     <ClCompile Include="source\execute_skill.cpp" />
     <ClCompile Include="source\font_data.cpp" />
@@ -336,6 +341,7 @@
     <ClCompile Include="source\stop_move.cpp" />
     <ClCompile Include="source\string_ui.cpp" />
     <ClCompile Include="source\sub_screen.cpp" />
+    <ClCompile Include="source\sub_stage.cpp" />
     <ClCompile Include="source\summonable_interface.cpp" />
     <ClCompile Include="source\summon_enemy_group.cpp" />
     <ClCompile Include="source\tackle.cpp" />
@@ -346,6 +352,7 @@
     <ClCompile Include="source\target_selector.cpp" />
     <ClCompile Include="source\target_string_ui.cpp" />
     <ClCompile Include="source\grab_player.cpp" />
+    <ClCompile Include="source\teleport_behavior.cpp" />
     <ClCompile Include="source\test_scene.cpp" />
     <ClCompile Include="source\time.cpp" />
     <ClCompile Include="source\time_manager.cpp" />
@@ -411,6 +418,9 @@
     <ClInclude Include="source\attack_target_interface.h" />
     <ClInclude Include="source\attack_target_repository.h" />
     <ClInclude Include="source\animation_cancel.h" />
+    <ClInclude Include="source\cancel_animation.h" />
+    <ClInclude Include="source\check_elude_super_attack.h" />
+    <ClInclude Include="source\check_now_animation.h" />
     <ClInclude Include="source\check_attack_phase.h" />
     <ClInclude Include="source\check_end_animation.h" />
     <ClInclude Include="source\check_enemy_attack_info.h" />
@@ -418,7 +428,9 @@
     <ClInclude Include="source\check_near_target.h" />
     <ClInclude Include="source\check_skill.h" />
     <ClInclude Include="source\cpplinq.hpp" />
+    <ClInclude Include="source\crystal.h" />
     <ClInclude Include="source\disp_attack_rectangle.h" />
+    <ClInclude Include="source\elude_super_attack.h" />
     <ClInclude Include="source\enemy_movement_supporter.h" />
     <ClInclude Include="source\execute_skill.h" />
     <ClInclude Include="source\font_data.h" />
@@ -512,10 +524,12 @@
     <ClInclude Include="source\start_guide.h" />
     <ClInclude Include="source\start_string_ui.h" />
     <ClInclude Include="source\stop_move.h" />
+    <ClInclude Include="source\sub_stage.h" />
     <ClInclude Include="source\summonable_interface.h" />
     <ClInclude Include="source\summon_enemy_group.h" />
     <ClInclude Include="source\target_selector.h" />
     <ClInclude Include="source\target_string_ui.h" />
+    <ClInclude Include="source\teleport_behavior.h" />
     <ClInclude Include="source\time_manager.h" />
     <ClInclude Include="source\title_first_camera.h" />
     <ClInclude Include="source\title_enemy_controller.h" />

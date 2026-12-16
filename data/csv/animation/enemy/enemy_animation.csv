@@ -18,3 +18,5 @@ grab_roar,data/model/enemy/zako/animation/grab_scream.mv1,0,0.5,13,0,-1,nothing
 grab_run,data/model/enemy/zako/animation/grab_run.mv1,0,0.5,14,1,-1,nothing
 roar_attack,data/model/enemy/zako/animation/roar_attack.mv1,0,0.5,15,1,-1,nothing
 critical_hit,data/model/enemy/zako/animation/critical_hit.mv1,0,0.5,16,0,-1,nothing
+super_attack,data/model/enemy/zako/animation/super_attack.mv1,0,0.5,17,0,-1,nothing
+tired_idle,data/model/enemy/zako/animation/tired_idle.mv1,0,0.5,18,1,-1,nothing

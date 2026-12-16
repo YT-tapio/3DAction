@@ -79,7 +79,9 @@ void GrabPlayer::Entry()
 
 		auto end_function = [this]() -> bool
 			{
-				return is_end_;
+				bool is_end_ui = is_end_;
+				if (!is_end_ui) { is_end_ui = is_grabbing_; }
+				return is_end_ui;
 			};
 		attack_range_group->CantAvoidRectangleDrawRequest(owner_pos, kScale, dir_, kTime, end_function);
 	}
@@ -165,7 +167,7 @@ void GrabPlayer::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 	if (other_tag == "player")
 	{
 		// “G‚ðŽó‚¯Žæ‚é
-		is_end_ = TRUE;
+		is_grabbing_ = TRUE;
 		// Žæ“¾‚µ‚Ä‚¨‚­
 		rigid_body_->NotActive();
 		auto player = std::dynamic_pointer_cast<IGrabbable>(object);
@@ -218,14 +220,17 @@ BehaviorStatus GrabPlayer::GrabUpdate()
 	// ‘¬“x‚ð—^‚¦‚é
 	rigid_body->SetTargetVelocity(vel_);
 
-	if (timer_->GetIsEnd()) { is_grabbing_ = TRUE; }
-	if (is_grabbing_)
+	if (timer_->GetIsEnd()) 
+	{ 
+		is_end_ = TRUE;
+	}
+	if (is_end_)
 	{
 		rigid_body_->NotActive();
 		return BehaviorStatus::kFailure;
 	}
 	// I—¹ðŒ•¡”‚Ì‚½‚ß‚±‚ÌŒ`
-	if (is_end_)
+	if (is_grabbing_)
 	{
 		rigid_body_->NotActive();
 		return BehaviorStatus::kComplete;

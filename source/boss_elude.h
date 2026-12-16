@@ -65,6 +65,8 @@ private:
 
 	std::shared_ptr<NodeBase> MakeWaitNode(const float& time);
 
+	std::shared_ptr<NodeBase> MakeTeleportNode(const VECTOR& teleport_pos, const float& speed);
+
 private:
 
 	std::shared_ptr<EnemySummoner> summoner_;

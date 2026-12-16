@@ -43,6 +43,7 @@ private:
 
 	// 
 	std::shared_ptr<EnemyBase> boss_;
+	std::shared_ptr<EnemyBase> crystal_;
 	std::shared_ptr<EnemyMovementSupporter> movement_suppoter_;
 	std::shared_ptr<EnemySummoner> summoner_;
 	std::vector<std::shared_ptr<EnemyGroup>> enemy_groups_;

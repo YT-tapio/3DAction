@@ -7,7 +7,7 @@ class CharacterBase : public Object3D
 {
 public:
 
-	CharacterBase(const char* id);
+	CharacterBase();
 
 	virtual ~CharacterBase() override;
 

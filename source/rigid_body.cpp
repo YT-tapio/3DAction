@@ -216,9 +216,9 @@ void RigidBody::UnHit(std::shared_ptr<IPhysicsEventReceiver> object)
 
 void RigidBody::OnGround(std::shared_ptr<IPhysicsEventReceiver> object)
 {
-	if (object->GetRigidBody()->GetTag() == "player") { printfDx("ƒvƒŒƒCƒ„[\n"); }
-	if (object->GetRigidBody()->GetTag() != "stage") 
-	{ 
+	auto other_tag = object->GetRigidBody()->GetTag();
+	if (other_tag != "stage" && other_tag != "sub_stage")
+	{
 		return;
 	}
 	if (auto obj = object_.lock())
