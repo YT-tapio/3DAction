@@ -187,10 +187,7 @@ void BossElude::MakeBehaviorTree(std::shared_ptr<EnemyBase> mine)
 	// ’Ç‚¢‚©‚¯‚é‚Æ‚«‚Ìƒm[ƒh
 	std::vector<std::shared_ptr<NodeBase>> random_nodes_far;
 	
-	
-	
 	auto random_attack_node = std::make_shared<RandomNode>(attack_random_nodes);
-
 
 	std::vector<std::shared_ptr<NodeBase>> attack_nodes;
 	attack_nodes.emplace_back(phase2_super_attack_node);

@@ -86,7 +86,6 @@ void AreaOfEffectAttack::Entry()
 
 BehaviorStatus AreaOfEffectAttack::Update()
 {
-
 	switch (state_)
 	{
 	case AreaOfEffectAttackState::kCharge:

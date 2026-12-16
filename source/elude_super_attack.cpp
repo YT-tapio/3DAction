@@ -20,7 +20,7 @@
 EludeSuperAttack::EludeSuperAttack(std::weak_ptr<AnimatorBase> owner_animator)
 	: IBehavior()
 	, owner_animator_(owner_animator)
-	, timer_(std::make_shared<ConditionTimer>(10.f))
+	, timer_(std::make_shared<ConditionTimer>(6.f))
 	, pos_(VGet(0.f,0.f,0.f))
 	, state_(State::charging_before)
 {
