@@ -141,8 +141,8 @@ void Tackle::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 
 	if (owner_tag == object_tag) { return; }
 	if (object->GetRigidBody()->GetIsKinematic()) { return; }
-	auto force = VGet(1.f, 2.f, 0.f);
-	//object->GetRigidBody()->AddForce(force);
+	auto force = VGet(5.f, 0.f, 0.f);
+	object->GetRigidBody()->AddExternalVelocity(force);
 
 	// タグが違う場合は相手にダメージを加える
 	bool is_critical = FALSE;

@@ -15,6 +15,7 @@
 RigidBody::RigidBody(std::shared_ptr<ColliderBase> coll,VECTOR* pos,bool gravity, bool kinematic,float mass,float friction)
 	: pos_(pos)
 	, vel_(VectorAssistant::VGetZero())
+	, external_vel_(VectorAssistant::VGetZero())
 	, dir_(VectorAssistant::VGetZero())
 	, target_vel_(VectorAssistant::VGetZero())
 	, coll_(coll)
@@ -48,6 +49,7 @@ void RigidBody::Init(std::weak_ptr<IPhysicsEventReceiver> object)
 	is_object_ = obj != nullptr;
 	
 	vel_ = VectorAssistant::VGetZero();
+	external_vel_ = VectorAssistant::VGetZero();
 	dir_ = VectorAssistant::VGetZero();
 	target_vel_ = VectorAssistant::VGetZero();
 	fall_speed_ = 0.f;
@@ -67,6 +69,11 @@ void RigidBody::ResetVelocity()
 	vel_				= VectorAssistant::VGetZero();
 }
 
+void RigidBody::ResetExternalVelocity()
+{
+	external_vel_ = VectorAssistant::VGetZero();
+}
+
 void RigidBody::SetVelocity(const VECTOR& vel)
 {
 	if (is_stop_) { return; }
@@ -77,6 +84,11 @@ void RigidBody::SetVelocity(const VECTOR& vel)
 void RigidBody::SetTargetVelocity(const VECTOR& vel)
 {
 	target_vel_ = vel;
+}
+
+void RigidBody::AddExternalVelocity(const VECTOR& vel)
+{
+	external_vel_ = VAdd(external_vel_, vel);
 }
 
 void RigidBody::SetTag(std::string tag)
@@ -321,6 +333,12 @@ const VECTOR RigidBody::GetVelocity() const
 const VECTOR RigidBody::GetTargetVelocity() const
 {
 	return target_vel_;
+}
+
+const VECTOR RigidBody::GetTotalVelocity() const
+{
+	auto total = VAdd(target_vel_, external_vel_);
+	return total;
 }
 
 const bool RigidBody::IsMove() const

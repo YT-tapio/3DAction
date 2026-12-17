@@ -591,6 +591,9 @@
     <Filter Include="ソース ファイル\check_elude_super_attack">
       <UniqueIdentifier>{105b1c9f-fd84-4375-8380-ce210a7e0abe}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\object\sub_stage_controller">
+      <UniqueIdentifier>{9dfc2074-fa8a-47e8-b5d4-e2c49595ccb1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1387,6 +1390,9 @@
     </ClCompile>
     <ClCompile Include="source\check_elude_super_attack.cpp">
       <Filter>ソース ファイル\check_elude_super_attack</Filter>
+    </ClCompile>
+    <ClCompile Include="source\sub_stage_controller.cpp">
+      <Filter>ソース ファイル\object\sub_stage_controller</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2334,6 +2340,9 @@
     </ClInclude>
     <ClInclude Include="source\check_elude_super_attack.h">
       <Filter>ソース ファイル\check_elude_super_attack</Filter>
+    </ClInclude>
+    <ClInclude Include="source\sub_stage_controller.h">
+      <Filter>ソース ファイル\object\sub_stage_controller</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -269,20 +269,21 @@ void Physics::Resistance()
 	// –€ŽC“™‚Ì’ïR‚Ì“K‰ž“K‰ž
 	for (auto& id_rigid_body : id_rigid_bodies_mp_)
 	{
+		
 		auto body = id_rigid_body.second.lock();
 		if (body->IsStop()) { continue; }
-		//if (!body->GetIsActive()) { continue; }
 		// “K‰ž‚ðŽó‚¯‚È‚¢‚à‚Ì
 		if (body->GetIsKinematic()) { continue; }
 
 		VECTOR now_flat_vel		= VectorAssistant::VGetFlat(body->GetVelocity());
-		VECTOR target_flat_vel	= VectorAssistant::VGetFlat(body->GetTargetVelocity());
+		VECTOR target_flat_vel	= VectorAssistant::VGetFlat(body->GetTotalVelocity());
 		float target_y = body->GetTargetVelocity().y;
 		float friction = body->GetFriction();
 		float delta_time = body->GetOwnerDeltaTime();
 		VECTOR vel = Lerp::DampV(now_flat_vel, target_flat_vel, friction * delta_time);
 		vel = VAdd(vel, VGet(0.f, target_y, 0.f));
 		body->SetVelocity(vel);
+		body->ResetExternalVelocity();
 	}
 }
 

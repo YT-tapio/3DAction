@@ -18,9 +18,17 @@ public:
 
 	void ResetVelocity();
 
+	void ResetExternalVelocity();
+
 	void SetVelocity(const VECTOR& vel);
 
 	void SetTargetVelocity(const VECTOR& vel);
+
+	/// <summary>
+	/// ŠO‘¤‚©‚ç‚ÌˆÚ“®—Ê
+	/// </summary>
+	/// <param name="vel"></param>
+	void AddExternalVelocity(const VECTOR& vel);
 
 	void SetTag(std::string tag);
 
@@ -96,6 +104,8 @@ public:
 
 	const VECTOR GetTargetVelocity() const;
 
+	const VECTOR GetTotalVelocity() const;
+
 	const bool IsMove() const;
 
 	const bool IsStop() const;
@@ -142,7 +152,7 @@ private:
 
 	VECTOR target_vel_;
 
-	VECTOR add_vel_;	// ŠO•”‚©‚ç‚Ì—Í
+	VECTOR external_vel_;	// ŠO•”‚©‚ç‚Ì—Í
 
 	bool is_stop_;
 
