@@ -188,6 +188,7 @@
     <ClCompile Include="source\font_data.cpp" />
     <ClCompile Include="source\grab_controller.cpp" />
     <ClCompile Include="source\image_popup_ui.cpp" />
+    <ClCompile Include="source\lock_on_controller.cpp" />
     <ClCompile Include="source\number_popup_ui.cpp" />
     <ClCompile Include="source\dash_string_ui.cpp" />
     <ClCompile Include="source\input_control_ui.cpp" />
@@ -439,6 +440,7 @@
     <ClInclude Include="source\grab_controller.h" />
     <ClInclude Include="source\grab_player.h" />
     <ClInclude Include="source\image_popup_ui.h" />
+    <ClInclude Include="source\lock_on_controller.h" />
     <ClInclude Include="source\number_popup_ui.h" />
     <ClInclude Include="source\jump_string_ui.h" />
     <ClInclude Include="source\move_camera_string_ui.h" />
