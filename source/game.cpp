@@ -53,6 +53,7 @@
 #include"time_manager.h"
 #include"sub_stage.h"
 #include"check_elude_super_attack.h"
+#include"lock_on_controller.h"
 
 Game::Game()
 	: SceneBase()
@@ -79,7 +80,7 @@ Game::Game()
 	won_ui_ = std::make_shared<WonUI>();
 	lose_ui_ = std::make_shared<LoseUI>();
 	game_to_next_scene_ = std::make_shared<GameToNextScene>();
-	
+	lock_on_controller_ = std::make_shared<LockOnController>(camera_);
 	enemy_controller_->AddBossObserver(won_ui_.get());
 	enemy_controller_->AddBossObserver(game_to_next_scene_.get());
 

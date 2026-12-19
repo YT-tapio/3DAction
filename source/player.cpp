@@ -251,7 +251,7 @@ void Player::Update()
 		//TODOF•ÊƒNƒ‰ƒX‚Å‚ÌŽÀ‘•
 		if (input_->CheckIsPlayer())
 		{
-			if (input_->IsLockOnEnemy())
+			if (input_->IsLockOn())
 			{
 				Brain::GetInstance().ChangeCamera("lock_on_enemy");
 			}

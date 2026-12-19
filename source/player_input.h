@@ -41,7 +41,11 @@ public:
 
 	const bool IsStrongSkill() const override;
 
-	const bool IsLockOnEnemy() const override;
+	const bool IsLockOn() const override;
+
+	const bool IsChangeTargetLeft() const override;
+
+	const bool IsChangeTargetRight() const override;
 
 	const bool GoNextScene() const override;
 
@@ -75,5 +79,5 @@ private:
 
 	const float kDashTiming = 0.25f;
 	std::vector<std::shared_ptr<IInput>> inputs_;
-	
+
 };

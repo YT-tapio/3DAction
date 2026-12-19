@@ -597,6 +597,9 @@
     <Filter Include="ソース ファイル\lock_on_controller">
       <UniqueIdentifier>{68c18017-c6fc-4152-bad0-d093a1faf25c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\interface\lock_on_object">
+      <UniqueIdentifier>{44d9b3da-d00a-486e-aec7-b4ec64cb9307}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1399,6 +1402,9 @@
     </ClCompile>
     <ClCompile Include="source\lock_on_controller.cpp">
       <Filter>ソース ファイル\lock_on_controller</Filter>
+    </ClCompile>
+    <ClCompile Include="source\lock_on_object_interface.cpp">
+      <Filter>ソース ファイル\interface\lock_on_object</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2352,6 +2358,9 @@
     </ClInclude>
     <ClInclude Include="source\lock_on_controller.h">
       <Filter>ソース ファイル\lock_on_controller</Filter>
+    </ClInclude>
+    <ClInclude Include="source\lock_on_object_interface.h">
+      <Filter>ソース ファイル\interface\lock_on_object</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
