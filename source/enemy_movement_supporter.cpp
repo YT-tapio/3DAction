@@ -29,7 +29,7 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 	auto my_pos = movement_enemy->GetPosition();
 	auto support_dir = VNorm(VSub(target_pos, my_pos));
 
-	auto isTargetEnemy = [this,movement_enemy,target_pos,my_pos](EnemyBase* enemy)
+	auto is_target_enemy = [this,movement_enemy,target_pos,my_pos](EnemyBase* enemy)
 		{
 			// 自分ではなく、アクティブでHPのある敵かつ近いか
 			auto is_same = (enemy == movement_enemy);
@@ -41,7 +41,7 @@ VECTOR EnemyMovementSupporter::SupportMovement(EnemyBase* movement_enemy,const V
 
 	// 対象を取得
 	auto activate_enemies = linq::from(enemies_)
-		.where(isTargetEnemy)
+		.where(is_target_enemy)
 		.to_vector();
 	if (activate_enemies.empty()) { return support_dir; }
 		

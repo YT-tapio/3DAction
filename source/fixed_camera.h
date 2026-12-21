@@ -18,7 +18,7 @@ public:
 	/// <param name="my_target_pos">自分のtarget_pos</param>
 	/// <param name="method">変化方法</param>
 	/// <param name="speed">変化する際のスピード(time_lerpの際はその時間が遷移時間になる)</param>
-	FixedCamera(VECTOR* pos, VECTOR* target_pos, const VECTOR& my_pos, const VECTOR& my_target_pos,MoveTransitionMethod method,const float& speed = 0.f);
+	FixedCamera(VECTOR* pos, VECTOR* target_pos, const VECTOR& my_pos, const VECTOR& my_target_pos,MoveTransitionMethod method,const int& priority,const float& speed = 0.f);
 
 	~FixedCamera() override;
 

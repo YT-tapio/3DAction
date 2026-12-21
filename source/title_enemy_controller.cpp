@@ -171,7 +171,7 @@ void TitleEnemyController::SecondPhaseUpdate()
 
 	if (animator_->GetRatio("taunt") > 0.85f)
 	{
-		Brain::GetInstance().ChangeCamera("title_fifth_camera");
+		Brain::GetInstance().ActiveCamera("title_fifth_camera");
 		animator_->PlayRequest("idle");
 		timer_->Stop();
 		timer_->ChangeMaxTime(3.2f);
@@ -197,7 +197,7 @@ void TitleEnemyController::FourthPhaseUpdate()
 {
 	if (timer_->GetIsEndCurrentFrame())
 	{
-		Brain::GetInstance().ChangeCamera("title_six_camera");
+		Brain::GetInstance().ActiveCamera("title_six_camera");
 		phase_ = Phase::kFifth; 
 		timer_->Stop();
 		timer_->ChangeMaxTime(1.f);

@@ -170,7 +170,7 @@ void TitlePlayerController::SecondPhaseUpdate()
 
 	if (offset_timer_->GetIsEndCurrentFrame())
 	{
-		Brain::GetInstance().ChangeCamera("title_second_camera");
+		Brain::GetInstance().ActiveCamera("title_second_camera");
 	}
 
 	// タックル終了時
@@ -178,7 +178,7 @@ void TitlePlayerController::SecondPhaseUpdate()
 	{
 		rotation_.y = RadianAssistant::kOneRad * -90;
 		phase_ = Phase::kThird;
-		Brain::GetInstance().ChangeCamera("title_third_camera");
+		Brain::GetInstance().ActiveCamera("title_third_camera");
 		animator_->PlayRequest("standing_up");
 	}
 }
@@ -188,7 +188,7 @@ void TitlePlayerController::ThirdPhaseUpdate()
 	if (animator_->GetRatio("turn")  > 0.3f)
 	{
 		phase_ = Phase::kFourth;
-		Brain::GetInstance().ChangeCamera("title_fourth_camera");
+		Brain::GetInstance().ActiveCamera("title_fourth_camera");
 		
 	}
 }
@@ -232,7 +232,7 @@ void TitlePlayerController::SixPhaseUpdate()
 	if (offset_timer_->GetIsEndCurrentFrame())
 	{
 		animator_->PlayRequest("flying_punch");
-		Brain::GetInstance().ChangeCamera("title_fourth_camera");
+		Brain::GetInstance().ActiveCamera("title_fourth_camera");
 	}
 
 	if (!offset_timer_->GetIsEnd())

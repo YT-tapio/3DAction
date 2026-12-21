@@ -246,7 +246,7 @@ const bool PlayerInput::IsStrongSkill() const
 	return FALSE;
 }
 
-const bool PlayerInput::IsLockOnEnemy() const
+const bool PlayerInput::IsLockOn() const
 {
 	if (is_stop_) { return FALSE; }
 	// 攻撃に対応されているボタンを見る
@@ -268,7 +268,70 @@ const bool PlayerInput::IsLockOnEnemy() const
 				pushing_time = pc->GetPushingTimeKey(config_data.pc.config);
 			}
 		}
-		if (pushing_time >= 0.f) { return TRUE; }
+		if (pushing_time == 0.f) 
+		{ 
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
+
+const bool PlayerInput::IsChangeTargetLeft() const
+{
+	if (is_stop_) { return FALSE; }
+	// 攻撃に対応されているボタンを見る
+	// padはbボタン長押しで
+	auto config_data = ConfigDatas::GetInstance().GetConfigData(ConfigName::change_target_left);
+	for (auto& input : inputs_)
+	{
+		auto pad = std::dynamic_pointer_cast<Pad>(input);
+		float pushing_time = 0.f;
+		if (pad != nullptr)
+		{
+			pushing_time = pad->GetPushingTimeButton(config_data.pad.config);
+		}
+		else
+		{
+			auto pc = std::dynamic_pointer_cast<PC>(input);
+			if (pc != nullptr)
+			{
+				pushing_time = pc->GetPushingTimeKey(config_data.pc.config);
+			}
+		}
+		if (pushing_time == 0.f)
+		{
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
+
+const bool PlayerInput::IsChangeTargetRight() const
+{
+	if (is_stop_) { return FALSE; }
+	// 攻撃に対応されているボタンを見る
+	// padはbボタン長押しで
+	auto config_data = ConfigDatas::GetInstance().GetConfigData(ConfigName::change_target_right);
+	for (auto& input : inputs_)
+	{
+		auto pad = std::dynamic_pointer_cast<Pad>(input);
+		float pushing_time = 0.f;
+		if (pad != nullptr)
+		{
+			pushing_time = pad->GetPushingTimeButton(config_data.pad.config);
+		}
+		else
+		{
+			auto pc = std::dynamic_pointer_cast<PC>(input);
+			if (pc != nullptr)
+			{
+				pushing_time = pc->GetPushingTimeKey(config_data.pc.config);
+			}
+		}
+		if (pushing_time == 0.f)
+		{
+			return TRUE;
+		}
 	}
 	return FALSE;
 }

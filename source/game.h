@@ -20,6 +20,7 @@ class EnemyGroup;
 class EnemyController;
 class InputControlUI;
 class AttackTargetRepository;
+class LockOnController;
 
 class Game : public SceneBase
 {
@@ -56,6 +57,8 @@ private:
 	std::shared_ptr<AttackTargetRepository> attack_target_repository_;
 
 	std::shared_ptr<ShadowCircleController> shadow_circle_controller_;
+
+	std::shared_ptr<LockOnController> lock_on_controller_;
 
 	std::vector<std::shared_ptr<ObjectBase>> objects_;
 	// ‰e‚ª‚Â‚©‚È‚¢‚à‚Ì

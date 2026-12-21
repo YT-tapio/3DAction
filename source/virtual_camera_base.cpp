@@ -2,14 +2,14 @@
 #include"virtual_camera_base.h"
 #include"vector_assistant.h"
 
-VirtualCameraBase::VirtualCameraBase(VECTOR* pos,VECTOR* target_pos)
+VirtualCameraBase::VirtualCameraBase(VECTOR* pos,VECTOR* target_pos, const int& priority)
 {
 	main_camera_pos_ = pos;
 	main_camera_target_pos_ = target_pos;
 	vel_		= VectorAssistant::VGetZero();
 	target_vel_ = VectorAssistant::VGetZero();
 	is_active_ = FALSE;
-	priority_ = 0;
+	priority_ = priority;
 	shake_power_ = 0.f;
 }
 
@@ -51,6 +51,16 @@ VECTOR VirtualCameraBase::GetVelocity()
 VECTOR VirtualCameraBase::GetTargetVelocity()
 {
 	return target_vel_;
+}
+
+const int VirtualCameraBase::GetPriority() const
+{
+	return priority_;
+}
+
+const bool VirtualCameraBase::GetIsActive() const
+{
+	return is_active_;
 }
 
 VECTOR VirtualCameraBase::GetPosFromYawPitch(const VECTOR& center_pos,const float& target_to_camera_dist_size, const float& yaw, const float& pitch)

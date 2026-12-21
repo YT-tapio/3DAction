@@ -7,7 +7,7 @@ class VirtualCameraBase
 {
 public:
 
-	VirtualCameraBase(VECTOR* pos, VECTOR* target_pos);
+	VirtualCameraBase(VECTOR* pos, VECTOR* target_pos, const int& priority);
 
 	virtual ~VirtualCameraBase();
 
@@ -26,6 +26,10 @@ public:
 	VECTOR GetVelocity();
 
 	VECTOR GetTargetVelocity();
+
+	const int GetPriority() const;
+
+	const bool GetIsActive() const;
 
 protected:
 

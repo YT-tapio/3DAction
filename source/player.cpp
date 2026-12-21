@@ -246,24 +246,6 @@ void Player::Update()
 			animator_->PlayRequest("won");
 		}
 	}
-	else
-	{
-		//TODOF•ÊƒNƒ‰ƒX‚Å‚ÌÀ‘•
-		if (input_->CheckIsPlayer())
-		{
-			if (input_->IsLockOnEnemy())
-			{
-				Brain::GetInstance().ChangeCamera("lock_on_enemy");
-			}
-			else
-			{
-				if (Brain::GetInstance().GetCurrentCameraName() == "lock_on_enemy")
-				{
-					Brain::GetInstance().ChangeCamera("sphere");
-				}
-			}
-		}
-	}
 
 	if (status_container_->GetCurrentStatus().hp <= 0)
 	{

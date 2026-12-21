@@ -21,7 +21,9 @@ namespace KeyConfig
 	static int normal_skill		= 0;
 	static int strong_skill		= 1;
 
-	static int lock_on_enemy = KEY_INPUT_SPACE;
+	static int lock_on = KEY_INPUT_SPACE;
+	static int change_target_left = KEY_INPUT_Q;
+	static int change_target_right = KEY_INPUT_E;
 
 	static int go_next = KEY_INPUT_SPACE;
 	static int go_result = KEY_INPUT_RETURN;

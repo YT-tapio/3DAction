@@ -6,7 +6,7 @@
 #include"variable_timer.h"
 
 TitleSixCamera::TitleSixCamera(VECTOR* main_camera_pos, VECTOR* main_camera_target_pos)
-	: VirtualCameraBase(main_camera_pos,main_camera_target_pos)
+	: VirtualCameraBase(main_camera_pos,main_camera_target_pos,6)
 	, timer_(std::make_shared<ConditionTimer>(1.f))
 	, phase_(Phase::kFirst)
 {

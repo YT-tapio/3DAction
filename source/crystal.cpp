@@ -42,6 +42,7 @@ Crystal::Crystal(const VECTOR& pos, bool* game_start, std::shared_ptr<IEnemyUIGr
 	hit_red_body_ = std::make_shared<HitRedBody>(handle_);
 
 	ObjectSetter::GetInstance().AddResource(handle_, &pos_, &rot_, &scale_);
+	lock_on_offset_dist_ = VGet(0.f, 30.f, 0.f);
 }
 
 Crystal::~Crystal()

@@ -11,6 +11,7 @@ class Zoom;
 class PlayerGroup;
 class IEnemyController;
 class TitlePlayerController;
+class LockOnController;
 
 class Brain
 {
@@ -29,13 +30,15 @@ public:
 
 	void CreateTitleSceneVirtualCamera(VECTOR* camera_pos, VECTOR* target_pos, std::shared_ptr<TitlePlayerController> player_controller);
 
-	void CreatePlaySceneVirtualCamera(VECTOR* camera_pos, VECTOR* target_pos, std::shared_ptr<IEnemyController> enemy_controller,std::shared_ptr<PlayerGroup> player_group);
+	void CreatePlaySceneVirtualCamera(VECTOR* camera_pos, VECTOR* target_pos, std::shared_ptr<IEnemyController> enemy_controller,std::shared_ptr<LockOnController> lock_on_controller,std::shared_ptr<PlayerGroup> player_group);
 
 	void Update();
 
 	void DeleteVirtualCamera();
 
-	void ChangeCamera(const std::string& request_name);
+	void ActiveCamera(const std::string& name);
+
+	void NotActiveCamera(const std::string& name);
 
 	/// <summary>
 	/// êUìÆ
@@ -73,8 +76,10 @@ public:
 	const VECTOR GetTargetVelocity() const;
 
 private:
-	
+
 	Brain();
+
+	void ChangeCamera();
 
 private:
 

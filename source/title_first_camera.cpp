@@ -3,7 +3,7 @@
 #include"title_first_camera.h"
 
 TitleFirstCamera::TitleFirstCamera(VECTOR* pos, VECTOR* target_pos, std::function<VECTOR()> get_head_pos)
-	: VirtualCameraBase(pos,target_pos)
+	: VirtualCameraBase(pos,target_pos,1)
 	, phase_(Phase::first)
 	, get_head_pos_(get_head_pos)
 {

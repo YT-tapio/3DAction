@@ -7,8 +7,10 @@ enum class ConfigName : int
 	normal_skill = 2,
 	strong_skill = 3,
 	lock_on = 4,
-	play = 5,
-	retry = 6,
-	go_title = 7,
-	jump = 8
+	change_target_right = 5,
+	change_target_left = 6,
+	play = 7,
+	retry = 8,
+	go_title = 9,
+	jump = 10,
 };

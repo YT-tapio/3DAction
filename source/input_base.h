@@ -49,7 +49,11 @@ public:
 
 	virtual const bool IsStrongSkill() const;
 
-	virtual const bool IsLockOnEnemy() const;
+	virtual const bool IsLockOn() const;
+
+	virtual const bool IsChangeTargetLeft() const;
+
+	virtual const bool IsChangeTargetRight() const;
 
 	virtual const bool GoNextScene() const;
 

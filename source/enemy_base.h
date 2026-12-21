@@ -7,6 +7,7 @@
 #include"phase.h"
 #include"attack_target_interface.h"
 #include"attack_info_holder_interface.h"
+#include"lock_on_object_interface.h"
 
 enum class AttackType;
 class RigidBody;
@@ -25,7 +26,9 @@ class AttackInfoHolder;
 class AttackTargetRepository;
 class EnemyMovementSupporter;
 
-class EnemyBase : public CharacterBase, public IPhysicsEventReceiver,public ITakableDamagePlayer,public IStatusHolder,public IAttackTarget, public IAttackInfoHolder
+class EnemyBase : public CharacterBase, public IPhysicsEventReceiver,
+	public ITakableDamagePlayer,public IStatusHolder,public IAttackTarget, 
+	public IAttackInfoHolder, public ILockOnObject
 {
 public:
 
@@ -66,6 +69,8 @@ public:
 
 	virtual const bool GetOnGround() const;
 
+	virtual const bool CanLockOn() const override;
+
 	std::shared_ptr<StatusContainer> GetStatusContainer() override;
 
 	std::shared_ptr<RigidBody> GetRigidBody() override;
@@ -76,7 +81,10 @@ public:
 
 	const VECTOR GetCenterPos() const override;
 
+	virtual const VECTOR GetLockOnPosition() const override;
+
 	const AttackTargetInfo GetAttackTargetInfo() const override;
+
 
 protected:
 
@@ -123,6 +131,7 @@ protected:
 	VECTOR hips_pos_;
 	VECTOR flat_hips_pos_;
 	VECTOR disp_attack_flat_pos_;	// ínè„ìäâeÇµÇΩpos
+	VECTOR lock_on_offset_dist_;
 
 	Phase phase_;
 

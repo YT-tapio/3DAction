@@ -94,7 +94,17 @@ const bool InputBase::IsStrongSkill() const
 	return FALSE;
 }
 
-const bool InputBase::IsLockOnEnemy() const
+const bool InputBase::IsLockOn() const
+{
+	return FALSE;
+}
+
+const bool InputBase::IsChangeTargetLeft() const
+{
+	return FALSE;
+}
+
+const bool InputBase::IsChangeTargetRight() const
 {
 	return FALSE;
 }
