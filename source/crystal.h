@@ -20,6 +20,7 @@ public:
 
 	void Debug() override;
 
+
 private:
 
 	void Death() override;

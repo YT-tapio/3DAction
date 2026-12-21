@@ -71,6 +71,7 @@ EnemyBase::EnemyBase(const VECTOR& pos,bool* game_start,std::shared_ptr<IEnemyUI
 	, hips_pos_(VectorAssistant::VGetZero())
 	, disp_attack_flat_pos_(VectorAssistant::VGetZero())
 	, flat_hips_pos_(VectorAssistant::VGetZero())
+	, lock_on_offset_dist_(VectorAssistant::VGetZero())
 	, phase_(Phase::first)
 	, cool_time_(std::make_shared<EnemyCoolTimeController>())
 	, enemy_ui_group_(enemy_ui_group)
@@ -225,6 +226,12 @@ const bool EnemyBase::GetOnGround() const
 	return rigid_body_->GetOnGround();
 }
 
+const bool EnemyBase::CanLockOn() const
+{
+	if (!is_active_) { return FALSE; }
+	return status_container_->GetIsAlive();
+}
+
 std::shared_ptr<StatusContainer> EnemyBase::GetStatusContainer()
 {
 	return status_container_;
@@ -249,6 +256,11 @@ const VECTOR EnemyBase::GetCenterPos() const
 {
 	VECTOR center_pos = VAdd(pos_, VGet(0.f, 6.f, 0.f));
 	return center_pos;
+}
+
+const VECTOR EnemyBase::GetLockOnPosition() const
+{
+	return VAdd(pos_,lock_on_offset_dist_);
 }
 
 const AttackTargetInfo EnemyBase::GetAttackTargetInfo() const
@@ -287,7 +299,7 @@ void EnemyBase::Death()
 	if(animator_ != nullptr){ animator_->PlayRequest("death"); }
 	if (IsBoss())
 	{
-		Brain::GetInstance().ChangeCamera("won");
+		Brain::GetInstance().ActiveCamera("won");
 		SoundManager::GetInstance().Stop("game_bgm");
 
 		for (auto observer : observers_)

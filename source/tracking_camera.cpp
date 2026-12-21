@@ -4,7 +4,7 @@
 #include"vector_assistant.h"
 
 TrackingCamera::TrackingCamera(VECTOR* tracking_pos, VECTOR* camera_pos, VECTOR* target_pos)
-	: VirtualCameraBase(camera_pos, target_pos)
+	: VirtualCameraBase(camera_pos, target_pos,0)
 	, tracking_object_pos_(tracking_pos)
 {
 	tracking_obj_to_camera_dist_ = VectorAssistant::VGetZero();

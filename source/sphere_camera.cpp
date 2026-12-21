@@ -11,7 +11,7 @@
 #include"lerp.h"
 
 SphereCamera::SphereCamera(VECTOR* center_pos,VECTOR* pos, VECTOR* target_pos)
-	:VirtualCameraBase(pos,target_pos)
+	:VirtualCameraBase(pos,target_pos,1)
 {
 	center_pos_	= center_pos;
 	future_pos_	= VectorAssistant::VGetZero();

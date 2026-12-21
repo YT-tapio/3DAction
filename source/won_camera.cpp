@@ -10,7 +10,7 @@
 #include"player_group.h"
 #include"enemy_controller_interface.h"
 WonCamera::WonCamera(VECTOR* main_camera_pos, VECTOR* main_camera_target_pos, std::shared_ptr<IEnemyController>enemy_controller,std::shared_ptr<PlayerGroup> player_group)
-	: VirtualCameraBase(main_camera_pos, main_camera_target_pos)
+	: VirtualCameraBase(main_camera_pos, main_camera_target_pos,4)
 	, enemy_controller_(enemy_controller)
 	, enemy_target_offset_(VGet(0.f, 10.f, 0.f))
 	, player_target_offset_(VGet(0.f,-5.f,0.f))

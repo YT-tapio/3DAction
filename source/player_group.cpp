@@ -97,7 +97,7 @@ void PlayerGroup::Update()
 			{
 				observer->OnPlayerDeath();
 			}
-			Brain::GetInstance().ChangeCamera("lose");
+			Brain::GetInstance().ActiveCamera("lose");
 			is_death_all_player_ = TRUE;
 		}
 		

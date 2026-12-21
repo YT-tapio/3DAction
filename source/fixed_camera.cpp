@@ -4,8 +4,9 @@
 #include"condition_timer.h"
 #include"variable_timer.h"
 
-FixedCamera::FixedCamera(VECTOR* pos, VECTOR* target_pos, const VECTOR& my_pos, const VECTOR& my_target_pos,MoveTransitionMethod method,const float& speed)
-	: VirtualCameraBase(pos,target_pos)
+FixedCamera::FixedCamera(VECTOR* pos, VECTOR* target_pos, const VECTOR& my_pos, const VECTOR& my_target_pos,
+	MoveTransitionMethod method, const int& priority,const float& speed)
+	: VirtualCameraBase(pos,target_pos,priority)
 	, my_pos_(my_pos)
 	, my_target_pos_(my_target_pos)
 	, method_(method)

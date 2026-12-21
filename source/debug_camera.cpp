@@ -8,7 +8,7 @@
 #include"lerp.h"
 
 DebugCamera::DebugCamera(VECTOR* pos,VECTOR* target_pos)
-	: VirtualCameraBase(pos,target_pos)
+	: VirtualCameraBase(pos,target_pos,10)
 	, future_pos_(VectorAssistant::VGetZero())
 	, pitch_(0.f)
 	, yaw_(80.f)

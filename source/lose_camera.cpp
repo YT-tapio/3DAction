@@ -2,7 +2,7 @@
 #include"lose_camera.h"
 
 LoseCamera::LoseCamera(VECTOR* main_camera_pos, VECTOR* main_camera_target_pos)
-	: VirtualCameraBase(main_camera_pos, main_camera_target_pos)
+	: VirtualCameraBase(main_camera_pos, main_camera_target_pos,3)
 {
 
 }

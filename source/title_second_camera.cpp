@@ -3,7 +3,7 @@
 #include"vector_assistant.h"
 
 TitleSecondCamera::TitleSecondCamera(VECTOR* pos, VECTOR* target_pos)
-	: VirtualCameraBase(pos,target_pos)
+	: VirtualCameraBase(pos,target_pos,2)
 {
 
 }

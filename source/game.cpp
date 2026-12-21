@@ -68,19 +68,20 @@ Game::Game()
 	InputManager::GetInstance().Init();
 	game_start_ = FALSE;
 	camera_ = std::make_shared<Camera>(VGet(0.f, 0.f, 0.f), VGet(0.f, 0.f, 15.f),TRUE);
+	lock_on_controller_ = std::make_shared<LockOnController>(camera_);
 	shadow_map_ = std::make_shared<ShadowMap>();
 	objects_.push_back(std::make_shared<Stage>());
 	objects_.push_back(std::make_shared<SubStage>());
 	player_group_ = std::make_shared<PlayerGroup>();
 	InputManager::GetInstance().SetPlayerGroup(player_group_);
 	enemy_controller_ = std::make_shared<EnemyController>(&game_start_, shadow_circle_controller_, enemy_ui_group_,
-		damage_ui_group_, player_group_, attack_range_group_, attack_target_repository_);
+		damage_ui_group_, player_group_, attack_range_group_, attack_target_repository_,lock_on_controller_);
 	input_control_ui_ = std::make_shared<InputControlUI>();
 	input_control_ui_->Awake();
 	won_ui_ = std::make_shared<WonUI>();
 	lose_ui_ = std::make_shared<LoseUI>();
 	game_to_next_scene_ = std::make_shared<GameToNextScene>();
-	lock_on_controller_ = std::make_shared<LockOnController>(camera_);
+	
 	enemy_controller_->AddBossObserver(won_ui_.get());
 	enemy_controller_->AddBossObserver(game_to_next_scene_.get());
 
@@ -138,7 +139,7 @@ void Game::Init()
 
 	player_ui_controller_ ->Init();
 	//Brain::GetInstance().Init();
-	Brain::GetInstance().CreatePlaySceneVirtualCamera(camera_->GetPos(), camera_->GetTargetPos(), enemy_controller_,player_group_);
+	Brain::GetInstance().CreatePlaySceneVirtualCamera(camera_->GetPos(), camera_->GetTargetPos(), enemy_controller_,lock_on_controller_,player_group_);
 	damage_ui_group_->Init();
 	input_control_ui_->Init();
 	camera_->Init();
@@ -164,7 +165,7 @@ void Game::Update()
 	{
 		if (SceneManager::GetInstance().LoadScene("title")) { return; }
 	}
-
+	
 	player_group_->Update();
 	enemy_controller_->Update();
 	//enemy_group_->Update();
@@ -177,6 +178,7 @@ void Game::Update()
 	{
 		obj->Update();
 	}
+	lock_on_controller_->Update();
 	Brain::GetInstance().Update();
 	camera_->Update();
 

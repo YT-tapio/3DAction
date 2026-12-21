@@ -16,18 +16,22 @@
 #include"attack_target_repository.h"
 #include"enemy_movement_supporter.h"
 #include"crystal.h"
+#include"lock_on_controller.h"
 
 EnemyController::EnemyController(bool* game_start, std::shared_ptr<IShadowCreater> shadow_creater, std::shared_ptr<IEnemyUIGroup> enemy_ui_group, std::shared_ptr<IPopupUIGroup> damage_ui_group,
-	std::shared_ptr<IPlayerGroup> player_group, std::shared_ptr<IAttackRangeGroup> attack_range_group, std::shared_ptr<AttackTargetRepository> attack_target_repository)
+	std::shared_ptr<IPlayerGroup> player_group, std::shared_ptr<IAttackRangeGroup> attack_range_group, std::shared_ptr<AttackTargetRepository> attack_target_repository,
+	std::shared_ptr<LockOnController> lock_on_controller)
 {
 	summoner_ = std::make_shared<EnemySummoner>();
 	movement_suppoter_ = std::make_shared<EnemyMovementSupporter>();
 	boss_ = std::make_shared<BossElude>(VectorAssistant::VGetZero(), game_start, shadow_creater, enemy_ui_group, damage_ui_group, player_group, attack_range_group, summoner_,movement_suppoter_);
 	attack_target_repository->AddTarget(Faction::enemy, boss_.get());
+	lock_on_controller->AddLockOnObject(boss_.get());
 	crystal_= std::make_shared<Crystal>(VectorAssistant::VGetZero(), game_start, enemy_ui_group, damage_ui_group, player_group, attack_range_group, movement_suppoter_);
-	
+	lock_on_controller->AddLockOnObject(crystal_.get());
+
 	movement_suppoter_->AddResource(boss_.get());
-	enemy_groups_.push_back(std::make_shared<EnemyGroup>(game_start, shadow_creater, enemy_ui_group, damage_ui_group, player_group, attack_range_group,summoner_,attack_target_repository,movement_suppoter_));
+	enemy_groups_.push_back(std::make_shared<EnemyGroup>(game_start, shadow_creater, enemy_ui_group, damage_ui_group, player_group, attack_range_group,summoner_,attack_target_repository,movement_suppoter_,lock_on_controller));
 }
 
 EnemyController::~EnemyController()

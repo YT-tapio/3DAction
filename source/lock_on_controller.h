@@ -18,6 +18,8 @@ public:
 
 	void Update();
 
+	const VECTOR GetCurrentTargetPos() const;
+
 private:
 
 	/// <summary>
@@ -25,20 +27,23 @@ private:
 	/// </summary>
 	/// <param name="objects"></param>
 	/// <returns></returns>
-	const int DecideTarget(std::vector<ILockOnObject*> objects) const;
+	void DecideTarget(std::vector<ILockOnObject*> objects);
 
 	/// <summary>
 	///  ロックオンをきりかえる
 	/// </summary>
 	/// <param name="objects"></param>
 	/// <returns></returns>
-	const int ChangeTarget(std::vector<ILockOnObject*> objects) const;
+	void ChangeTarget(std::vector<ILockOnObject*> objects);
 
 private:
 
 	// ターゲット対象たち
 	std::vector<ILockOnObject*> objects_;
 	std::weak_ptr<Camera> camera_;
+	
+	// ロックオンしているターゲット
+	ILockOnObject* target_object_;
 
 	int id_;
 	bool is_lock_on_;

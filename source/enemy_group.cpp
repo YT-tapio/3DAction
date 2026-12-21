@@ -19,11 +19,13 @@
 #include"status_container.h"
 #include"attack_target_repository.h"
 #include"enemy_movement_supporter.h"
+#include"lock_on_controller.h"
 
 EnemyGroup::EnemyGroup(bool* game_start, std::shared_ptr<IShadowCreater> shadow_creater, std::shared_ptr<IEnemyUIGroup> enemy_ui_group,
 	std::shared_ptr<IPopupUIGroup> damage_ui_group, std::shared_ptr<IPlayerGroup> player_group,
 	std::shared_ptr<IAttackRangeGroup> attack_range_group,std::shared_ptr<EnemySummoner> summoner, 
-	std::shared_ptr<AttackTargetRepository> attack_target_repository, std::shared_ptr<EnemyMovementSupporter> movement_supporter)
+	std::shared_ptr<AttackTargetRepository> attack_target_repository, std::shared_ptr<EnemyMovementSupporter> movement_supporter,
+	std::shared_ptr<LockOnController> lock_on_controller)
 	: is_active_(FALSE)
 {
 	int num = 3;
@@ -34,6 +36,7 @@ EnemyGroup::EnemyGroup(bool* game_start, std::shared_ptr<IShadowCreater> shadow_
 		attack_target_repository->AddTarget(Faction::enemy, minion.get());
 		enemies_.emplace_back(minion);
 		movement_supporter->AddResource(minion.get());
+		lock_on_controller->AddLockOnObject(minion.get());
 	}
 	// ƒTƒ‚ƒi[‚É“o˜^
 	summoner->Registration("name",this);

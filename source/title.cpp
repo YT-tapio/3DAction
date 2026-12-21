@@ -108,13 +108,13 @@ void Title::Update()
 
 	if (CheckHitKey(KEY_INPUT_9))
 	{
-		Brain::GetInstance().ChangeCamera("title_camera");
+		Brain::GetInstance().ActiveCamera("title_camera");
 		is_stop_ = FALSE;
 	}
 
 	if (CheckHitKey(KEY_INPUT_0))
 	{
-		Brain::GetInstance().ChangeCamera("debug_camera");
+		Brain::GetInstance().ActiveCamera("debug_camera");
 		is_stop_ = TRUE;
 	}
 	

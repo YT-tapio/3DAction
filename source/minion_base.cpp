@@ -83,6 +83,7 @@ MinionBase::MinionBase(const VECTOR& pos, bool* game_start, std::shared_ptr<ISha
 	float shadow_size = 5.f;
 	shadow_creater->CreateShadow(&flat_hips_pos_, &is_active_,shadow_size);
 	ObjectSetter::GetInstance().AddResource(handle_, &pos_, &rot_, &scale_);
+	lock_on_offset_dist_ = VGet(0.f, 15.f, 0.f);
 }
 
 MinionBase::~MinionBase()
