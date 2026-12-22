@@ -117,7 +117,7 @@ void Brain::ActiveCamera(const std::string& name)
 	if (camera == virtual_cameras_.end()) { return; }
 	camera->second->Active();
 	// •ÏX
-	printfDx("name : %s\n", name.c_str());
+	//printfDx("name : %s\n", name.c_str());
 }
 
 void Brain::NotActiveCamera(const std::string& name)

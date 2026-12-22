@@ -16,6 +16,7 @@
 #include"hit_red_body.h"
 #include"time.h"
 #include"check_elude_super_attack.h"
+#include"attack_type.h"
 
 Crystal::Crystal(const VECTOR& pos, bool* game_start, std::shared_ptr<IEnemyUIGroup> enemy_ui_group, std::shared_ptr<IPopupUIGroup> damage_ui_group,
 	std::shared_ptr<IPlayerGroup> player_group, std::shared_ptr<IAttackRangeGroup> attack_range_group, std::shared_ptr<EnemyMovementSupporter> movement_supporter)
@@ -99,7 +100,13 @@ void Crystal::Debug()
 
 void Crystal::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
 {
-
+	//‚±‚±‚Å
+	auto name = object->GetRigidBody()->GetTag();
+	if (name == "super_attack")
+	{
+		// ‚±‚±‚Å
+		Death();
+	}
 }
 
 void Crystal::Death()
@@ -107,5 +114,10 @@ void Crystal::Death()
 	CheckEludeSuperAttack::GetInstance().SetIsBreak(TRUE);
 	CheckEludeSuperAttack::GetInstance().SetIsCreate(FALSE);
 	rigid_body_->NotActive();
+	if (status_container_->GetCurrentStatus().hp > 0.f)
+	{
+		auto damage = status_container_->GetBaseStatus().hp + status_container_->GetBaseStatus().physical_def;
+		status_container_->TakeDamage(damage, AttackType::kPhysical);
+	}
 	is_active_ = FALSE;
 }
