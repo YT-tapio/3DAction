@@ -86,7 +86,7 @@ void Brain::Update()
 {
 	// カメラの切り替え 
 	ChangeCamera();
-	printfDx("カメラ：%s\n", current_camera_.c_str());
+	//printfDx("カメラ：%s\n", current_camera_.c_str());
 	virtual_cameras_[current_camera_]->Update();
 	vel_ = virtual_cameras_[current_camera_]->GetVelocity();
 	target_vel_ = virtual_cameras_[current_camera_]->GetTargetVelocity();

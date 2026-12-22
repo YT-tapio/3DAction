@@ -104,7 +104,7 @@ BossElude::BossElude(const VECTOR& pos, bool* game_start, std::shared_ptr<IShado
 	float shadow_size = 7.f;
 	shadow_creater->CreateShadow(&flat_hips_pos_, &is_active_, shadow_size);
 	animator_ = std::make_shared<AnimatorEnemy>(handle_, "enemy");
-	lock_on_offset_dist_ = VGet(0.f, 20.f, 0.f);
+	lock_on_offset_dist_ = VGet(0.f, 13.f, 0.f);
 
 }
 

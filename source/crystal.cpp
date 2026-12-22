@@ -97,6 +97,11 @@ void Crystal::Debug()
 	rigid_body_->Debug();
 }
 
+void Crystal::OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object)
+{
+
+}
+
 void Crystal::Death()
 {
 	CheckEludeSuperAttack::GetInstance().SetIsBreak(TRUE);

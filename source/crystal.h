@@ -20,6 +20,7 @@ public:
 
 	void Debug() override;
 
+	void OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object) override;
 
 private:
 
