@@ -600,6 +600,9 @@
     <Filter Include="ソース ファイル\interface\lock_on_object">
       <UniqueIdentifier>{44d9b3da-d00a-486e-aec7-b4ec64cb9307}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\behavior\stan">
+      <UniqueIdentifier>{d773f057-66c9-4ef1-94f2-3ef7dca1da33}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\main.cpp">
@@ -1405,6 +1408,9 @@
     </ClCompile>
     <ClCompile Include="source\lock_on_object_interface.cpp">
       <Filter>ソース ファイル\interface\lock_on_object</Filter>
+    </ClCompile>
+    <ClCompile Include="source\stan.cpp">
+      <Filter>ソース ファイル\behavior\stan</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -2361,6 +2367,9 @@
     </ClInclude>
     <ClInclude Include="source\lock_on_object_interface.h">
       <Filter>ソース ファイル\interface\lock_on_object</Filter>
+    </ClInclude>
+    <ClInclude Include="source\stan.h">
+      <Filter>ソース ファイル\behavior\stan</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

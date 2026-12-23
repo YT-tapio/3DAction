@@ -143,9 +143,9 @@ void RigidBody::Gravity()
 	// d—Íˆ—
 	if (!on_ground_)
 	{
-		//if (fall_speed_ == 5.f) { printfDx("aa"); }
-		fall_speed_ -= mass_ * FPS::GetInstance().GetDeltaTime() * 60.f;
-		target_vel_ = VAdd(target_vel_, VGet(0.f, fall_speed_, 0.f));
+		auto delta_time = FPS::GetInstance().GetDeltaTime() * 60.f;
+		fall_speed_ -= mass_ * delta_time;
+		target_vel_ = VAdd(target_vel_, VGet(0.f, fall_speed_ * delta_time, 0.f));
 	}
 }
 
@@ -154,7 +154,6 @@ void RigidBody::SetPos()
 	// ‚à‚µstop‚È‚çXV‚µ‚È‚¢
 	if (is_stop_)
 	{
-		//printfDx("x:%.2f y:%.2f z:%.2f\n", vel_.x, vel_.y, vel_.z);
 		return;
 	}
 	

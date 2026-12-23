@@ -213,7 +213,6 @@ void Game::Draw()
 	if (TRUE)
 	{
 		player_group_->Draw();
-		//enemy_group_->Draw();
 		enemy_controller_->Draw();
 		for (const auto& obj : objects_)
 		{
@@ -225,9 +224,7 @@ void Game::Draw()
 	else
 	{
 		// ‰e
-
 		shadow_map_->UpDrawShadowObject();
-		player_group_->Draw();
 		for (const auto& obj : objects_)
 		{
 			obj->Draw();

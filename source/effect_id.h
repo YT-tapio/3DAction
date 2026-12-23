@@ -17,8 +17,9 @@ namespace EffectID
 	static const int kDefenderJastAvoid = 12;
 	static const int kAttackTiming = 13;
 	static const int kEludeSuperAttack = 14;
-	static const int kTitleEffect = 15;
-	static const int kTitleEffect2 = 16;
-	static const int kTitleEffect3 = 17;
-	static const int kTitleEffect4 = 18;
+	static const int kStan = 15;
+	static const int kTitleEffect = 16;
+	static const int kTitleEffect2 = 17;
+	static const int kTitleEffect3 = 18;
+	static const int kTitleEffect4 = 19;
 }

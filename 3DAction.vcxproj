@@ -262,6 +262,7 @@
     <ClCompile Include="source\sound_3D.cpp" />
     <ClCompile Include="source\sound_base.cpp" />
     <ClCompile Include="source\sound_manager.cpp" />
+    <ClCompile Include="source\stan.cpp" />
     <ClCompile Include="source\start_guide.cpp" />
     <ClCompile Include="source\start_string_ui.cpp" />
     <ClCompile Include="source\stat_modifire_ui_data.cpp" />
@@ -526,6 +527,7 @@
     <ClInclude Include="source\shadow_creater_interface.h" />
     <ClInclude Include="source\shake.h" />
     <ClInclude Include="source\enemy_summoner.h" />
+    <ClInclude Include="source\stan.h" />
     <ClInclude Include="source\start_guide.h" />
     <ClInclude Include="source\start_string_ui.h" />
     <ClInclude Include="source\stop_move.h" />
