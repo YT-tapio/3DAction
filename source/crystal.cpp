@@ -76,6 +76,7 @@ void Crystal::Update()
 			rigid_body_->Active();
 			status_container_->TakeHeal(status_container_->GetBaseStatus().hp);
 			CheckEludeSuperAttack::GetInstance().SetIsBreak(FALSE);	// 生成されているので
+			// ポジションの移動を開始
 		}
 		else
 		{
