@@ -761,9 +761,6 @@
     <ClCompile Include="source\area_heal.cpp">
       <Filter>ソース ファイル\behavior\heal</Filter>
     </ClCompile>
-    <ClCompile Include="source\area_heal_give_player.cpp">
-      <Filter>ソース ファイル\behavior\heal</Filter>
-    </ClCompile>
     <ClCompile Include="source\skill_loader.cpp">
       <Filter>ソース ファイル\skill</Filter>
     </ClCompile>
@@ -1613,9 +1610,6 @@
       <Filter>ソース ファイル\behavior</Filter>
     </ClInclude>
     <ClInclude Include="source\area_heal.h">
-      <Filter>ソース ファイル\behavior\heal</Filter>
-    </ClInclude>
-    <ClInclude Include="source\area_heal_give_player.h">
       <Filter>ソース ファイル\behavior\heal</Filter>
     </ClInclude>
     <ClInclude Include="source\skill_name.h">

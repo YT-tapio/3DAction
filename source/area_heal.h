@@ -1,29 +1,41 @@
 #pragma once
-#include"area_action_base.h"
+#include"behavior_interface.h"
+#include"physics_interface.h"
 
-enum class BehaviorStatus;
-class ObjectBase;
+enum class Faction;
+class StatusContainer;
+class RigidBody;
 
-class AreaHeal : public AreaActionBase
+class AreaHeal : public IBehavior, public IPhysicsEventReceiver
 {
 public:
 
-	AreaHeal(std::weak_ptr<ObjectBase> owner, std::shared_ptr<CheckMyArea> area, VECTOR* pos);
+	AreaHeal(float* heal_value);
 
-	virtual ~AreaHeal() override;
+	~AreaHeal() override;
+	
+	void Init() override;
 
-	virtual void Draw() override;
+	void Entry() override;
 
-	virtual void Debug() override;
+	BehaviorStatus Update() override;
 
-protected:
+	void Exit() override;
 
+	void OnCollisionEnter(std::shared_ptr<IPhysicsEventReceiver> object) override;
 
-	virtual BehaviorStatus Action(std::shared_ptr<ObjectBase> object)override;
-
+	std::shared_ptr<RigidBody> GetRigidBody();
 
 private:
 
+	std::weak_ptr<StatusContainer> owner_status_container_;
+	std::shared_ptr<RigidBody> rigid_body_;
 
+	VECTOR pos_;
+
+	// íNÇÉqÅ[ÉãÇ∑ÇÈÇÃÇ©
+	Faction target_faction_;
+
+	float* heal_value_;
 
 };

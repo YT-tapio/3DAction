@@ -279,7 +279,6 @@
     <ClCompile Include="source\application.cpp" />
     <ClCompile Include="source\area_action_base.cpp" />
     <ClCompile Include="source\area_heal.cpp" />
-    <ClCompile Include="source\area_heal_give_player.cpp" />
     <ClCompile Include="source\area_heal_skill.cpp" />
     <ClCompile Include="source\area_of_effect._attack.cpp" />
     <ClCompile Include="source\attack_correction.cpp" />
@@ -589,7 +588,6 @@
     <ClInclude Include="source\animator_enemy.h" />
     <ClInclude Include="source\area_action_base.h" />
     <ClInclude Include="source\area_heal.h" />
-    <ClInclude Include="source\area_heal_give_player.h" />
     <ClInclude Include="source\area_heal_skill.h" />
     <ClInclude Include="source\area_of_effect_attack.h" />
     <ClInclude Include="source\area_of_effect_attack_state.h" />

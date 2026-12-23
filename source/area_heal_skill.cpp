@@ -9,8 +9,8 @@
 #include"DxLib.h"
 #include"object_base.h"
 #include"player.h"
+#include"behavior_base.h"
 #include"area_heal_skill.h"
-#include"area_heal_give_player.h"
 #include"check_my_area.h"
 #include"sphere.h"
 #include"vector_assistant.h"
@@ -18,8 +18,7 @@
 #include"skill_name.h"
 
 AreaHealSkill::AreaHealSkill(std::weak_ptr<Player> owner, VECTOR* pos,const float radius, SkillType type, float cool_time)
-	: SkillBase(owner,std::make_shared<AreaHealGivePlayer>(owner,
-		std::make_shared<CheckMyArea>(std::make_shared<Sphere>(radius,VectorAssistant::VGetZero()),pos ), pos),type,cool_time)
+	: SkillBase(owner,nullptr,type,cool_time)
 {
 
 }

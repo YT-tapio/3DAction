@@ -34,7 +34,6 @@
 #include"jump_skill.h"
 #include"jump_infite_attack_skill.h"
 #include"area_heal_skill.h"
-#include"area_heal_give_player.h"
 #include"skill_name.h"
 #include"skill_loader.h"
 #include"csv_file_assistant.h"
@@ -156,10 +155,6 @@ void Player::Init()
 	//second_skill_	= std::make_shared<AreaHealSkill>(mine,&pos_,5.f);
 	
 	//avoid_ = std::make_shared<AvoidSkill>(mine);
-	test_behavior_ = 
-		std::make_shared<AreaHealGivePlayer>(mine,
-			std::make_shared<CheckMyArea>(std::make_shared<Sphere>(20.f,
-				VectorAssistant::VGetZero()), &pos_), &pos_);
 	is_invincible_ = FALSE;
 	can_move_ = TRUE;
 	on_damage_ = FALSE;
